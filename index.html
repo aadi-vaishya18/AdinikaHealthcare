@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Lab Name – Diagnostics & Pathology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surface:#f2f7fa;--ink:#10263a;--muted:#546a7b;--brand:#0b4f6c;--brand-ink:#fff;--accent:#e8552d;--line:#d9e3ea;--hero:#0b4f6c;--hero-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1822;--surface:#13242f;--ink:#e8f0f5;--muted:#9fb3c1;--brand:#5bb6d8;--brand-ink:#07202c;--accent:#ff7a52;--line:#24394a;--hero:#0f2f42;--hero-ink:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1822;--surface:#13242f;--ink:#e8f0f5;--muted:#9fb3c1;--brand:#5bb6d8;--brand-ink:#07202c;--accent:#ff7a52;--line:#24394a;--hero:#0f2f42;--hero-ink:#fff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--brand);color:var(--brand-ink);font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-weight:800;font-size:22px;color:var(--brand);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:50% 50% 50% 8px;background:var(--accent);display:inline-block}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:500}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 20px;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer;background:var(--accent);color:#fff}
+.btn.alt{background:transparent;border:2px solid currentColor;color:inherit}
+.hero{background:var(--hero);color:var(--hero-ink);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.03em;font-weight:800}
+.hero p{font-size:18px;max-width:46ch;opacity:.92;margin:0 0 24px}
+.search{display:flex;background:#fff;border-radius:10px;padding:6px;max-width:520px}
+.search input{flex:1;border:0;padding:12px 14px;font:500 16px Figtree,system-ui,sans-serif;min-width:0;background:transparent;color:#10263a}
+.search input::placeholder{color:#6b7f8e}
+#hits{max-width:520px;margin-top:8px;background:#fff;color:#10263a;border-radius:10px;overflow:hidden;display:none}
+#hits div{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e3ecf1;font-size:15px}
+#hits div:last-child{border:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.chips button{background:rgba(255,255,255,.14);color:inherit;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;cursor:pointer;font:500 14px Figtree,system-ui,sans-serif}
+.card{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{font-size:21px;margin:0 0 4px}
+.card small{color:var(--muted)}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 4px}
+.card input,.card select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:500 15px Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.card .btn{width:100%;margin-top:18px}
+#ok{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--surface);font-weight:500}
+section{padding:64px 0}
+section.alt{background:var(--surface)}
+h2.t{font-size:clamp(26px,3.5vw,36px);letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.pk{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.pk h3{margin:0 0 6px;font-size:19px}
+.pk p{margin:0 0 14px;color:var(--muted);font-size:15px;flex:1}
+.pk .pr{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.pk .pr b{font-size:26px;color:var(--brand)}
+.pk .pr s{color:var(--muted)}
+.pk .btn{text-align:center}
+.cat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;font-weight:700}
+.cat span{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+.step{padding:6px 0}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;margin-bottom:12px}
+.step h3{margin:0 0 4px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:15px}
+.stats{background:var(--brand);color:var(--brand-ink);padding:36px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stats b{font-size:34px;display:block;font-weight:800}
+.report{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.box{background:var(--surface);border-radius:14px;padding:26px}
+section.alt .box{background:var(--bg)}
+.box input{width:100%;padding:11px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;font:500 15px Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:8px 0 0}
+footer{background:#0a2433;color:#c4d4de;padding:44px 0 24px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;margin:0 0 10px}
+footer a{display:block;padding:3px 0}
+footer .c{grid-column:1/-1;border-top:1px solid #234255;padding-top:16px;font-size:13px}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;border-radius:99px;padding:12px 18px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:30}
+@media(max-width:860px){nav ul{display:none}.hero .wrap,.report{grid-template-columns:1fr}.g4,.g3{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.g4,.g3{grid-template-columns:1fr}.top .wrap span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Free home sample collection · Reports on WhatsApp &amp; email</span><span>Call us: +91 98765 43210</span></div></div>
+<header class="nav"><div class="wrap">
+<a class="logo" href="#"><i></i>Your Lab Name</a>
+<nav aria-label="Main"><ul><li><a href="#tests">Tests</a></li><li><a href="#packages">Health packages</a></li><li><a href="#how">Home collection</a></li><li><a href="#reports">Download report</a></li><li><a href="#faq">FAQs</a></li></ul></nav>
+<a class="btn" href="#book">Book a test</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div>
+<h1>Accurate tests. Trusted reports. At your doorstep.</h1>
+<p>Book blood tests and health checkups online. A trained phlebotomist visits your home, and your report reaches you the same day.</p>
+<div class="search"><input id="q" type="search" placeholder="Search a test, e.g. thyroid, CBC, HbA1c" aria-label="Search tests"><button class="btn" onclick="find()">Search</button></div>
+<div id="hits" role="status"></div>
+<div class="chips"><button onclick="chip('Thyroid')">Thyroid</button><button onclick="chip('Diabetes')">Diabetes</button><button onclick="chip('Vitamin')">Vitamin D</button><button onclick="chip('CBC')">CBC</button><button onclick="chip('Lipid')">Lipid profile</button></div>
+</div>
+<div class="card" id="book">
+<h2>Book home collection</h2><small>We will call to confirm your slot.</small>
+<label for="n">Full name</label><input id="n" autocomplete="name">
+<label for="p">Mobile number</label><input id="p" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number">
+<label for="t">Test or package</label>
+<select id="t"><option>Full Body Checkup</option><option>Thyroid Profile</option><option>Diabetes Care</option><option>Vitamin Profile</option><option>Other test</option></select>
+<label for="d">Preferred date</label><input id="d" type="date">
+<button class="btn" onclick="book()">Request a callback</button>
+<div id="ok" role="status"></div>
+</div>
+</div></div>
+
+<div class="stats"><div class="wrap">
+<div><b>500+</b>Tests available</div><div><b>24 hrs</b>Most reports</div><div><b>NABL</b>Accredited standards</div><div><b>₹0</b>Home collection charge*</div>
+</div></div>
+
+<section id="packages"><div class="wrap">
+<h2 class="t">Popular health packages</h2><p class="sub">Prices are samples. Replace them with your lab’s real rates.</p>
+<div class="grid g4">
+<div class="pk"><h3>Full Body Checkup</h3><p>Blood sugar, lipid, liver, kidney, thyroid and CBC. 70+ parameters.</p><div class="pr"><b>₹1,499</b><s>₹2,600</s></div><a class="btn" href="#book" onclick="pick('Full Body Checkup')">Book now</a></div>
+<div class="pk"><h3>Thyroid Profile</h3><p>T3, T4 and TSH to check how your thyroid is working.</p><div class="pr"><b>₹399</b><s>₹700</s></div><a class="btn" href="#book" onclick="pick('Thyroid Profile')">Book now</a></div>
+<div class="pk"><h3>Diabetes Care</h3><p>Fasting sugar, HbA1c and urine sugar to track long-term control.</p><div class="pr"><b>₹549</b><s>₹900</s></div><a class="btn" href="#book" onclick="pick('Diabetes Care')">Book now</a></div>
+<div class="pk"><h3>Vitamin Profile</h3><p>Vitamin D and B12 levels. Useful for tiredness and body pain.</p><div class="pr"><b>₹899</b><s>₹1,500</s></div><a class="btn" href="#book" onclick="pick('Vitamin Profile')">Book now</a></div>
+</div></div></section>
+
+<section class="alt" id="tests"><div class="wrap">
+<h2 class="t">Browse tests by category</h2><p class="sub">Not sure which test you need? Call us and we will guide you.</p>
+<div class="grid g4">
+<div class="cat">Blood tests<span>CBC, ESR, blood group</span></div>
+<div class="cat">Diabetes<span>HbA1c, fasting, PP sugar</span></div>
+<div class="cat">Heart health<span>Lipid profile, CRP</span></div>
+<div class="cat">Liver &amp; kidney<span>LFT, KFT, uric acid</span></div>
+<div class="cat">Hormones<span>Thyroid, prolactin, FSH</span></div>
+<div class="cat">Infections<span>Dengue, malaria, typhoid</span></div>
+<div class="cat">Women’s health<span>Pregnancy, PCOD, iron</span></div>
+<div class="cat">Urine &amp; stool<span>Routine and culture</span></div>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<h2 class="t">Home collection in 4 steps</h2><p class="sub">No queues. No travel.</p>
+<div class="grid g4">
+<div class="step"><b>1</b><h3>Book online</h3><p>Choose your test and a time that suits you.</p></div>
+<div class="step"><b>2</b><h3>We visit you</h3><p>A trained phlebotomist collects the sample safely.</p></div>
+<div class="step"><b>3</b><h3>Lab testing</h3><p>Your sample is tested with quality-checked equipment.</p></div>
+<div class="step"><b>4</b><h3>Get your report</h3><p>Download it here or receive it on WhatsApp and email.</p></div>
+</div></div></section>
+
+<section class="alt" id="reports"><div class="wrap report">
+<div><h2 class="t">Download your report</h2><p class="sub">Enter the details from your bill to get your report any time.</p></div>
+<div class="box">
+<label for="r1" style="margin-top:0">Report ID</label><input id="r1" placeholder="e.g. YL-20481">
+<label for="r2">Registered mobile number</label><input id="r2" type="tel" placeholder="10-digit number">
+<button class="btn" onclick="rep()">View report</button>
+<div id="rk" role="status" style="margin-top:10px;font-weight:500"></div>
+</div></div></section>
+
+<section id="why"><div class="wrap">
+<h2 class="t">Why patients choose us</h2><p class="sub">Care you can rely on, from sample to report.</p>
+<div class="grid g3">
+<div class="pk"><h3>Accurate results</h3><p>Automated analyzers with daily quality checks.</p></div>
+<div class="pk"><h3>Doctor-verified reports</h3><p>Every report is reviewed by a qualified pathologist.</p></div>
+<div class="pk"><h3>Private and secure</h3><p>Your reports are shared only with your registered number.</p></div>
+</div></div></section>
+
+<section class="alt" id="faq"><div class="wrap" style="max-width:760px">
+<h2 class="t">Common questions</h2>
+<details><summary>Do I need to fast before my test?</summary><p>Some tests, such as fasting sugar and lipid profile, need 8–10 hours of fasting. We will tell you when you book.</p></details>
+<details><summary>How soon will I get my report?</summary><p>Most routine reports are ready the same day. Special tests can take longer.</p></details>
+<details><summary>Is there a charge for home collection?</summary><p>Home collection is free above a minimum bill value. Ask us for details.</p></details>
+<details><summary>Can I get tests done without a doctor’s prescription?</summary><p>Yes. Preventive checkups can be booked directly.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<div><h4>Your Lab Name</h4>Shop No. 0, Your Street, Your City, Maharashtra<br>Mon–Sun, 7:00 am – 8:00 pm</div>
+<div><h4>Services</h4><a href="#tests">All tests</a><a href="#packages">Health packages</a><a href="#how">Home collection</a></div>
+<div><h4>Support</h4><a href="#reports">Download report</a><a href="#faq">FAQs</a><a href="tel:+919876543210">+91 98765 43210</a></div>
+<div><h4>Email</h4><a href="mailto:care@yourlab.in">care@yourlab.in</a></div>
+<div class="c">© 2026 Your Lab Name. Test results should be interpreted by a doctor. *Free collection above minimum bill value.</div>
+</div></footer>
+<a class="wa" href="https://wa.me/919876543210" aria-label="Chat on WhatsApp">WhatsApp us</a>
+
+<script>
+var T=[["Thyroid Profile (T3, T4, TSH)",399],["Complete Blood Count (CBC)",250],["HbA1c",450],["Fasting Blood Sugar",80],["Lipid Profile",450],["Vitamin D (25-OH)",800],["Vitamin B12",600],["Liver Function Test (LFT)",500],["Kidney Function Test (KFT)",550],["Dengue NS1 Antigen",700],["Widal (Typhoid)",250],["Urine Routine",120]];
+function find(){var v=document.getElementById("q").value.trim().toLowerCase(),h=document.getElementById("hits");
+if(!v){h.style.display="none";return}
+var r=T.filter(function(x){return x[0].toLowerCase().indexOf(v)>-1});
+h.style.display="block";
+h.innerHTML=r.length?r.map(function(x){return "<div><span>"+x[0]+"</span><b>₹"+x[1]+"</b></div>"}).join(""):"<div>No test found. Call us and we will help.</div>"}
+function chip(s){document.getElementById("q").value=s;find()}
+document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter")find()});
+function pick(n){document.getElementById("t").value=n}
+function book(){var n=document.getElementById("n").value.trim(),p=document.getElementById("p").value.replace(/\D/g,""),o=document.getElementById("ok");
+o.style.display="block";
+if(!n||p.length!==10){o.textContent="Enter your name and a 10-digit mobile number.";return}
+o.textContent="Thank you, "+n+". We will call you on "+p+" to confirm your slot."}
+function rep(){var a=document.getElementById("r1").value.trim(),b=document.getElementById("r2").value.replace(/\D/g,"");
+document.getElementById("rk").textContent=(a&&b.length===10)?"Report lookup is not connected yet. Please call us for your report.":"Enter your report ID and a 10-digit mobile number."}
+</script>
+</body>
+</html>
