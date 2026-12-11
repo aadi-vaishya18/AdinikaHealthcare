@@ -21,7 +21,7 @@
       <span class="ah-topbar-promo">Pathology &amp; Diagnostics Lab · Bhayandar East · Home Sample Collection Available</span>
       <div class="ah-topbar-links">
         <a href="#why">About Us</a>
-        <a href="#reports">Download Report</a>
+        <!-- <a href="#reports">Download Report</a> -->
         <a href="#contact">Contact Us</a>
       </div>
     </div>
@@ -149,7 +149,7 @@
       <p class="ah-drawer-label">Clinic &amp; Support</p>
       <ul class="ah-drawer-list">
         <li><a class="ah-drawer-link" href="#why" data-ah-nav-link><span>About Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
-        <li><a class="ah-drawer-link" href="#reports" data-ah-nav-link><span>Download Report</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <!-- <li><a class="ah-drawer-link" href="#reports" data-ah-nav-link><span>Download Report</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li> -->
         <li><a class="ah-drawer-link" href="#contact" data-ah-nav-link><span>Contact Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
       </ul>
     </div>
@@ -312,8 +312,182 @@
     </div>
   </section>
 
+    <!-- ======================================================================
+       2. Test Your Vitals (5-Col Icon Cards) + Searchable Test Catalog
+       ====================================================================== -->
+  <section id="tests" class="sec sec--mint" aria-labelledby="vitals-heading">
+    <div class="container">
+      <div class="sec-head sec-head--center" data-reveal>
+        <span class="eyebrow">Organ &amp; Test Directory</span>
+        <h2 id="vitals-heading" class="sec-title">Test Your <em>Vitals</em></h2>
+        <p class="sec-sub">Select a vital category or search our diagnostic test directory below.</p>
+      </div>
+
+      <div class="vitals-grid" data-reveal>
+        <button type="button" class="vital-card" data-vital-filter="Heart">
+          <span class="vital-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-7-4.5-9-9.2A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9 5.8C19 16.5 12 21 12 21z"></path>
+            </svg>
+          </span>
+          <span class="vital-label">Heart</span>
+        </button>
+
+        <button type="button" class="vital-card" data-vital-filter="Blood">
+          <span class="vital-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3s6 6.8 6 11.2a6 6 0 1 1-12 0C6 9.8 12 3 12 3z"></path>
+            </svg>
+          </span>
+          <span class="vital-label">Blood</span>
+        </button>
+
+        <button type="button" class="vital-card" data-vital-filter="Hormones">
+          <span class="vital-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"></path>
+            </svg>
+          </span>
+          <span class="vital-label">Hormones</span>
+        </button>
+
+        <button type="button" class="vital-card" data-vital-filter="Organs">
+          <span class="vital-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="4"></rect>
+              <path d="M9 12h6M12 9v6"></path>
+            </svg>
+          </span>
+          <span class="vital-label">Liver &amp; Kidney</span>
+        </button>
+
+        <button type="button" class="vital-card" data-vital-filter="Vitamins">
+          <span class="vital-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8 12 3z"></path>
+            </svg>
+          </span>
+          <span class="vital-label">Vitamins</span>
+        </button>
+      </div>
+
+      <div id="catalog-panel" class="catalog-panel" data-reveal>
+        <div class="catalog-toolbar">
+          <div class="catalog-search">
+            <input id="catalog-q" type="search" placeholder="Filter tests by name (e.g. Thyroid, CBC, HbA1c)" aria-label="Filter diagnostic tests">
+            <button type="button" id="catalog-reset">Show All</button>
+          </div>
+          <div class="catalog-chips" role="group" aria-label="Test categories">
+            <button type="button" class="catalog-chip is-active" data-cat-chip="All">All</button>
+            <button type="button" class="catalog-chip" data-cat-chip="Blood">Blood</button>
+            <button type="button" class="catalog-chip" data-cat-chip="Diabetes">Diabetes</button>
+            <button type="button" class="catalog-chip" data-cat-chip="Heart">Heart</button>
+            <button type="button" class="catalog-chip" data-cat-chip="Hormones">Hormones</button>
+            <button type="button" class="catalog-chip" data-cat-chip="Organs">Liver &amp; Kidney</button>
+            <button type="button" class="catalog-chip" data-cat-chip="Vitamins">Vitamins</button>
+          </div>
+        </div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ======================================================================
+       3. Popular Health Packages (Dark-Green Cards + Mint CTA)
+       ====================================================================== -->
+  <section id="packages" class="sec" aria-labelledby="pkg-heading">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Curated Health Profiles</span>
+        <h2 id="pkg-heading" class="sec-title">Popular Health <em>Packages</em></h2>
+        <p class="sec-sub">Comprehensive preventive health panels with transparent pricing and digital reporting.</p>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg-card" data-reveal style="--reveal-delay: 50ms">
+          <div class="pkg-banner">
+            <span class="pkg-banner-badge">Most Popular</span>
+            <div class="pkg-banner-save">Save 42%<span>Full preventive panel</span></div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-title-row">
+              <h3 class="pkg-title">Full Body Checkup</h3>
+              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+            <div class="pkg-chips">
+              <span class="pkg-chip">70+ parameters</span>
+              <span class="pkg-chip">Same-day report</span>
+            </div>
+            <p class="pkg-desc">Blood sugar, lipid, liver, kidney, thyroid profile and complete blood count in one comprehensive checkup.</p>
+            <div class="pkg-price-row">
+              <b>₹1,499</b>
+              <s>₹2,600</s>
+            </div>
+            <div class="pkg-actions">
+              <button type="button" class="pkg-btn-details" data-pkg-details="Full Body Checkup">Details</button>
+              <button type="button" class="pkg-btn-book" data-pkg-book="Full Body Checkup">Book now &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg-card" data-reveal style="--reveal-delay: 120ms">
+          <div class="pkg-banner">
+            <span class="pkg-banner-badge">Diabetes Control</span>
+            <div class="pkg-banner-save">Save 39%<span>3-month glucose tracking</span></div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-title-row">
+              <h3 class="pkg-title">Diabetes Care Profile</h3>
+              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+            <div class="pkg-chips">
+              <span class="pkg-chip">HbA1c + Fasting</span>
+              <span class="pkg-chip">Reports in 24 hrs</span>
+            </div>
+            <p class="pkg-desc">Fasting blood glucose, HbA1c, and urine sugar screening to monitor both immediate and long-term sugar control.</p>
+            <div class="pkg-price-row">
+              <b>₹549</b>
+              <s>₹900</s>
+            </div>
+            <div class="pkg-actions">
+              <button type="button" class="pkg-btn-details" data-pkg-details="Diabetes Care">Details</button>
+              <button type="button" class="pkg-btn-book" data-pkg-book="Diabetes Care">Book now &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pkg-card" data-reveal style="--reveal-delay: 190ms">
+          <div class="pkg-banner">
+            <span class="pkg-banner-badge">Energy &amp; Immunity</span>
+            <div class="pkg-banner-save">Save 40%<span>Bone &amp; vitamin check</span></div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-title-row">
+              <h3 class="pkg-title">Vitamin D &amp; B12 Profile</h3>
+              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
+            </div>
+            <div class="pkg-chips">
+              <span class="pkg-chip">Vit D + Vit B12</span>
+              <span class="pkg-chip">Reports in 24 hrs</span>
+            </div>
+            <p class="pkg-desc">Targeted screening for Vitamin D (25-OH) and Vitamin B12 levels—ideal for fatigue, weakness, or joint pain.</p>
+            <div class="pkg-price-row">
+              <b>₹899</b>
+              <s>₹1,500</s>
+            </div>
+            <div class="pkg-actions">
+              <button type="button" class="pkg-btn-details" data-pkg-details="Vitamin Profile">Details</button>
+              <button type="button" class="pkg-btn-book" data-pkg-book="Vitamin Profile">Book now &rarr;</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================================================================
-       2. Most Booked Health Checkups (4-Col Asymmetric Bento Grid)
+       4. Most Booked Health Checkups (4-Col Asymmetric Bento Grid)
        ====================================================================== -->
   <section class="sec sec--mint" aria-labelledby="bento-heading">
     <div class="container">
@@ -415,180 +589,6 @@
           </div>
           <div class="bento-meta">Essential Combo · ₹899</div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       3. Popular Health Packages (Dark-Green Cards + Mint CTA)
-       ====================================================================== -->
-  <section id="packages" class="sec" aria-labelledby="pkg-heading">
-    <div class="container">
-      <div class="sec-head" data-reveal>
-        <span class="eyebrow">Curated Health Profiles</span>
-        <h2 id="pkg-heading" class="sec-title">Popular Health <em>Packages</em></h2>
-        <p class="sec-sub">Comprehensive preventive health panels with transparent pricing and digital reporting.</p>
-      </div>
-
-      <div class="pkg-grid">
-        <article class="pkg-card" data-reveal style="--reveal-delay: 50ms">
-          <div class="pkg-banner">
-            <span class="pkg-banner-badge">Most Popular</span>
-            <div class="pkg-banner-save">Save 42%<span>Full preventive panel</span></div>
-          </div>
-          <div class="pkg-body">
-            <div class="pkg-title-row">
-              <h3 class="pkg-title">Full Body Checkup</h3>
-              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
-            </div>
-            <div class="pkg-chips">
-              <span class="pkg-chip">70+ parameters</span>
-              <span class="pkg-chip">Same-day report</span>
-            </div>
-            <p class="pkg-desc">Blood sugar, lipid, liver, kidney, thyroid profile and complete blood count in one comprehensive checkup.</p>
-            <div class="pkg-price-row">
-              <b>₹1,499</b>
-              <s>₹2,600</s>
-            </div>
-            <div class="pkg-actions">
-              <button type="button" class="pkg-btn-details" data-pkg-details="Full Body Checkup">Details</button>
-              <button type="button" class="pkg-btn-book" data-pkg-book="Full Body Checkup">Book now &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="pkg-card" data-reveal style="--reveal-delay: 120ms">
-          <div class="pkg-banner">
-            <span class="pkg-banner-badge">Diabetes Control</span>
-            <div class="pkg-banner-save">Save 39%<span>3-month glucose tracking</span></div>
-          </div>
-          <div class="pkg-body">
-            <div class="pkg-title-row">
-              <h3 class="pkg-title">Diabetes Care Profile</h3>
-              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
-            </div>
-            <div class="pkg-chips">
-              <span class="pkg-chip">HbA1c + Fasting</span>
-              <span class="pkg-chip">Reports in 24 hrs</span>
-            </div>
-            <p class="pkg-desc">Fasting blood glucose, HbA1c, and urine sugar screening to monitor both immediate and long-term sugar control.</p>
-            <div class="pkg-price-row">
-              <b>₹549</b>
-              <s>₹900</s>
-            </div>
-            <div class="pkg-actions">
-              <button type="button" class="pkg-btn-details" data-pkg-details="Diabetes Care">Details</button>
-              <button type="button" class="pkg-btn-book" data-pkg-book="Diabetes Care">Book now &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="pkg-card" data-reveal style="--reveal-delay: 190ms">
-          <div class="pkg-banner">
-            <span class="pkg-banner-badge">Energy &amp; Immunity</span>
-            <div class="pkg-banner-save">Save 40%<span>Bone &amp; vitamin check</span></div>
-          </div>
-          <div class="pkg-body">
-            <div class="pkg-title-row">
-              <h3 class="pkg-title">Vitamin D &amp; B12 Profile</h3>
-              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
-            </div>
-            <div class="pkg-chips">
-              <span class="pkg-chip">Vit D + Vit B12</span>
-              <span class="pkg-chip">Reports in 24 hrs</span>
-            </div>
-            <p class="pkg-desc">Targeted screening for Vitamin D (25-OH) and Vitamin B12 levels—ideal for fatigue, weakness, or joint pain.</p>
-            <div class="pkg-price-row">
-              <b>₹899</b>
-              <s>₹1,500</s>
-            </div>
-            <div class="pkg-actions">
-              <button type="button" class="pkg-btn-details" data-pkg-details="Vitamin Profile">Details</button>
-              <button type="button" class="pkg-btn-book" data-pkg-book="Vitamin Profile">Book now &rarr;</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       4. Test Your Vitals (5-Col Icon Cards) + Searchable Test Catalog
-       ====================================================================== -->
-  <section id="tests" class="sec sec--mint" aria-labelledby="vitals-heading">
-    <div class="container">
-      <div class="sec-head sec-head--center" data-reveal>
-        <span class="eyebrow">Organ &amp; Test Directory</span>
-        <h2 id="vitals-heading" class="sec-title">Test Your <em>Vitals</em></h2>
-        <p class="sec-sub">Select a vital category or search our diagnostic test directory below.</p>
-      </div>
-
-      <div class="vitals-grid" data-reveal>
-        <button type="button" class="vital-card" data-vital-filter="Heart">
-          <span class="vital-tile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s-7-4.5-9-9.2A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9 5.8C19 16.5 12 21 12 21z"></path>
-            </svg>
-          </span>
-          <span class="vital-label">Heart</span>
-        </button>
-
-        <button type="button" class="vital-card" data-vital-filter="Blood">
-          <span class="vital-tile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3s6 6.8 6 11.2a6 6 0 1 1-12 0C6 9.8 12 3 12 3z"></path>
-            </svg>
-          </span>
-          <span class="vital-label">Blood</span>
-        </button>
-
-        <button type="button" class="vital-card" data-vital-filter="Hormones">
-          <span class="vital-tile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"></path>
-            </svg>
-          </span>
-          <span class="vital-label">Hormones</span>
-        </button>
-
-        <button type="button" class="vital-card" data-vital-filter="Organs">
-          <span class="vital-tile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="4" width="16" height="16" rx="4"></rect>
-              <path d="M9 12h6M12 9v6"></path>
-            </svg>
-          </span>
-          <span class="vital-label">Liver &amp; Kidney</span>
-        </button>
-
-        <button type="button" class="vital-card" data-vital-filter="Vitamins">
-          <span class="vital-tile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8 12 3z"></path>
-            </svg>
-          </span>
-          <span class="vital-label">Vitamins</span>
-        </button>
-      </div>
-
-      <div id="catalog-panel" class="catalog-panel" data-reveal>
-        <div class="catalog-toolbar">
-          <div class="catalog-search">
-            <input id="catalog-q" type="search" placeholder="Filter tests by name (e.g. Thyroid, CBC, HbA1c)" aria-label="Filter diagnostic tests">
-            <button type="button" id="catalog-reset">Show All</button>
-          </div>
-          <div class="catalog-chips" role="group" aria-label="Test categories">
-            <button type="button" class="catalog-chip is-active" data-cat-chip="All">All</button>
-            <button type="button" class="catalog-chip" data-cat-chip="Blood">Blood</button>
-            <button type="button" class="catalog-chip" data-cat-chip="Diabetes">Diabetes</button>
-            <button type="button" class="catalog-chip" data-cat-chip="Heart">Heart</button>
-            <button type="button" class="catalog-chip" data-cat-chip="Hormones">Hormones</button>
-            <button type="button" class="catalog-chip" data-cat-chip="Organs">Liver &amp; Kidney</button>
-            <button type="button" class="catalog-chip" data-cat-chip="Vitamins">Vitamins</button>
-          </div>
-        </div>
-        <div id="catalog-grid" class="catalog-grid"></div>
       </div>
     </div>
   </section>
