@@ -4,25 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Adinika Healthcare Diagnostic – Pathology &amp; Diagnostics Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a4f6e'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="navbar.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
 
 <!-- ========================================================================
-     Sticky Header & Top Utility Strip
+     Sticky Header & Clinical Utility Bar
      ======================================================================== -->
 <header class="ah-header">
   <div class="ah-topbar">
     <div class="ah-container ah-topbar-inner">
-      <span class="ah-topbar-promo">Pathology &amp; Diagnostics Lab · Bhayandar East · Home Sample Collection Available</span>
+      <span class="ah-topbar-promo"><span class="ah-topbar-dot" aria-hidden="true"></span>Pathology &amp; Diagnostics Lab · Bhayandar East · Home Sample Collection Available</span>
       <div class="ah-topbar-links">
-        <a href="#why">About Us</a>
+        <a href="about-us" data-route-link="about-us">About Us</a>
         <!-- <a href="#reports">Download Report</a> -->
-        <a href="#contact">Contact Us</a>
+        <a href="contact-us" data-route-link="contact-us">Contact Us</a>
       </div>
     </div>
   </div>
@@ -39,9 +40,16 @@
           </svg>
         </button>
 
-        <a class="ah-brand" href="#top" aria-label="Adinika Healthcare Diagnostic Home">
-          <span class="ah-brand-main">ADINIKA</span>
-          <span class="ah-brand-sub">Healthcare Diagnostic</span>
+        <a class="ah-brand" href="./" data-route-link="home" aria-label="Adinika Healthcare Diagnostic Home">
+          <span class="ah-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </span>
+          <span class="ah-brand-text">
+            <span class="ah-brand-main">ADINIKA</span>
+            <span class="ah-brand-sub">Healthcare Diagnostic</span>
+          </span>
         </a>
       </div>
 
@@ -70,16 +78,24 @@
 
       <nav class="ah-nav" aria-label="Primary">
         <ul class="ah-nav-list">
-          <li><a class="ah-nav-link is-active" href="#top" data-ah-nav-link aria-current="location">Home</a></li>
-          <li><a class="ah-nav-link" href="#tests" data-ah-nav-link>Services</a></li>
-          <li><a class="ah-nav-link" href="#packages" data-ah-nav-link>Health Packages</a></li>
-          <li><a class="ah-nav-link" href="#how" data-ah-nav-link>Home Collection</a></li>
+          <li><a class="ah-nav-link is-active" href="./" data-route-link="home" aria-current="page">Home</a></li>
+          <li><a class="ah-nav-link" href="tests" data-route-link="tests">Services</a></li>
+          <li><a class="ah-nav-link" href="health-packages" data-route-link="health-packages">Health Packages</a></li>
+          <li><a class="ah-nav-link" href="home-collection" data-route-link="home-collection">Home Collection</a></li>
         </ul>
       </nav>
 
       <div class="ah-actions">
-        <span class="ah-divider" aria-hidden="true"></span>
-        <a class="ah-cta" href="#book">Book Appointment</a>
+        <button type="button" class="ah-basket-btn" data-basket-open aria-label="View selected tests basket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Tests</span>
+          <span class="ah-basket-count" data-basket-count data-count="0">0</span>
+        </button>
+        <a class="ah-cta" href="book-appointment" data-route-link="book-appointment">Book Appointment</a>
       </div>
     </div>
   </div>
@@ -96,13 +112,30 @@
           </svg>
         </button>
 
-        <a class="ah-brand ah-brand--mobile" href="#top" aria-label="Adinika Healthcare Diagnostic Home">
-          <span class="ah-brand-main">ADINIKA</span>
-          <span class="ah-brand-sub">Healthcare Diagnostic</span>
+        <a class="ah-brand ah-brand--mobile" href="./" data-route-link="home" aria-label="Adinika Healthcare Diagnostic Home">
+          <span class="ah-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </span>
+          <span class="ah-brand-text">
+            <span class="ah-brand-main">ADINIKA</span>
+            <span class="ah-brand-sub">Healthcare Diagnostic</span>
+          </span>
         </a>
       </div>
 
-      <a class="ah-mobile-cta" href="#book">Book Now</a>
+      <div class="ah-mobile-right">
+        <button type="button" class="ah-basket-btn" style="height:36px;padding:0 10px" data-basket-open aria-label="View selected tests basket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="ah-basket-count" data-basket-count data-count="0">0</span>
+        </button>
+        <a class="ah-mobile-cta" href="book-appointment" data-route-link="book-appointment">Book Now</a>
+      </div>
     </div>
 
     <div class="ah-mobile-search" data-ah-search>
@@ -138,33 +171,45 @@
     <div class="ah-drawer-group">
       <p class="ah-drawer-label">Main Menu</p>
       <ul class="ah-drawer-list">
-        <li><a class="ah-drawer-link is-active" href="#top" data-ah-nav-link aria-current="location"><span>Home</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
-        <li><a class="ah-drawer-link" href="#tests" data-ah-nav-link><span>Services</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
-        <li><a class="ah-drawer-link" href="#packages" data-ah-nav-link><span>Health Packages</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
-        <li><a class="ah-drawer-link" href="#how" data-ah-nav-link><span>Home Collection</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link is-active" href="./" data-route-link="home" aria-current="page"><span>Home</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="tests" data-route-link="tests"><span>Services</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="health-packages" data-route-link="health-packages"><span>Health Packages</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="home-collection" data-route-link="home-collection"><span>Home Collection</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
       </ul>
     </div>
 
     <div class="ah-drawer-group">
       <p class="ah-drawer-label">Clinic &amp; Support</p>
       <ul class="ah-drawer-list">
-        <li><a class="ah-drawer-link" href="#why" data-ah-nav-link><span>About Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="about-us" data-route-link="about-us"><span>About Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
         <!-- <li><a class="ah-drawer-link" href="#reports" data-ah-nav-link><span>Download Report</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li> -->
-        <li><a class="ah-drawer-link" href="#contact" data-ah-nav-link><span>Contact Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="contact-us" data-route-link="contact-us"><span>Contact Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
       </ul>
     </div>
   </nav>
 
   <div class="ah-drawer-foot">
-    <a class="ah-drawer-cta" href="#book">Book Appointment</a>
+    <a class="ah-drawer-cta" href="book-appointment" data-route-link="book-appointment">Book Appointment</a>
   </div>
 </aside>
 
 <main>
+  <!-- Directory-Path View Breadcrumb Bar (Visible on sub-routes) -->
+  <div id="route-banner" class="route-banner" hidden>
+    <div class="container route-banner-inner">
+      <nav class="route-crumbs" aria-label="Breadcrumb">
+        <a href="./" data-route-link="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span id="route-current-label">Services</span>
+      </nav>
+      <a class="route-back-btn" href="./" data-route-link="home">&larr; Back to Home</a>
+    </div>
+  </div>
+
   <!-- ======================================================================
-       1. Hero Carousel (5-Slide Fade Carousel)
+       1. Hero Carousel (5-Slide Clinical Showcase)
        ====================================================================== -->
-  <section class="hero-wrap" aria-label="Featured Services">
+  <section class="hero-wrap" data-routes="home" aria-label="Featured Services">
     <div class="container">
       <div class="hero-carousel" data-hero-carousel>
         <div class="hero-slides">
@@ -175,14 +220,14 @@
               <h1 class="hero-title">Adinika Healthcare – Accurate Tests &amp; Trusted Reports</h1>
               <p class="hero-copy">Book blood tests and preventive health checkups online. Trained phlebotomists collect samples at your doorstep with same-day digital reports.</p>
               <div class="hero-actions">
-                <a class="btn-pink" href="#book">Book a test</a>
-                <a class="btn-ghost" href="#how">Book home collection</a>
+                <a class="btn-coral" href="book-appointment" data-route-link="book-appointment">Book a test</a>
+                <a class="btn-outline-light" href="home-collection" data-route-link="home-collection">Book home collection</a>
               </div>
             </div>
             <div class="hero-visual">
               <div class="hero-visual-top">
                 <span class="hero-visual-pill">Doctor-Verified Reports</span>
-                <span style="font-size:12px;color:rgba(255,255,255,0.75);font-weight:600">Pathology &amp; Preventive Care</span>
+                <span style="font-size:12px;color:rgba(255,255,255,0.78);font-weight:600">Pathology &amp; Preventive Care</span>
               </div>
               <div class="hero-metric-grid">
                 <div class="hero-metric"><b>500+</b><span>Diagnostic Tests Available</span></div>
@@ -194,15 +239,15 @@
           </div>
 
           <!-- Slide 2 -->
-          <div class="hero-slide hero-slide--gold" aria-hidden="true">
+          <div class="hero-slide hero-slide--aqua" aria-hidden="true">
             <div>
               <span class="hero-badge"><span class="hero-badge-dot"></span>Most Popular Checkup</span>
               <h2 class="hero-title">Full Body Health Checkup</h2>
               <p class="hero-copy">Comprehensive screening covering CBC, Thyroid Profile, Lipid Profile, Liver &amp; Kidney Function, and Fasting Blood Sugar across 70+ parameters.</p>
               <div class="hero-price"><span>Starts at</span><strong>₹1,499</strong></div>
               <div class="hero-actions">
-                <button type="button" class="btn-pink" data-pkg-book="Full Body Checkup">Book Package</button>
-                <a class="btn-ghost" href="#packages">View All Packages</a>
+                <button type="button" class="btn-coral" data-pkg-book="Full Body Checkup">Book Package</button>
+                <a class="btn-outline-light" href="health-packages" data-route-link="health-packages">View All Packages</a>
               </div>
             </div>
             <div class="hero-visual">
@@ -220,14 +265,14 @@
           </div>
 
           <!-- Slide 3 -->
-          <div class="hero-slide hero-slide--teal" aria-hidden="true">
+          <div class="hero-slide hero-slide--navy" aria-hidden="true">
             <div>
               <span class="hero-badge"><span class="hero-badge-dot"></span>Doorstep Phlebotomy</span>
               <h2 class="hero-title">Safe Blood Sample Collection at Home</h2>
               <p class="hero-copy">Skip waiting rooms and morning queues. Schedule a convenient home visit across Bhayandar East and receive reports on WhatsApp &amp; email.</p>
               <div class="hero-actions">
-                <a class="btn-pink" href="#book">Schedule Home Visit</a>
-                <a class="btn-ghost" href="#how">How It Works</a>
+                <a class="btn-coral" href="book-appointment" data-route-link="book-appointment">Schedule Home Visit</a>
+                <a class="btn-outline-light" href="home-collection" data-route-link="home-collection">How It Works</a>
               </div>
             </div>
             <div class="hero-visual">
@@ -245,15 +290,15 @@
           </div>
 
           <!-- Slide 4 -->
-          <div class="hero-slide hero-slide--plum" aria-hidden="true">
+          <div class="hero-slide hero-slide--aqua" aria-hidden="true">
             <div>
               <span class="hero-badge"><span class="hero-badge-dot"></span>Hormone &amp; Sugar Care</span>
               <h2 class="hero-title">Thyroid &amp; Diabetes Screening</h2>
               <p class="hero-copy">Track metabolic health accurately with T3, T4, TSH, Fasting Blood Glucose, and HbA1c testing reviewed by qualified pathologists.</p>
               <div class="hero-price"><span>Thyroid from</span><strong>₹399</strong></div>
               <div class="hero-actions">
-                <button type="button" class="btn-pink" data-pkg-book="Thyroid Profile">Book Thyroid Test</button>
-                <button type="button" class="btn-ghost" data-pkg-book="Diabetes Care">Book Diabetes Care</button>
+                <button type="button" class="btn-coral" data-pkg-book="Thyroid Profile">Book Thyroid Test</button>
+                <button type="button" class="btn-outline-light" data-pkg-book="Diabetes Care">Book Diabetes Care</button>
               </div>
             </div>
             <div class="hero-visual">
@@ -278,8 +323,8 @@
               <p class="hero-copy">Address fatigue, bone weakness, and low energy early with targeted Vitamin D (25-OH) and Vitamin B12 screening.</p>
               <div class="hero-price"><span>Package Price</span><strong>₹899</strong></div>
               <div class="hero-actions">
-                <button type="button" class="btn-pink" data-pkg-book="Vitamin Profile">Book Vitamin Profile</button>
-                <a class="btn-ghost" href="#tests">Browse All Tests</a>
+                <button type="button" class="btn-coral" data-pkg-book="Vitamin Profile">Book Vitamin Profile</button>
+                <a class="btn-outline-light" href="tests" data-route-link="tests">Browse All Tests</a>
               </div>
             </div>
             <div class="hero-visual">
@@ -312,14 +357,75 @@
     </div>
   </section>
 
-    <!-- ======================================================================
-       2. Test Your Vitals (5-Col Icon Cards) + Searchable Test Catalog
+  <!-- ======================================================================
+       1B. Quick-Action Strip Below Hero (Agilus-inspired)
        ====================================================================== -->
-  <section id="tests" class="sec sec--mint" aria-labelledby="vitals-heading">
+  <section class="quick-strip" data-routes="home" aria-label="Quick Actions">
+    <div class="container">
+      <div class="quick-grid" data-reveal>
+        <a href="book-appointment" class="quick-card quick-card--mint" data-route-link="book-appointment">
+          <div class="quick-card-left">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </span>
+            <div>
+              <strong>Request Callback</strong>
+              <span>Book a home visit slot</span>
+            </div>
+          </div>
+          <span class="quick-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+
+        <button type="button" class="quick-card quick-card--peach" data-open-rx>
+          <div class="quick-card-left">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 12 15 15"></polyline></svg>
+            </span>
+            <div>
+              <strong>Upload Prescription</strong>
+              <span>Get test estimate fast</span>
+            </div>
+          </div>
+          <span class="quick-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+
+        <a href="tests" class="quick-card quick-card--sky" data-route-link="tests">
+          <div class="quick-card-left">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <div>
+              <strong>Browse All Tests</strong>
+              <span>Search prices &amp; prep</span>
+            </div>
+          </div>
+          <span class="quick-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+
+        <a href="home-collection" class="quick-card quick-card--indigo" data-route-link="home-collection">
+          <div class="quick-card-left">
+            <span class="quick-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg>
+            </span>
+            <div>
+              <strong>Collection Areas</strong>
+              <span>Bhayandar East &amp; nearby</span>
+            </div>
+          </div>
+          <span class="quick-chevron" aria-hidden="true">&rsaquo;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. Test Your Vitals (5-Col Clinical Cards) + Searchable Test Catalog
+       ====================================================================== -->
+  <section id="tests" class="sec sec--glacier" data-routes="home,tests" aria-labelledby="vitals-heading">
     <div class="container">
       <div class="sec-head sec-head--center" data-reveal>
         <span class="eyebrow">Organ &amp; Test Directory</span>
-        <h2 id="vitals-heading" class="sec-title">Test Your <em>Vitals</em></h2>
+        <h2 id="vitals-heading" class="sec-title">Test Your <span>Vitals</span></h2>
         <p class="sec-sub">Select a vital category or search our diagnostic test directory below.</p>
       </div>
 
@@ -373,6 +479,13 @@
       </div>
 
       <div id="catalog-panel" class="catalog-panel" data-reveal>
+        <div class="catalog-finder-bar">
+          <div>
+            <strong>Not sure which tests to book?</strong>
+            <span>Select your symptoms or health goal to get instant test recommendations.</span>
+          </div>
+          <button type="button" class="finder-open-btn" data-open-finder>Smart Test Finder &rarr;</button>
+        </div>
         <div class="catalog-toolbar">
           <div class="catalog-search">
             <input id="catalog-q" type="search" placeholder="Filter tests by name (e.g. Thyroid, CBC, HbA1c)" aria-label="Filter diagnostic tests">
@@ -393,27 +506,38 @@
     </div>
   </section>
 
-    <!-- ======================================================================
-       3. Popular Health Packages (Dark-Green Cards + Mint CTA)
+  <!-- ======================================================================
+       3. Popular Health Packages (Top-Accented Clinical Cards)
        ====================================================================== -->
-  <section id="packages" class="sec" aria-labelledby="pkg-heading">
+  <section id="packages" class="sec" data-routes="home,health-packages" aria-labelledby="pkg-heading">
     <div class="container">
-      <div class="sec-head" data-reveal>
-        <span class="eyebrow">Curated Health Profiles</span>
-        <h2 id="pkg-heading" class="sec-title">Popular Health <em>Packages</em></h2>
-        <p class="sec-sub">Comprehensive preventive health panels with transparent pricing and digital reporting.</p>
+      <div class="pkg-head-row" data-reveal>
+        <div class="sec-head">
+          <span class="eyebrow">Curated Health Profiles</span>
+          <h2 id="pkg-heading" class="sec-title">Popular Health <span>Packages</span></h2>
+          <p class="sec-sub">Comprehensive preventive health panels with transparent pricing and digital reporting.</p>
+        </div>
+
+        <div class="pkg-controls">
+          <div class="pkg-tabs" role="tablist" aria-label="Filter health packages">
+            <button type="button" class="pkg-tab is-active" data-pkg-tab="all">All</button>
+            <button type="button" class="pkg-tab" data-pkg-tab="preventive">Full Body</button>
+            <button type="button" class="pkg-tab" data-pkg-tab="metabolic">Diabetes</button>
+            <button type="button" class="pkg-tab" data-pkg-tab="wellness">Vitamins</button>
+          </div>
+          <button type="button" id="pkg-compare-btn" class="pkg-compare-btn" aria-expanded="false" aria-controls="pkg-compare-wrap">Compare Packages</button>
+        </div>
       </div>
 
       <div class="pkg-grid">
-        <article class="pkg-card" data-reveal style="--reveal-delay: 50ms">
+        <article class="pkg-card" data-pkg-category="preventive" data-reveal style="--reveal-delay: 50ms">
           <div class="pkg-banner">
             <span class="pkg-banner-badge">Most Popular</span>
-            <div class="pkg-banner-save">Save 42%<span>Full preventive panel</span></div>
+            <span class="pkg-banner-save">Save 42%</span>
           </div>
           <div class="pkg-body">
             <div class="pkg-title-row">
               <h3 class="pkg-title">Full Body Checkup</h3>
-              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
             </div>
             <div class="pkg-chips">
               <span class="pkg-chip">70+ parameters</span>
@@ -425,21 +549,20 @@
               <s>₹2,600</s>
             </div>
             <div class="pkg-actions">
-              <button type="button" class="pkg-btn-details" data-pkg-details="Full Body Checkup">Details</button>
+              <button type="button" class="pkg-btn-details" data-pkg-details="Full Body Checkup">Parameters</button>
               <button type="button" class="pkg-btn-book" data-pkg-book="Full Body Checkup">Book now &rarr;</button>
             </div>
           </div>
         </article>
 
-        <article class="pkg-card" data-reveal style="--reveal-delay: 120ms">
+        <article class="pkg-card" data-pkg-category="metabolic" data-reveal style="--reveal-delay: 120ms">
           <div class="pkg-banner">
             <span class="pkg-banner-badge">Diabetes Control</span>
-            <div class="pkg-banner-save">Save 39%<span>3-month glucose tracking</span></div>
+            <span class="pkg-banner-save">Save 39%</span>
           </div>
           <div class="pkg-body">
             <div class="pkg-title-row">
               <h3 class="pkg-title">Diabetes Care Profile</h3>
-              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
             </div>
             <div class="pkg-chips">
               <span class="pkg-chip">HbA1c + Fasting</span>
@@ -451,21 +574,20 @@
               <s>₹900</s>
             </div>
             <div class="pkg-actions">
-              <button type="button" class="pkg-btn-details" data-pkg-details="Diabetes Care">Details</button>
+              <button type="button" class="pkg-btn-details" data-pkg-details="Diabetes Care">Parameters</button>
               <button type="button" class="pkg-btn-book" data-pkg-book="Diabetes Care">Book now &rarr;</button>
             </div>
           </div>
         </article>
 
-        <article class="pkg-card" data-reveal style="--reveal-delay: 190ms">
+        <article class="pkg-card" data-pkg-category="wellness" data-reveal style="--reveal-delay: 190ms">
           <div class="pkg-banner">
             <span class="pkg-banner-badge">Energy &amp; Immunity</span>
-            <div class="pkg-banner-save">Save 40%<span>Bone &amp; vitamin check</span></div>
+            <span class="pkg-banner-save">Save 40%</span>
           </div>
           <div class="pkg-body">
             <div class="pkg-title-row">
               <h3 class="pkg-title">Vitamin D &amp; B12 Profile</h3>
-              <span class="pkg-arrow-circle" aria-hidden="true">&#8594;</span>
             </div>
             <div class="pkg-chips">
               <span class="pkg-chip">Vit D + Vit B12</span>
@@ -477,28 +599,50 @@
               <s>₹1,500</s>
             </div>
             <div class="pkg-actions">
-              <button type="button" class="pkg-btn-details" data-pkg-details="Vitamin Profile">Details</button>
+              <button type="button" class="pkg-btn-details" data-pkg-details="Vitamin Profile">Parameters</button>
               <button type="button" class="pkg-btn-book" data-pkg-book="Vitamin Profile">Book now &rarr;</button>
             </div>
           </div>
         </article>
       </div>
+
+      <div id="pkg-compare-wrap" class="pkg-compare-wrap" hidden>
+        <table class="pkg-compare-table" aria-label="Health Package Comparison">
+          <thead>
+            <tr>
+              <th>Feature / Parameter</th>
+              <th>Full Body Checkup (₹1,499)</th>
+              <th>Diabetes Care (₹549)</th>
+              <th>Vitamin Profile (₹899)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>CBC &amp; ESR</td><td class="cmp-yes">Included</td><td class="cmp-no">—</td><td class="cmp-no">—</td></tr>
+            <tr><td>Thyroid (T3, T4, TSH)</td><td class="cmp-yes">Included</td><td class="cmp-no">—</td><td class="cmp-no">—</td></tr>
+            <tr><td>Lipid, Liver &amp; Kidney</td><td class="cmp-yes">Included</td><td class="cmp-no">—</td><td class="cmp-no">—</td></tr>
+            <tr><td>HbA1c &amp; Blood Sugar</td><td class="cmp-yes">Fasting Sugar</td><td class="cmp-yes">HbA1c + Fasting + Urine</td><td class="cmp-no">—</td></tr>
+            <tr><td>Vitamin D &amp; B12</td><td class="cmp-no">Optional add-on</td><td class="cmp-no">—</td><td class="cmp-yes">Included</td></tr>
+            <tr><td>Fasting Needed</td><td>8–10 hours</td><td>8–10 hours</td><td>No fasting needed</td></tr>
+            <tr><td>Report Delivery</td><td>Same day</td><td>Within 24 hrs</td><td>Within 24 hrs</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       4. Most Booked Health Checkups (4-Col Asymmetric Bento Grid)
+       4. Most Booked Health Checkups (Structured Clinical Grid)
        ====================================================================== -->
-  <section class="sec sec--mint" aria-labelledby="bento-heading">
+  <section class="sec sec--glacier" data-routes="home,health-packages" aria-labelledby="bento-heading">
     <div class="container">
       <div class="sec-head" data-reveal>
         <span class="eyebrow">Preventive &amp; Routine Care</span>
-        <h2 id="bento-heading" class="sec-title">Most Booked <em>Health Checkups</em></h2>
+        <h2 id="bento-heading" class="sec-title">Most Booked <span>Health Checkups</span></h2>
         <p class="sec-sub">Quick access to popular pathology profiles, home sample visits, and vital organ screenings.</p>
       </div>
 
       <div class="bento-grid">
-        <a href="#book" class="bento-card bento-card--gold bento-card--featured" data-pkg-book="Full Body Checkup" data-reveal style="--reveal-delay: 40ms">
+        <a href="book-appointment" class="bento-card bento-card--featured" data-pkg-book="Full Body Checkup" data-reveal style="--reveal-delay: 40ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Best Seller · 70+ Parameters</span>
@@ -508,12 +652,9 @@
             <span class="bento-arrow" aria-hidden="true">&#8599;</span>
           </div>
           <div class="bento-meta">Starts at ₹1,499 · Same-day digital report</div>
-          <svg class="bento-watermark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 15.3 6.8 18l1-5.8L3.6 8.1l5.8-.8L12 2z"></path>
-          </svg>
         </a>
 
-        <a href="#book" class="bento-card bento-card--green" data-pkg-book="Thyroid Profile" data-reveal style="--reveal-delay: 90ms">
+        <a href="book-appointment" class="bento-card" data-pkg-book="Thyroid Profile" data-reveal style="--reveal-delay: 90ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Hormones</span>
@@ -524,7 +665,7 @@
           <div class="bento-meta">T3, T4 &amp; TSH · ₹399</div>
         </a>
 
-        <a href="#tests" class="bento-card bento-card--gold" data-reveal style="--reveal-delay: 130ms">
+        <a href="tests" class="bento-card" data-route-link="tests" data-reveal style="--reveal-delay: 130ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Pathology</span>
@@ -535,7 +676,7 @@
           <div class="bento-meta">CBC, ESR &amp; Infections</div>
         </a>
 
-        <a href="#how" class="bento-card bento-card--gold" data-reveal style="--reveal-delay: 170ms">
+        <a href="home-collection" class="bento-card" data-route-link="home-collection" data-reveal style="--reveal-delay: 170ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Doorstep</span>
@@ -546,7 +687,7 @@
           <div class="bento-meta">Trained phlebotomist</div>
         </a>
 
-        <a href="#book" class="bento-card bento-card--green" data-pkg-book="Diabetes Care" data-reveal style="--reveal-delay: 210ms">
+        <a href="book-appointment" class="bento-card" data-pkg-book="Diabetes Care" data-reveal style="--reveal-delay: 210ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Sugar Care</span>
@@ -557,7 +698,7 @@
           <div class="bento-meta">HbA1c + Fasting · ₹549</div>
         </a>
 
-        <a href="#tests" class="bento-card bento-card--green bento-card--wide-bottom" data-reveal style="--reveal-delay: 250ms">
+        <a href="tests" class="bento-card bento-card--wide-bottom" data-route-link="tests" data-reveal style="--reveal-delay: 250ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Cardiac</span>
@@ -568,7 +709,7 @@
           <div class="bento-meta">Cholesterol &amp; Heart · ₹450</div>
         </a>
 
-        <a href="#tests" class="bento-card bento-card--gold bento-card--wide-bottom" data-reveal style="--reveal-delay: 290ms">
+        <a href="tests" class="bento-card bento-card--wide-bottom" data-route-link="tests" data-reveal style="--reveal-delay: 290ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Organs</span>
@@ -579,7 +720,7 @@
           <div class="bento-meta">LFT, KFT &amp; Uric Acid</div>
         </a>
 
-        <a href="#book" class="bento-card bento-card--green bento-card--wide-bottom" data-pkg-book="Vitamin Profile" data-reveal style="--reveal-delay: 330ms">
+        <a href="book-appointment" class="bento-card bento-card--wide-bottom" data-pkg-book="Vitamin Profile" data-reveal style="--reveal-delay: 330ms">
           <div class="bento-top">
             <div>
               <span class="bento-tag">Wellness</span>
@@ -594,9 +735,9 @@
   </section>
 
   <!-- ======================================================================
-       5. Why Choose Adinika Healthcare (2-Col Trust, Stats & Lab Showcase)
+       5. Why Choose Adinika Healthcare (2-Col Editorial Clinical Layout)
        ====================================================================== -->
-  <section id="why" class="sec" aria-labelledby="why-heading">
+  <section id="why" class="sec" data-routes="home,about-us" aria-labelledby="why-heading">
     <div class="container">
       <div class="why-grid">
         <div data-reveal>
@@ -604,13 +745,13 @@
           <h2 id="why-heading" class="why-display">Why Choose<span>Adinika Healthcare?</span></h2>
           <p class="sec-sub">Accurate testing, clean sample handling, and doctor-verified pathology reports you and your physician can rely on.</p>
 
-          <div class="why-stats gl-panel">
+          <div class="why-stats">
             <div class="why-stat">
-              <b>500+</b>
+              <b data-count-to="500" data-count-suffix="+">500+</b>
               <span>Diagnostic Tests</span>
             </div>
             <div class="why-stat">
-              <b>24 hrs</b>
+              <b data-count-to="24" data-count-suffix=" hrs">24 hrs</b>
               <span>Most Reports</span>
             </div>
             <div class="why-stat">
@@ -620,32 +761,32 @@
           </div>
 
           <div class="why-features">
-            <div class="why-feat gl-panel">
-              <span class="why-icon why-icon--green" aria-hidden="true">
+            <div class="why-feat">
+              <span class="why-icon why-icon--teal" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
               </span>
               <h3>Quality-Checked Testing</h3>
               <p>Automated analyzers calibrated with daily quality control protocols.</p>
             </div>
 
-            <div class="why-feat gl-panel">
-              <span class="why-icon why-icon--blue" aria-hidden="true">
+            <div class="why-feat">
+              <span class="why-icon why-icon--sky" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
               </span>
               <h3>Doctor-Verified Reports</h3>
               <p>Every diagnostic report is reviewed by a qualified pathologist.</p>
             </div>
 
-            <div class="why-feat gl-panel">
-              <span class="why-icon why-icon--amber" aria-hidden="true">
+            <div class="why-feat">
+              <span class="why-icon why-icon--coral" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
               </span>
               <h3>Home Sample Collection</h3>
               <p>Convenient doorstep visits by trained phlebotomists in Bhayandar East.</p>
             </div>
 
-            <div class="why-feat gl-panel">
-              <span class="why-icon why-icon--rose" aria-hidden="true">
+            <div class="why-feat">
+              <span class="why-icon why-icon--navy" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
               </span>
               <h3>Transparent Pricing</h3>
@@ -686,16 +827,16 @@
   <!-- ======================================================================
        6. How Does Home Sample Collection Work? + Booking & Report Cards
        ====================================================================== -->
-  <section id="how" class="sec sec--soft" aria-labelledby="how-heading">
+  <section id="how" class="sec sec--soft" data-routes="home,home-collection,book-appointment,contact-us" aria-labelledby="how-heading">
     <div class="container">
-      <div class="sec-head sec-head--center" data-reveal>
+      <div class="sec-head sec-head--center" data-routes="home,home-collection" data-reveal>
         <span class="eyebrow">5 Simple Steps</span>
-        <h2 id="how-heading" class="sec-title">How does home sample <em>collection work?</em></h2>
+        <h2 id="how-heading" class="sec-title">How does home sample <span>collection work?</span></h2>
         <p class="sec-sub">No queues, no early morning travel. Book online and let our phlebotomy team come to you.</p>
       </div>
 
-      <div class="steps-row" data-reveal>
-        <div class="step-card gl-panel">
+      <div class="steps-row" data-routes="home,home-collection" data-reveal>
+        <div class="step-card">
           <div class="step-visual">
             <span class="step-num">1</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 10h8M8 14h5"></path></svg>
@@ -704,9 +845,7 @@
           <p>Select your blood test or preventive package online.</p>
         </div>
 
-        <span class="step-connector" aria-hidden="true">&rsaquo;</span>
-
-        <div class="step-card gl-panel">
+        <div class="step-card">
           <div class="step-visual">
             <span class="step-num">2</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg>
@@ -715,9 +854,7 @@
           <p>Share your preferred date and contact details for confirmation.</p>
         </div>
 
-        <span class="step-connector" aria-hidden="true">&rsaquo;</span>
-
-        <div class="step-card gl-panel">
+        <div class="step-card">
           <div class="step-visual">
             <span class="step-num">3</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
@@ -726,9 +863,7 @@
           <p>A trained phlebotomist visits your doorstep safely.</p>
         </div>
 
-        <span class="step-connector" aria-hidden="true">&rsaquo;</span>
-
-        <div class="step-card gl-panel">
+        <div class="step-card">
           <div class="step-visual">
             <span class="step-num">4</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6M10 3v5l-4.5 7.5A3 3 0 0 0 8.1 20h7.8a3 3 0 0 0 2.6-4.5L14 8V3"></path></svg>
@@ -737,9 +872,7 @@
           <p>Samples are tested on quality-checked lab equipment.</p>
         </div>
 
-        <span class="step-connector" aria-hidden="true">&rsaquo;</span>
-
-        <div class="step-card gl-panel">
+        <div class="step-card">
           <div class="step-visual">
             <span class="step-num">5</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M9 15l2 2 4-4"></path></svg>
@@ -777,9 +910,51 @@
               <label for="d">Preferred date</label>
               <input id="d" type="date">
             </div>
+            <div class="form-field">
+              <label for="slot">Preferred time slot</label>
+              <select id="slot">
+                <option>Morning (7:00 – 9:00 AM)</option>
+                <option>Mid-Morning (9:30 AM – 12:00 PM)</option>
+                <option>Evening (4:00 – 7:00 PM)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pts">Patients</label>
+              <select id="pts">
+                <option>1 Person</option>
+                <option>2 Persons</option>
+                <option>Family (3+)</option>
+              </select>
+            </div>
           </div>
-          <button type="button" class="btn-pink form-submit" onclick="book()">Request a callback</button>
+
+          <div class="prep-advisor" aria-live="polite">
+            <div class="prep-advisor-head">
+              <span id="prep-badge" class="prep-badge">8–10 Hr Fasting Required</span>
+              <strong id="prep-slot-hint" style="color:var(--brand-deep)">Recommended: Morning slot (7:00 – 9:30 AM)</strong>
+            </div>
+            <ul id="prep-tips" class="prep-tips"></ul>
+          </div>
+
+          <button type="button" class="btn-coral form-submit" onclick="book()">Request a callback</button>
           <div id="ok" class="form-status" role="status"></div>
+
+          <div id="booking-slip" class="booking-slip" hidden>
+            <div class="booking-slip-head">
+              <strong>Appointment Request Pass</strong>
+              <span id="slip-ref" class="booking-slip-ref">AH-0000</span>
+            </div>
+            <div id="slip-details" class="booking-slip-grid"></div>
+            <button type="button" id="slip-print" class="pkg-btn-details" style="width:100%;height:38px">Print / Save Pass</button>
+          </div>
+
+          <div id="saved-bookings" class="saved-bookings" hidden>
+            <div class="saved-bookings-head">
+              <span>Your Recent Requests (This Browser)</span>
+              <button type="button" id="clear-saved-bookings" style="border:0;background:transparent;color:var(--coral);font-weight:700;cursor:pointer">Clear</button>
+            </div>
+            <div id="saved-bookings-list"></div>
+          </div>
         </div>
 
         <div class="booking-card booking-card--dark" id="reports">
@@ -795,7 +970,7 @@
               <input id="r2" type="tel" inputmode="numeric" placeholder="10-digit number">
             </div>
           </div>
-          <button type="button" class="pkg-btn-book form-submit" onclick="rep()">View report &rarr;</button>
+          <button type="button" class="btn-aqua form-submit" onclick="rep()">View report &rarr;</button>
           <div id="rk" class="form-status" role="status"></div>
         </div>
       </div>
@@ -803,13 +978,13 @@
   </section>
 
   <!-- ======================================================================
-       7. Featured Health Tests (Horizontal Slide Carousel)
+       7. Featured Health Tests Carousel
        ====================================================================== -->
-  <section class="sec" aria-labelledby="featured-heading">
+  <section class="sec" data-routes="home,health-packages" aria-labelledby="featured-heading">
     <div class="container">
       <div class="sec-head" data-reveal>
         <span class="eyebrow">Spotlight Panels</span>
-        <h2 id="featured-heading" class="sec-title">Featured <em>Health Tests</em></h2>
+        <h2 id="featured-heading" class="sec-title">Featured <span>Health Tests</span></h2>
       </div>
 
       <div class="promo-shell" data-promo-carousel data-reveal>
@@ -867,17 +1042,17 @@
   </section>
 
   <!-- ======================================================================
-       8. Patient Testimonials (3-Col Frosted Cards + Rating Pill)
+       8. Patient Experiences (Sample Reviews Section)
        ====================================================================== -->
-  <section class="sec sec--mint" aria-labelledby="reviews-heading">
+  <section class="sec sec--glacier" data-routes="home,about-us" aria-labelledby="reviews-heading">
     <div class="container">
       <div class="reviews-header" data-reveal>
         <div>
           <span class="eyebrow">Patient Experiences</span>
-          <h2 id="reviews-heading" class="sec-title">Families trust <em class="plum">Adinika.</em></h2>
+          <h2 id="reviews-heading" class="sec-title">Families trust <span>Adinika.</span></h2>
         </div>
 
-        <div class="rating-pill gl-panel">
+        <div class="rating-pill">
           <span class="rating-score">5.0</span>
           <div>
             <div class="rating-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
@@ -887,8 +1062,7 @@
       </div>
 
       <div class="reviews-grid">
-        <article class="review-card gl-panel" data-reveal style="--reveal-delay: 40ms">
-          <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+        <article class="review-card" data-reveal style="--reveal-delay: 40ms">
           <div>
             <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <p class="review-text">“Booked home sample collection for my parents in Bhayandar East. The phlebotomist arrived on time, was very gentle, and we received the PDF report the same evening.”</p>
@@ -902,8 +1076,7 @@
           </div>
         </article>
 
-        <article class="review-card gl-panel" data-reveal style="--reveal-delay: 110ms">
-          <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+        <article class="review-card" data-reveal style="--reveal-delay: 110ms">
           <div>
             <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <p class="review-text">“Clean, organized diagnostic centre with clear pricing on health packages. The Full Body Checkup report was easy to share directly with our family doctor.”</p>
@@ -917,8 +1090,7 @@
           </div>
         </article>
 
-        <article class="review-card gl-panel" data-reveal style="--reveal-delay: 180ms">
-          <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+        <article class="review-card" data-reveal style="--reveal-delay: 180ms">
           <div>
             <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <p class="review-text">“Very smooth experience for routine thyroid and HbA1c follow-up tests. Minimal waiting time and helpful guidance on fasting instructions beforehand.”</p>
@@ -936,46 +1108,53 @@
   </section>
 
   <!-- ======================================================================
-       9. Home Collection Coverage Areas (6-Col Frosted Chips)
+       9. Home Collection Coverage Areas
        ====================================================================== -->
-  <section class="sec" aria-labelledby="areas-heading">
+  <section class="sec" data-routes="home,home-collection,contact-us" aria-labelledby="areas-heading">
     <div class="container">
       <div class="sec-head sec-head--center" data-reveal>
         <span class="eyebrow">Local Coverage</span>
-        <h2 id="areas-heading" class="sec-title">Home Collection Around <em>Bhayandar East</em></h2>
+        <h2 id="areas-heading" class="sec-title">Home Collection Around <span>Bhayandar East</span></h2>
         <p class="sec-sub">Doorstep pathology sample pickup across nearby neighborhoods in Mira-Bhayandar.</p>
       </div>
 
+      <div class="area-checker" data-reveal>
+        <div class="area-checker-bar">
+          <input id="area-check-input" type="search" placeholder="Check your locality (e.g. Jesal Park, Navghar, Kanakia)" aria-label="Check home collection availability by area">
+        </div>
+        <div id="area-check-status" class="area-checker-status" role="status"></div>
+      </div>
+
       <div class="areas-grid" data-reveal>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Bhayandar East</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Navghar Road</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Jesal Park</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Indralok</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>BP Road</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Goddev</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Bhayandar West</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Kanakia</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Shanti Nagar</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Sheetal Nagar</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Beverly Park</div>
-        <div class="area-chip gl-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Mira Road East</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Bhayandar East</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Navghar Road</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Jesal Park</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Indralok</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>BP Road</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Goddev</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Bhayandar West</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Kanakia</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Shanti Nagar</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Sheetal Nagar</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Beverly Park</div>
+        <div class="area-chip"><span class="area-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Mira Road East</div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       10. Frequently Asked Questions (Frosted Glass Accordions)
+       10. Frequently Asked Questions
        ====================================================================== -->
-  <section id="faq" class="sec sec--faq" aria-labelledby="faq-heading">
+  <section id="faq" class="sec sec--glacier" data-routes="home,about-us,contact-us" aria-labelledby="faq-heading">
     <div class="container">
       <div class="sec-head sec-head--center" data-reveal>
         <div class="faq-icon-badge" aria-hidden="true">?</div>
-        <h2 id="faq-heading" class="sec-title">Frequently Asked <em class="clean">Questions</em></h2>
+        <h2 id="faq-heading" class="sec-title">Frequently Asked <span>Questions</span></h2>
         <p class="sec-sub">Quick answers about fasting preparation, home sample collection, and report delivery.</p>
       </div>
 
       <div class="faq-list" data-reveal>
-        <div class="faq-item gl-panel">
+        <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
             <span>Do I need to fast before my blood test?</span>
             <span class="faq-chevron" aria-hidden="true">&#9662;</span>
@@ -985,7 +1164,7 @@
           </div>
         </div>
 
-        <div class="faq-item gl-panel">
+        <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
             <span>How soon will I get my diagnostic report?</span>
             <span class="faq-chevron" aria-hidden="true">&#9662;</span>
@@ -995,7 +1174,7 @@
           </div>
         </div>
 
-        <div class="faq-item gl-panel">
+        <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
             <span>Is there an extra charge for home sample collection?</span>
             <span class="faq-chevron" aria-hidden="true">&#9662;</span>
@@ -1005,7 +1184,7 @@
           </div>
         </div>
 
-        <div class="faq-item gl-panel">
+        <div class="faq-item">
           <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
             <span>Can I book preventive health checkups without a doctor's prescription?</span>
             <span class="faq-chevron" aria-hidden="true">&#9662;</span>
@@ -1020,14 +1199,13 @@
 </main>
 
 <!-- ========================================================================
-     11. Dark Footer (#0f172a — 4 Columns + 5 Social Slots + Centered Copyright)
+     11. Footer (#081e2c — 4 Columns + 5 Social Slots + Centered Copyright)
      ======================================================================== -->
 <footer id="contact" class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <!-- Column 1: Brand, Tagline & Social Placeholders -->
       <div>
-        <a class="footer-logo" href="#top" aria-label="Adinika Healthcare Diagnostic Home">
+        <a class="footer-logo" href="./" data-route-link="home" aria-label="Adinika Healthcare Diagnostic Home">
           <span class="footer-logo-main">ADINIKA</span>
           <span class="footer-logo-sub">Healthcare Diagnostic</span>
         </a>
@@ -1065,37 +1243,33 @@
         </div>
       </div>
 
-      <!-- Column 2: Popular Services -->
       <div>
         <h4>Popular Services</h4>
         <ul class="footer-links">
-          <li><a href="#packages">Full Body Checkup</a></li>
-          <li><a href="#tests">Thyroid Profile (T3, T4, TSH)</a></li>
-          <li><a href="#packages">Diabetes Care &amp; HbA1c</a></li>
-          <li><a href="#packages">Vitamin D &amp; B12 Profile</a></li>
-          <li><a href="#tests">Complete Blood Count (CBC)</a></li>
-          <li><a href="#tests">Lipid Profile (Heart)</a></li>
-          <li><a href="#tests">Liver &amp; Kidney Function</a></li>
+          <li><a href="health-packages" data-route-link="health-packages">Full Body Checkup</a></li>
+          <li><a href="tests" data-route-link="tests">Thyroid Profile (T3, T4, TSH)</a></li>
+          <li><a href="health-packages" data-route-link="health-packages">Diabetes Care &amp; HbA1c</a></li>
+          <li><a href="health-packages" data-route-link="health-packages">Vitamin D &amp; B12 Profile</a></li>
+          <li><a href="tests" data-route-link="tests">Complete Blood Count (CBC)</a></li>
+          <li><a href="tests" data-route-link="tests">Lipid Profile (Heart)</a></li>
+          <li><a href="tests" data-route-link="tests">Liver &amp; Kidney Function</a></li>
         </ul>
       </div>
 
-      <!-- Column 3: Quick Links -->
       <div>
         <h4>Quick Links</h4>
         <ul class="footer-links">
-          <li><a href="#top">Home</a></li>
-          <li><a href="#why">About Us</a></li>
-          <li><a href="#bento-heading">Most Booked Checkups</a></li>
-          <li><a href="#tests">Test Directory</a></li>
-          <li><a href="#how">Home Sample Collection</a></li>
-          <li><a href="#reports">Download Report</a></li>
-          <li><a href="#areas-heading">Service Areas</a></li>
-          <li><a href="#faq">FAQs</a></li>
-          <li><a href="#book">Book Appointment</a></li>
+          <li><a href="./" data-route-link="home">Home</a></li>
+          <li><a href="about-us" data-route-link="about-us">About Us</a></li>
+          <li><a href="health-packages" data-route-link="health-packages">Health Packages</a></li>
+          <li><a href="tests" data-route-link="tests">Test Directory</a></li>
+          <li><a href="home-collection" data-route-link="home-collection">Home Sample Collection</a></li>
+          <li><a href="contact-us" data-route-link="contact-us">Service Areas</a></li>
+          <li><a href="about-us" data-route-link="about-us">FAQs</a></li>
+          <li><a href="book-appointment" data-route-link="book-appointment">Book Appointment</a></li>
         </ul>
       </div>
 
-      <!-- Column 4: Contact Us -->
       <div>
         <h4>Contact Us</h4>
         <address class="footer-address">
@@ -1103,8 +1277,8 @@
           <p>Bhayandar East, Mira-Bhayandar, Maharashtra</p>
           <!-- Replace with your verified phone number & clinic email when ready -->
           <div class="footer-contact-links">
-            <a href="#book">Booking Desk: Request Home Visit Callback</a>
-            <a href="#reports">Reports: Check Report Status</a>
+            <a href="book-appointment" data-route-link="book-appointment">Booking Desk: Request Home Visit Callback</a>
+            <a href="contact-us" data-route-link="contact-us">Contact &amp; Report Desk</a>
           </div>
         </address>
       </div>
@@ -1127,7 +1301,101 @@
       <button type="button" id="pkg-modal-close" class="modal-close" aria-label="Close package details">&times;</button>
     </div>
     <ul id="pkg-modal-list" class="modal-list"></ul>
-    <button type="button" id="pkg-modal-book" class="pkg-btn-book" style="width:100%">Book this package &rarr;</button>
+    <button type="button" id="pkg-modal-book" class="btn-coral" style="width:100%">Book this package &rarr;</button>
+  </div>
+</div>
+
+<!-- Smart Test Finder Modal -->
+<div id="finder-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="finder-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="finder-title">Smart Test Finder</h3>
+        <small style="color:var(--text-muted);font-size:13.5px">Choose symptoms or goals to see recommended diagnostic tests.</small>
+      </div>
+      <button type="button" id="finder-close" class="modal-close" aria-label="Close test finder">&times;</button>
+    </div>
+
+    <div class="form-field">
+      <label for="finder-age">Age Group</label>
+      <select id="finder-age">
+        <option value="under30">Under 30 years</option>
+        <option value="30to50" selected>30 – 50 years</option>
+        <option value="50+">50+ years</option>
+      </select>
+    </div>
+
+    <div style="margin-top:12px;font-size:12.5px;font-weight:700">Select symptoms or goals:</div>
+    <div class="finder-chips" role="group" aria-label="Symptoms and health goals">
+      <button type="button" class="finder-chip is-selected" data-symptom="fatigue">Fatigue / Low Energy</button>
+      <button type="button" class="finder-chip" data-symptom="hair">Hair Fall</button>
+      <button type="button" class="finder-chip" data-symptom="weight">Weight Changes</button>
+      <button type="button" class="finder-chip" data-symptom="sugar">Frequent Thirst / Sugar</button>
+      <button type="button" class="finder-chip" data-symptom="heart">Heart &amp; Cholesterol</button>
+      <button type="button" class="finder-chip" data-symptom="bone">Joint / Bone Pain</button>
+      <button type="button" class="finder-chip" data-symptom="annual">Annual Full Checkup</button>
+    </div>
+
+    <div class="finder-results">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--brand-deep)">
+        <span>Recommended Tests</span>
+        <span>Total: <b id="finder-total">₹0</b></span>
+      </div>
+      <div id="finder-list"></div>
+    </div>
+
+    <button type="button" id="finder-add-all" class="btn-coral" style="width:100%">Add Recommended to Basket &rarr;</button>
+  </div>
+</div>
+
+<!-- Upload Prescription Modal -->
+<div id="rx-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rx-modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="rx-modal-title">Upload Prescription</h3>
+        <small style="color:var(--text-muted);font-size:13.5px">Share your doctor's prescription for test pricing &amp; home collection booking.</small>
+      </div>
+      <button type="button" id="rx-modal-close" class="modal-close" aria-label="Close upload prescription">&times;</button>
+    </div>
+    <label class="rx-dropzone" for="rx-file">
+      <input id="rx-file" type="file" accept=".jpg,.jpeg,.png,.pdf">
+      <strong style="color:var(--brand);font-size:14.5px">Click to attach prescription</strong>
+      <span id="rx-file-name" style="font-size:12.5px;color:var(--text-muted)">Choose prescription image or PDF (.jpg, .png, .pdf)</span>
+    </label>
+    <div class="form-field">
+      <label for="rx-phone">Mobile number for callback</label>
+      <input id="rx-phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
+    </div>
+    <button type="button" id="rx-submit" class="btn-coral form-submit">Submit Prescription &rarr;</button>
+    <div id="rx-status" class="form-status" role="status"></div>
+  </div>
+</div>
+
+<!-- Selected Tests Basket Slide-Over Drawer -->
+<div id="basket-backdrop" class="ah-drawer-backdrop" hidden></div>
+<aside id="basket-drawer" class="basket-drawer" role="dialog" aria-modal="true" aria-labelledby="basket-heading" hidden>
+  <div class="basket-head">
+    <h3 id="basket-heading">Selected Tests Basket</h3>
+    <button type="button" id="basket-close" class="ah-drawer-close" aria-label="Close tests basket">&times;</button>
+  </div>
+  <div id="basket-list" class="basket-body"></div>
+  <div class="basket-foot">
+    <div class="basket-total">
+      <span>Estimated Total</span>
+      <span id="basket-total-price">₹0</span>
+    </div>
+    <button type="button" id="basket-proceed" class="btn-coral" style="width:100%">Proceed to Book &rarr;</button>
+  </div>
+</aside>
+
+<!-- Dismissible Floating Assistance Callback Bar -->
+<div id="float-assist" class="float-assist" role="region" aria-label="Quick callback assistance">
+  <div id="float-assist-copy" class="float-assist-copy">Need help choosing tests? <strong>Get a free callback</strong> from our lab desk.</div>
+  <div class="float-assist-form">
+    <input id="float-assist-phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" aria-label="Mobile number for quick callback">
+    <button type="button" id="float-assist-submit" class="float-assist-btn">Call Me Back</button>
+    <button type="button" id="float-assist-close" class="float-assist-close" aria-label="Dismiss callback bar">&times;</button>
   </div>
 </div>
 

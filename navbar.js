@@ -1,7 +1,5 @@
 /* ==========================================================================
-   Adinika Healthcare Diagnostic — Header & Navigation Behavior
-   Handles accessible slide-out drawer, active link indicator,
-   animated typewriter search placeholder, and live search listbox.
+   Adinika Healthcare Diagnostic — Header, Typewriter Search & Drawer
    ========================================================================== */
 
 (function () {
@@ -11,7 +9,6 @@
   var backdrop = document.getElementById("ah-drawer-backdrop");
   var closeBtn = document.getElementById("ah-drawer-close");
   var toggleButtons = document.querySelectorAll("[data-ah-drawer-toggle]");
-  var navLinks = document.querySelectorAll("[data-ah-nav-link]");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var lastTrigger = null;
@@ -141,36 +138,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Active Navigation Link Indicator
-     ------------------------------------------------------------------------ */
-  function setActiveLink(targetHref) {
-    if (!targetHref) return;
-    navLinks.forEach(function (link) {
-      var match = link.getAttribute("href") === targetHref;
-      link.classList.toggle("is-active", match);
-      if (match) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-  }
-
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-      setActiveLink(link.getAttribute("href"));
-    });
-  });
-
-  window.addEventListener("hashchange", function () {
-    if (window.location.hash) {
-      setActiveLink(window.location.hash);
-    }
-  });
-
-  /* ------------------------------------------------------------------------
-     3. Animated Typewriter Search Placeholder (matches reference)
-     Cycles test names character-by-character with green highlight & "|" cursor
+     2. Animated Typewriter Search Placeholder
      ------------------------------------------------------------------------ */
   var searchTerms = [
     "Thyroid Profile",
@@ -184,7 +152,6 @@
   var termIndex = 0;
   var charIndex = 0;
   var isDeleting = false;
-  var typeTimer = null;
 
   function renderTypedTerm(text) {
     termSlots.forEach(function (slot) {
@@ -207,10 +174,10 @@
 
       if (charIndex >= currentWord.length) {
         isDeleting = true;
-        typeTimer = setTimeout(stepTypewriter, 1600);
+        setTimeout(stepTypewriter, 1600);
         return;
       }
-      typeTimer = setTimeout(stepTypewriter, 80);
+      setTimeout(stepTypewriter, 80);
     } else {
       charIndex -= 1;
       renderTypedTerm(currentWord.slice(0, Math.max(0, charIndex)));
@@ -218,10 +185,10 @@
       if (charIndex <= 0) {
         isDeleting = false;
         termIndex = (termIndex + 1) % searchTerms.length;
-        typeTimer = setTimeout(stepTypewriter, 320);
+        setTimeout(stepTypewriter, 320);
         return;
       }
-      typeTimer = setTimeout(stepTypewriter, 42);
+      setTimeout(stepTypewriter, 42);
     }
   }
 
@@ -230,7 +197,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Header Test-Search Dropdown Listbox
+     3. Header Test-Search Dropdown Listbox
      ------------------------------------------------------------------------ */
   function getCatalog() {
     return Array.isArray(window.T) ? window.T : [];
@@ -240,14 +207,17 @@
     if (typeof window.filterCatalogByQuery === "function") {
       window.filterCatalogByQuery(testName);
     }
-    var testsSection = document.getElementById("tests");
-    if (testsSection) {
-      testsSection.scrollIntoView({
-        behavior: reducedMotion.matches ? "auto" : "smooth",
-        block: "start"
-      });
-    } else {
-      window.location.hash = "#tests";
+    if (typeof window.navigateToRoute === "function") {
+      window.navigateToRoute("tests");
+    }
+    var panel = document.getElementById("catalog-panel");
+    if (panel) {
+      setTimeout(function () {
+        panel.scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+          block: "nearest"
+        });
+      }, 60);
     }
   }
 
@@ -275,17 +245,21 @@
 
     function renderList(query) {
       var term = query.trim().toLowerCase();
-      if (!term) {
-        closeList();
-        return;
-      }
-
-      var matches = getCatalog().filter(function (item) {
-        return item[0].toLowerCase().indexOf(term) !== -1;
-      });
+      var catalog = getCatalog();
+      var isPopularMode = !term;
+      var matches = isPopularMode
+        ? catalog.slice(0, 5)
+        : catalog.filter(function (item) {
+            return item[0].toLowerCase().indexOf(term) !== -1;
+          });
 
       listbox.innerHTML = "";
       activeIndex = -1;
+
+      var headerLabel = document.createElement("div");
+      headerLabel.className = "ah-search-group-label";
+      headerLabel.textContent = isPopularMode ? "Popular Tests & Checkups" : "Matching Tests";
+      listbox.appendChild(headerLabel);
 
       if (!matches.length) {
         var emptyEl = document.createElement("div");
@@ -294,26 +268,50 @@
         listbox.appendChild(emptyEl);
       } else {
         matches.slice(0, 6).forEach(function (item, idx) {
-          var opt = document.createElement("button");
-          opt.type = "button";
+          var opt = document.createElement("div");
           opt.className = "ah-search-item";
           opt.setAttribute("role", "option");
           opt.setAttribute("aria-selected", "false");
+          opt.setAttribute("tabindex", "-1");
           opt.id = listbox.id + "-opt-" + idx;
 
           var nameSpan = document.createElement("span");
           nameSpan.textContent = item[0];
-          var priceStrong = document.createElement("strong");
-          priceStrong.textContent = "₹" + item[1];
-
-          opt.appendChild(nameSpan);
-          opt.appendChild(priceStrong);
-          opt.addEventListener("click", function () {
+          nameSpan.style.flex = "1";
+          nameSpan.style.cursor = "pointer";
+          nameSpan.addEventListener("click", function () {
             input.value = item[0];
             syncPlaceholderVisibility();
             closeList();
             selectTest(item[0]);
           });
+
+          var rightWrap = document.createElement("span");
+          rightWrap.style.display = "inline-flex";
+          rightWrap.style.alignItems = "center";
+          rightWrap.style.gap = "8px";
+
+          var priceStrong = document.createElement("strong");
+          priceStrong.textContent = "₹" + item[1];
+
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "test-add-btn";
+          addBtn.textContent = "+ Add";
+          addBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (typeof window.addToBasket === "function") {
+              window.addToBasket(item[0], item[1]);
+              addBtn.textContent = "Added";
+              addBtn.classList.add("is-added");
+            }
+          });
+
+          rightWrap.appendChild(priceStrong);
+          rightWrap.appendChild(addBtn);
+
+          opt.appendChild(nameSpan);
+          opt.appendChild(rightWrap);
           listbox.appendChild(opt);
         });
       }
@@ -338,9 +336,7 @@
 
     input.addEventListener("focus", function () {
       syncPlaceholderVisibility();
-      if (input.value.trim()) {
-        renderList(input.value);
-      }
+      renderList(input.value);
     });
 
     input.addEventListener("blur", function () {

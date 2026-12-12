@@ -1,33 +1,33 @@
 /* ==========================================================================
-   Adinika Healthcare Diagnostic — Header & Navigation Styles
-   Matched to simiradiagnostics.com color palette & layout
+   Adinika Healthcare Diagnostic — Original Clinical Header Styles
+   Palette: Deep Medical Teal (#0a4f6e), Medical Aqua (#0ea5a4),
+            Clinical Coral (#e15b42), Slate Navy (#0f2438)
    ========================================================================== */
 
 :root {
-  --ah-brand: #006548;
-  --ah-brand-dark: #024935;
-  --ah-brand-teal: #0ca87b;
-  --ah-brand-deep: #06251c;
-  --ah-brand-tint: #e6f4ef;
-  --ah-brand-border: #a7dfc9;
-  --ah-ink: #0f172a;
-  --ah-ink-nav: #374151;
-  --ah-muted: #64748b;
-  --ah-placeholder: #9ca3af;
+  --ah-brand: #0a4f6e;
+  --ah-brand-deep: #06364d;
+  --ah-aqua: #0ea5a4;
+  --ah-aqua-soft: #e6f6f6;
+  --ah-aqua-border: #b3e2e1;
+  --ah-coral: #e15b42;
+  --ah-coral-hover: #c94a32;
+  --ah-ink: #0f2438;
+  --ah-ink-nav: #334e68;
+  --ah-muted: #5a7184;
+  --ah-placeholder: #7b90a1;
   --ah-white: #ffffff;
-  --ah-surface: #f8fafc;
-  --ah-line: #e2e8f0;
-  --ah-focus: #f1497f;
-  --ah-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ah-surface: #f4f9fb;
+  --ah-line: #d8e6ee;
+  --ah-font: Inter, "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Ensure anchor scrolls clear the sticky header */
 html {
-  scroll-padding-top: 116px;
+  scroll-padding-top: 118px;
 }
 
 /* --------------------------------------------------------------------------
-   Header Shell & Top Utility Strip
+   Header Shell & Top Clinical Utility Bar
    -------------------------------------------------------------------------- */
 .ah-header {
   position: sticky;
@@ -35,8 +35,8 @@ html {
   z-index: 50;
   font-family: var(--ah-font);
   background: var(--ah-white);
-  border-bottom: 1px solid #f1f5f9;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--ah-line);
+  box-shadow: 0 4px 18px -12px rgba(15, 36, 56, 0.16);
 }
 
 .ah-header *,
@@ -49,17 +49,16 @@ html {
 }
 
 .ah-topbar {
-  background: linear-gradient(90deg, #06251c 0%, #0ca87b 70%, #024935 99%);
+  background: var(--ah-brand-deep);
   color: var(--ah-white);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  line-height: 1.5;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
 }
 
 .ah-container {
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -69,12 +68,14 @@ html {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 33px;
+  min-height: 34px;
 }
 
 .ah-topbar-promo {
-  color: var(--ah-white);
-  opacity: 0.92;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #dbeafe;
   min-width: 0;
   flex: 1 1 auto;
   white-space: nowrap;
@@ -82,21 +83,34 @@ html {
   text-overflow: ellipsis;
 }
 
+.ah-topbar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  flex-shrink: 0;
+}
+
 .ah-topbar-links {
   display: flex;
   align-items: center;
   gap: 20px;
   flex-shrink: 0;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .ah-topbar-links a {
-  color: var(--ah-white);
+  color: #e2e8f0;
   text-decoration: none;
   transition: color 0.16s ease;
 }
 
-.ah-topbar-links a:hover {
-  color: #86efac;
+.ah-topbar-links a:hover,
+.ah-topbar-links a.is-active {
+  color: #5eead4;
 }
 
 /* --------------------------------------------------------------------------
@@ -111,8 +125,8 @@ html {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: 76px;
+  gap: 18px;
+  height: 74px;
 }
 
 .ah-left-group {
@@ -124,54 +138,79 @@ html {
 
 .ah-brand {
   display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
-  color: var(--ah-brand);
-  line-height: 1.05;
-  padding: 4px 0;
   flex-shrink: 0;
 }
 
+.ah-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--ah-brand);
+  color: var(--ah-white);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ah-brand:hover .ah-brand-mark {
+  background: var(--ah-aqua);
+  transform: translateY(-1px);
+}
+
+.ah-brand-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ah-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
 .ah-brand-main {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--ah-brand);
+  color: var(--ah-brand-deep);
 }
 
 .ah-brand-sub {
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ah-brand-dark);
+  color: var(--ah-aqua);
   margin-top: 2px;
 }
 
-/* Search + Location Bar */
+/* Structured Search + Location Box */
 .ah-search-wrap {
   position: relative;
-  flex: 1 1 280px;
-  max-width: 410px;
-  min-width: 190px;
+  flex: 1 1 250px;
+  max-width: 390px;
+  min-width: 170px;
 }
 
 .ah-search-bar {
   display: flex;
   align-items: center;
-  height: 48px;
-  background: var(--ah-white);
+  height: 44px;
+  background: var(--ah-surface);
   border: 1px solid var(--ah-line);
-  border-radius: 9999px;
-  padding: 4px 6px 4px 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  border-radius: 12px;
+  padding: 4px 5px 4px 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .ah-search-bar:focus-within {
-  border-color: var(--ah-brand);
-  box-shadow: 0 0 0 3px rgba(0, 101, 72, 0.1);
+  background: var(--ah-white);
+  border-color: var(--ah-aqua);
+  box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.14);
 }
 
 .ah-location {
@@ -181,17 +220,17 @@ html {
   padding-right: 10px;
   margin-right: 8px;
   border-right: 1px solid var(--ah-line);
-  color: var(--ah-ink);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--ah-brand-deep);
+  font-size: 12.5px;
+  font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .ah-location svg {
-  width: 15px;
-  height: 15px;
-  color: var(--ah-brand);
+  width: 14px;
+  height: 14px;
+  color: var(--ah-aqua);
   flex-shrink: 0;
 }
 
@@ -210,7 +249,7 @@ html {
   background: transparent;
   color: var(--ah-ink);
   font-family: var(--ah-font);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
   padding: 6px 8px 6px 2px;
   outline: none;
@@ -222,7 +261,6 @@ html {
   color: transparent;
 }
 
-/* Two-tone animated typewriter placeholder ("Search for " + green typed test + "|") */
 .ah-search-placeholder {
   position: absolute;
   left: 2px;
@@ -247,12 +285,12 @@ html {
 
 .ah-ph-term {
   color: var(--ah-brand);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ah-ph-cursor {
   display: inline-block;
-  color: var(--ah-brand);
+  color: var(--ah-aqua);
   font-weight: 400;
   margin-left: 1px;
   animation: ah-blink 0.9s steps(1, end) infinite;
@@ -271,11 +309,11 @@ html {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border: 0;
-  border-radius: 9999px;
-  background: rgba(0, 101, 72, 0.1);
+  border-radius: 9px;
+  background: var(--ah-aqua-soft);
   color: var(--ah-brand);
   cursor: pointer;
   flex-shrink: 0;
@@ -288,8 +326,8 @@ html {
 }
 
 .ah-search-btn svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Search Autocomplete Dropdown Listbox */
@@ -300,8 +338,8 @@ html {
   right: 0;
   background: var(--ah-white);
   border: 1px solid var(--ah-line);
-  border-radius: 14px;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 16px 34px rgba(15, 36, 56, 0.14);
   overflow: hidden;
   z-index: 60;
 }
@@ -316,13 +354,13 @@ html {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  padding: 11px 16px;
+  padding: 10px 14px;
   border: 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--ah-surface);
   background: var(--ah-white);
   color: var(--ah-ink);
   font-family: var(--ah-font);
-  font-size: 14px;
+  font-size: 13.5px;
   text-align: left;
   cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease;
@@ -334,8 +372,8 @@ html {
 
 .ah-search-item:hover,
 .ah-search-item[aria-selected="true"] {
-  background: var(--ah-brand-tint);
-  color: var(--ah-brand);
+  background: var(--ah-aqua-soft);
+  color: var(--ah-brand-deep);
 }
 
 .ah-search-item strong {
@@ -345,12 +383,12 @@ html {
 }
 
 .ah-search-empty {
-  padding: 12px 16px;
-  font-size: 13.5px;
+  padding: 12px 14px;
+  font-size: 13px;
   color: var(--ah-muted);
 }
 
-/* Primary Nav Frosted-Pill Track */
+/* Clean Inline Navigation with Animated Bottom Underline */
 .ah-nav {
   display: flex;
   align-items: center;
@@ -360,53 +398,118 @@ html {
 .ah-nav-list {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 22px;
   list-style: none;
   margin: 0;
-  padding: 4px;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid var(--ah-line);
-  border-radius: 9999px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.04);
+  padding: 0;
 }
 
 .ah-nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  height: 36px;
-  padding: 0 13px;
-  border-radius: 9999px;
-  border: 1px solid transparent;
+  height: 74px;
+  padding: 0 2px;
   color: var(--ah-ink-nav);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  transition: color 0.16s ease;
+}
+
+.ah-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--ah-aqua);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ah-nav-link:hover {
   color: var(--ah-brand);
 }
 
-.ah-nav-link.is-active {
-  background: var(--ah-brand-tint);
-  border-color: var(--ah-brand-border);
-  color: var(--ah-brand);
+.ah-nav-link:hover::after,
+.ah-nav-link.is-active::after {
+  transform: scaleX(1);
 }
 
-/* Right-side Integrated CTA */
+.ah-nav-link.is-active {
+  color: var(--ah-brand);
+  font-weight: 700;
+}
+
+/* Right-side Primary CTA & Test Basket Button */
 .ah-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
-.ah-divider {
-  width: 1px;
-  height: 24px;
-  background: var(--ah-line);
+.ah-basket-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ah-line);
+  background: var(--ah-surface);
+  color: var(--ah-brand-deep);
+  font-family: var(--ah-font);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ah-basket-btn:hover {
+  background: var(--ah-aqua-soft);
+  border-color: var(--ah-aqua-border);
+}
+
+.ah-basket-btn svg {
+  width: 17px;
+  height: 17px;
+  color: var(--ah-brand);
+}
+
+.ah-basket-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--ah-brand);
+  color: var(--ah-white);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ah-basket-count[data-count="0"] {
+  background: var(--ah-muted);
+}
+
+.ah-search-group-label {
+  padding: 8px 14px 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ah-muted);
+  background: var(--ah-surface);
+  border-bottom: 1px solid var(--ah-line);
 }
 
 .ah-cta {
@@ -414,24 +517,24 @@ html {
   align-items: center;
   justify-content: center;
   height: 40px;
-  padding: 0 22px;
-  border-radius: 9999px;
-  background: var(--ah-ink);
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--ah-coral);
   color: var(--ah-white);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  box-shadow: 0 6px 16px -6px rgba(225, 91, 66, 0.55);
+  transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
 .ah-cta:hover {
-  background: #1e293b;
+  background: var(--ah-coral-hover);
   transform: translateY(-1px);
 }
 
-/* Tablet Menu Toggle (shown 768px - 1023px) */
+/* Tablet Menu Toggle (768px - 1023px) */
 .ah-menu-toggle {
   display: none;
   align-items: center;
@@ -439,18 +542,17 @@ html {
   width: 40px;
   height: 40px;
   border: 1px solid var(--ah-line);
-  border-radius: 9999px;
+  border-radius: 10px;
   background: var(--ah-surface);
-  color: var(--ah-ink);
+  color: var(--ah-brand-deep);
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
 }
 
 .ah-menu-toggle:hover {
-  background: var(--ah-brand-tint);
-  border-color: var(--ah-brand-border);
-  color: var(--ah-brand);
+  background: var(--ah-aqua-soft);
+  border-color: var(--ah-aqua-border);
 }
 
 .ah-menu-toggle svg {
@@ -459,7 +561,7 @@ html {
 }
 
 /* --------------------------------------------------------------------------
-   Mobile Header (< 768px) — Reference Primary Green Rounded-Bottom Header
+   Mobile Header (< 768px) — Clean Structured Clinical Two-Row Bar
    -------------------------------------------------------------------------- */
 .ah-mobile-bar {
   display: none;
@@ -471,71 +573,41 @@ html {
   }
 
   .ah-search-wrap {
-    max-width: 490px;
+    max-width: 430px;
   }
 }
 
-/* Compact Desktop Scaling (1024px - 1279px) */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .ah-container {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .ah-navbar-inner {
-    gap: 10px;
-  }
-
-  .ah-brand-main {
-    font-size: 17.5px;
-  }
-
-  .ah-brand-sub {
-    font-size: 8.5px;
-    letter-spacing: 0.05em;
+    gap: 12px;
   }
 
   .ah-search-wrap {
-    flex: 1 1 130px;
-    min-width: 130px;
-    max-width: 210px;
+    flex: 1 1 150px;
+    min-width: 140px;
+    max-width: 230px;
   }
 
-  .ah-search-bar {
-    height: 42px;
-    padding: 3px 4px 3px 12px;
-  }
-
-  .ah-search-input,
-  .ah-search-placeholder {
-    font-size: 12.5px;
-  }
-
-  .ah-search-btn {
-    width: 34px;
-    height: 34px;
+  .ah-nav-list {
+    gap: 14px;
   }
 
   .ah-nav-link {
-    height: 34px;
-    padding: 0 10px;
     font-size: 13px;
   }
 
-  .ah-actions {
-    gap: 8px;
-  }
-
   .ah-cta {
-    height: 38px;
     padding: 0 14px;
     font-size: 13px;
   }
 }
 
-/* Tablet Adaptation (768px - 1023px) */
 @media (max-width: 1023px) {
-  .ah-nav,
-  .ah-divider {
+  .ah-nav {
     display: none;
   }
 
@@ -544,7 +616,7 @@ html {
   }
 
   .ah-navbar-inner {
-    height: 70px;
+    height: 68px;
     gap: 12px;
   }
 
@@ -553,17 +625,16 @@ html {
   }
 }
 
-/* Mobile Layout (< 768px) */
 @media (max-width: 767px) {
   html {
     scroll-padding-top: 84px;
   }
 
   .ah-header {
-    background: transparent;
-    border-bottom: 0;
-    box-shadow: none;
-    top: -58px;
+    background: var(--ah-white);
+    border-bottom: 1px solid var(--ah-line);
+    box-shadow: 0 6px 20px -14px rgba(15, 36, 56, 0.25);
+    top: -56px;
   }
 
   .ah-topbar,
@@ -573,12 +644,9 @@ html {
 
   .ah-mobile-bar {
     display: block;
-    background: var(--ah-brand);
-    color: var(--ah-white);
-    padding: 12px 16px 14px;
-    border-bottom-left-radius: 24px;
-    border-bottom-right-radius: 24px;
-    box-shadow: 0 14px 32px -14px rgba(2, 73, 53, 0.7);
+    background: var(--ah-white);
+    color: var(--ah-ink);
+    padding: 10px 16px 12px;
   }
 
   .ah-mobile-top {
@@ -586,13 +654,13 @@ html {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .ah-mobile-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
   }
 
@@ -600,47 +668,65 @@ html {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--ah-white);
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ah-line);
+    border-radius: 9px;
+    background: var(--ah-surface);
+    color: var(--ah-brand-deep);
     cursor: pointer;
     padding: 0;
     flex-shrink: 0;
   }
 
   .ah-mobile-toggle svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
+  }
+
+  .ah-brand--mobile {
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 7px;
+  }
+
+  .ah-brand--mobile .ah-brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
   }
 
   .ah-brand--mobile .ah-brand-main {
-    color: var(--ah-white);
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .ah-brand--mobile .ah-brand-sub {
-    color: #bbf7d0;
-    font-size: 9px;
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .ah-mobile-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .ah-mobile-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 36px;
-    padding: 0 14px;
-    border-radius: 9999px;
-    background: #f1497f;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    background: var(--ah-coral);
     color: var(--ah-white);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(241, 73, 127, 0.45);
   }
 
   .ah-mobile-search {
@@ -648,9 +734,7 @@ html {
   }
 
   .ah-mobile-search .ah-search-bar {
-    height: 46px;
-    border: 0;
-    padding: 4px 6px 4px 14px;
+    height: 44px;
   }
 }
 
@@ -660,7 +744,7 @@ html {
 .ah-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(6, 54, 77, 0.52);
   backdrop-filter: blur(4px);
   z-index: 90;
   opacity: 0;
@@ -701,9 +785,9 @@ html {
 }
 
 .ah-drawer-head {
-  background: var(--ah-brand);
+  background: var(--ah-brand-deep);
   color: var(--ah-white);
-  padding: 22px 18px;
+  padding: 20px 18px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -717,8 +801,8 @@ html {
 }
 
 .ah-drawer-subtitle {
-  font-size: 12.5px;
-  color: #bbf7d0;
+  font-size: 12px;
+  color: #99f6e4;
   margin-top: 4px;
 }
 
@@ -728,9 +812,9 @@ html {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
   color: var(--ah-white);
   font-size: 20px;
   line-height: 1;
@@ -770,11 +854,11 @@ html {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  min-height: 46px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: 10px;
   color: var(--ah-ink);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -782,7 +866,7 @@ html {
 
 .ah-drawer-link:hover,
 .ah-drawer-link.is-active {
-  background: var(--ah-brand-tint);
+  background: var(--ah-aqua-soft);
   color: var(--ah-brand);
 }
 
@@ -803,32 +887,32 @@ html {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--ah-brand);
+  height: 46px;
+  border-radius: 10px;
+  background: var(--ah-coral);
   color: var(--ah-white);
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
 }
 
 .ah-drawer-cta:hover {
-  background: var(--ah-brand-dark);
+  background: var(--ah-coral-hover);
 }
 
-/* Visible Focus Indicators */
 .ah-header :focus-visible,
 .ah-drawer :focus-visible {
-  outline: 3px solid var(--ah-focus);
+  outline: 3px solid var(--ah-coral);
   outline-offset: 2px;
 }
 
-/* Respect Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
   .ah-topbar-links a,
+  .ah-brand-mark,
   .ah-search-bar,
   .ah-search-btn,
   .ah-nav-link,
+  .ah-nav-link::after,
   .ah-cta,
   .ah-drawer-backdrop,
   .ah-drawer,
