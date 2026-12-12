@@ -1,0 +1,468 @@
+/* ==========================================================================
+   Adinika Healthcare Diagnostic — Front Page Interactions & Animations
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ------------------------------------------------------------------------
+     1. Diagnostic Test Catalog (Shared with Header Search)
+     ------------------------------------------------------------------------ */
+  var catalogData = [
+    ["Thyroid Profile (T3, T4, TSH)", 399, "Hormones"],
+    ["Complete Blood Count (CBC)", 250, "Blood"],
+    ["HbA1c (Glycated Hemoglobin)", 450, "Diabetes"],
+    ["Fasting Blood Sugar", 80, "Diabetes"],
+    ["Lipid Profile (Heart)", 450, "Heart"],
+    ["Vitamin D (25-OH)", 800, "Vitamins"],
+    ["Vitamin B12", 600, "Vitamins"],
+    ["Liver Function Test (LFT)", 500, "Organs"],
+    ["Kidney Function Test (KFT)", 550, "Organs"],
+    ["Dengue NS1 Antigen", 700, "Blood"],
+    ["Widal (Typhoid)", 250, "Blood"],
+    ["Urine Routine & Microscopy", 120, "Organs"]
+  ];
+
+  /* Expose [name, price] tuples globally for navbar.js live search */
+  window.T = catalogData;
+
+  /* ------------------------------------------------------------------------
+     2. Hero Fade Carousel
+     ------------------------------------------------------------------------ */
+  var heroRoot = document.querySelector("[data-hero-carousel]");
+  if (heroRoot && heroRoot.querySelectorAll(".hero-slide").length > 1) {
+    var slides = Array.prototype.slice.call(heroRoot.querySelectorAll(".hero-slide"));
+    var dots = Array.prototype.slice.call(heroRoot.querySelectorAll(".hero-dot"));
+    var prevHero = heroRoot.querySelector("[data-hero-prev]");
+    var nextHero = heroRoot.querySelector("[data-hero-next]");
+    var heroIdx = 0;
+    var heroTimer = null;
+
+    function showHeroSlide(nextIdx) {
+      heroIdx = (nextIdx + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var active = i === heroIdx;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach(function (dot, i) {
+        var active = i === heroIdx;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    }
+
+    function startHeroAuto() {
+      if (reducedMotion.matches) return;
+      stopHeroAuto();
+      heroTimer = setInterval(function () {
+        showHeroSlide(heroIdx + 1);
+      }, 5500);
+    }
+
+    function stopHeroAuto() {
+      clearInterval(heroTimer);
+    }
+
+    if (prevHero) {
+      prevHero.addEventListener("click", function () {
+        showHeroSlide(heroIdx - 1);
+        startHeroAuto();
+      });
+    }
+
+    if (nextHero) {
+      nextHero.addEventListener("click", function () {
+        showHeroSlide(heroIdx + 1);
+        startHeroAuto();
+      });
+    }
+
+    dots.forEach(function (dot, idx) {
+      dot.addEventListener("click", function () {
+        showHeroSlide(idx);
+        startHeroAuto();
+      });
+    });
+
+    heroRoot.addEventListener("mouseenter", stopHeroAuto);
+    heroRoot.addEventListener("mouseleave", startHeroAuto);
+    heroRoot.addEventListener("focusin", stopHeroAuto);
+    heroRoot.addEventListener("focusout", startHeroAuto);
+
+    showHeroSlide(0);
+    startHeroAuto();
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Featured Health Tests Horizontal Slide Carousel
+     ------------------------------------------------------------------------ */
+  var promoShell = document.querySelector("[data-promo-carousel]");
+  if (promoShell) {
+    var track = promoShell.querySelector(".promo-track");
+    var promoSlides = promoShell.querySelectorAll(".promo-slide");
+    var promoPrev = promoShell.querySelector("[data-promo-prev]");
+    var promoNext = promoShell.querySelector("[data-promo-next]");
+    var promoIdx = 0;
+
+    function updatePromo(next) {
+      promoIdx = (next + promoSlides.length) % promoSlides.length;
+      if (track) {
+        track.style.transform = "translateX(-" + promoIdx * 100 + "%)";
+      }
+    }
+
+    if (promoPrev) {
+      promoPrev.addEventListener("click", function () {
+        updatePromo(promoIdx - 1);
+      });
+    }
+
+    if (promoNext) {
+      promoNext.addEventListener("click", function () {
+        updatePromo(promoIdx + 1);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Test Catalog & Vitals Filtering
+     ------------------------------------------------------------------------ */
+  var catalogGrid = document.getElementById("catalog-grid");
+  var catalogSearch = document.getElementById("catalog-q");
+  var catalogChips = document.querySelectorAll("[data-cat-chip]");
+  var vitalCards = document.querySelectorAll("[data-vital-filter]");
+  var activeCategory = "All";
+
+  function renderCatalog(filterText, category) {
+    if (!catalogGrid) return;
+    var q = (filterText || "").trim().toLowerCase();
+    var cat = category || "All";
+
+    var items = catalogData.filter(function (row) {
+      var matchesCat = cat === "All" || row[2].toLowerCase() === cat.toLowerCase();
+      var matchesText = !q || row[0].toLowerCase().indexOf(q) !== -1 || row[2].toLowerCase().indexOf(q) !== -1;
+      return matchesCat && matchesText;
+    });
+
+    catalogGrid.innerHTML = "";
+
+    if (!items.length) {
+      var empty = document.createElement("div");
+      empty.className = "test-row";
+      empty.style.gridColumn = "1 / -1";
+      empty.textContent = "No matching test found. Try clearing your filter or request a callback below.";
+      catalogGrid.appendChild(empty);
+      return;
+    }
+
+    items.forEach(function (row) {
+      var card = document.createElement("div");
+      card.className = "test-row";
+
+      var top = document.createElement("div");
+      var name = document.createElement("div");
+      name.className = "test-row-name";
+      name.textContent = row[0];
+      var catEl = document.createElement("div");
+      catEl.className = "test-row-cat";
+      catEl.textContent = row[2];
+      top.appendChild(name);
+      top.appendChild(catEl);
+
+      var foot = document.createElement("div");
+      foot.className = "test-row-foot";
+      var price = document.createElement("b");
+      price.textContent = "₹" + row[1];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Book";
+      btn.addEventListener("click", function () {
+        selectBookingOption(row[0]);
+      });
+
+      foot.appendChild(price);
+      foot.appendChild(btn);
+      card.appendChild(top);
+      card.appendChild(foot);
+      catalogGrid.appendChild(card);
+    });
+  }
+
+  function setCategory(cat) {
+    activeCategory = cat;
+    catalogChips.forEach(function (chip) {
+      chip.classList.toggle("is-active", chip.getAttribute("data-cat-chip") === cat);
+    });
+    vitalCards.forEach(function (vc) {
+      vc.classList.toggle("is-active", vc.getAttribute("data-vital-filter") === cat);
+    });
+    renderCatalog(catalogSearch ? catalogSearch.value : "", activeCategory);
+  }
+
+  catalogChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      setCategory(chip.getAttribute("data-cat-chip"));
+    });
+  });
+
+  vitalCards.forEach(function (vc) {
+    vc.addEventListener("click", function () {
+      var cat = vc.getAttribute("data-vital-filter");
+      if (catalogSearch) catalogSearch.value = "";
+      setCategory(cat);
+      var panel = document.getElementById("catalog-panel");
+      if (panel) {
+        panel.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+      }
+    });
+  });
+
+  if (catalogSearch) {
+    catalogSearch.addEventListener("input", function () {
+      renderCatalog(catalogSearch.value, activeCategory);
+    });
+  }
+
+  var catalogResetBtn = document.getElementById("catalog-reset");
+  if (catalogResetBtn) {
+    catalogResetBtn.addEventListener("click", function () {
+      if (catalogSearch) catalogSearch.value = "";
+      setCategory("All");
+    });
+  }
+
+  window.filterCatalogByQuery = function (query) {
+    if (catalogSearch) {
+      catalogSearch.value = query;
+    }
+    setCategory("All");
+  };
+
+  renderCatalog("", "All");
+
+  /* ------------------------------------------------------------------------
+     5. Package Selection & Details Modal
+     ------------------------------------------------------------------------ */
+  var packageDetails = {
+    "Full Body Checkup": {
+      price: "₹1,499",
+      mrp: "₹2,600",
+      subtitle: "70+ parameters · Same-day digital report",
+      items: [
+        "Complete Blood Count (CBC) & ESR",
+        "Thyroid Profile (T3, T4, TSH)",
+        "Lipid Profile (Cholesterol, HDL, LDL, Triglycerides)",
+        "Liver Function Test (LFT) & Kidney Function Test (KFT)",
+        "Fasting Blood Sugar & Urine Routine"
+      ]
+    },
+    "Thyroid Profile": {
+      price: "₹399",
+      mrp: "₹700",
+      subtitle: "3 key parameters · Reports within 24 hours",
+      items: [
+        "Total Triiodothyronine (T3)",
+        "Total Thyroxine (T4)",
+        "Thyroid Stimulating Hormone (TSH)"
+      ]
+    },
+    "Diabetes Care": {
+      price: "₹549",
+      mrp: "₹900",
+      subtitle: "Comprehensive glucose control panel",
+      items: [
+        "HbA1c (3-month average blood sugar)",
+        "Fasting Blood Glucose",
+        "Urine Sugar & Routine Micro-examination"
+      ]
+    },
+    "Vitamin Profile": {
+      price: "₹899",
+      mrp: "₹1,500",
+      subtitle: "Essential bone & energy vitamin check",
+      items: [
+        "Vitamin D (25-Hydroxy)",
+        "Vitamin B12 (Cyanocobalamin)"
+      ]
+    }
+  };
+
+  function selectBookingOption(pkgName) {
+    var selectEl = document.getElementById("t");
+    if (selectEl) {
+      var found = false;
+      for (var i = 0; i < selectEl.options.length; i += 1) {
+        if (selectEl.options[i].value === pkgName || selectEl.options[i].text === pkgName) {
+          selectEl.selectedIndex = i;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        var opt = document.createElement("option");
+        opt.value = pkgName;
+        opt.textContent = pkgName;
+        selectEl.appendChild(opt);
+        selectEl.value = pkgName;
+      }
+    }
+    var bookCard = document.getElementById("book");
+    if (bookCard) {
+      bookCard.scrollIntoView({
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+        block: "center"
+      });
+    }
+  }
+
+  window.pick = selectBookingOption;
+
+  var modal = document.getElementById("pkg-modal");
+  var modalTitle = document.getElementById("pkg-modal-title");
+  var modalSub = document.getElementById("pkg-modal-sub");
+  var modalList = document.getElementById("pkg-modal-list");
+  var modalBookBtn = document.getElementById("pkg-modal-book");
+  var modalCloseBtn = document.getElementById("pkg-modal-close");
+  var currentModalPkg = "";
+  var lastModalTrigger = null;
+
+  function openPackageModal(pkgName, trigger) {
+    var info = packageDetails[pkgName];
+    if (!modal || !info) return;
+    currentModalPkg = pkgName;
+    lastModalTrigger = trigger || document.activeElement;
+
+    if (modalTitle) modalTitle.textContent = pkgName + " (" + info.price + ")";
+    if (modalSub) modalSub.textContent = info.subtitle;
+    if (modalList) {
+      modalList.innerHTML = "";
+      info.items.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        modalList.appendChild(li);
+      });
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (modalCloseBtn) modalCloseBtn.focus();
+  }
+
+  function closePackageModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+      lastModalTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll("[data-pkg-details]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openPackageModal(btn.getAttribute("data-pkg-details"), btn);
+    });
+  });
+
+  document.querySelectorAll("[data-pkg-book]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectBookingOption(btn.getAttribute("data-pkg-book"));
+    });
+  });
+
+  if (modalBookBtn) {
+    modalBookBtn.addEventListener("click", function () {
+      var pkg = currentModalPkg;
+      closePackageModal();
+      selectBookingOption(pkg);
+    });
+  }
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener("click", closePackageModal);
+  }
+
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closePackageModal();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal && !modal.hidden) {
+      closePackageModal();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     6. Home Collection Booking & Report Lookup Forms
+     ------------------------------------------------------------------------ */
+  window.book = function () {
+    var n = document.getElementById("n").value.trim();
+    var p = document.getElementById("p").value.replace(/\D/g, "");
+    var o = document.getElementById("ok");
+    if (!o) return;
+    o.style.display = "block";
+    if (!n || p.length !== 10) {
+      o.textContent = "Please enter your full name and a valid 10-digit mobile number.";
+      return;
+    }
+    o.textContent = "Thank you, " + n + ". Our team will reach out on " + p + " to confirm your home collection slot.";
+  };
+
+  window.rep = function () {
+    var a = document.getElementById("r1").value.trim();
+    var b = document.getElementById("r2").value.replace(/\D/g, "");
+    var rk = document.getElementById("rk");
+    if (!rk) return;
+    rk.style.display = "block";
+    rk.textContent = a && b.length === 10
+      ? "Online report portal is being connected. Please request your PDF copy at the lab desk."
+      : "Enter your Report ID and registered 10-digit mobile number.";
+  };
+
+  /* ------------------------------------------------------------------------
+     7. FAQ Accordion
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll(".faq-trigger").forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      var expanded = trigger.getAttribute("aria-expanded") === "true";
+      var panelId = trigger.getAttribute("aria-controls");
+      var panel = panelId ? document.getElementById(panelId) : null;
+      trigger.setAttribute("aria-expanded", String(!expanded));
+      if (panel) {
+        panel.hidden = expanded;
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. IntersectionObserver Scroll Reveal Animations
+     ------------------------------------------------------------------------ */
+  var revealItems = document.querySelectorAll("[data-reveal]");
+  if (revealItems.length) {
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      revealItems.forEach(function (el) {
+        el.classList.add("is-revealed");
+      });
+    } else {
+      var observer = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      revealItems.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+  }
+})();
