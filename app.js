@@ -42,7 +42,7 @@
   window.T = catalogData;
 
   /* ------------------------------------------------------------------------
-     2. Hero Fade Carousel
+     2. Hero Fade Carousel (Auto-Slide, Progress Bar, Touch & Keyboard)
      ------------------------------------------------------------------------ */
   var heroRoot = document.querySelector("[data-hero-carousel]");
   if (heroRoot && heroRoot.querySelectorAll(".hero-slide").length > 1) {
@@ -50,8 +50,18 @@
     var dots = Array.prototype.slice.call(heroRoot.querySelectorAll(".hero-dot"));
     var prevHero = heroRoot.querySelector("[data-hero-prev]");
     var nextHero = heroRoot.querySelector("[data-hero-next]");
+    var progressBar = heroRoot.querySelector("[data-hero-progress]");
     var heroIdx = 0;
     var heroTimer = null;
+    var heroPaused = false;
+
+    function resetProgressBar() {
+      if (!progressBar) return;
+      progressBar.classList.remove("is-running");
+      if (reducedMotion.matches) return;
+      void progressBar.offsetWidth;
+      progressBar.classList.add("is-running");
+    }
 
     function showHeroSlide(nextIdx) {
       heroIdx = (nextIdx + slides.length) % slides.length;
@@ -65,44 +75,74 @@
         dot.classList.toggle("is-active", active);
         dot.setAttribute("aria-current", active ? "true" : "false");
       });
+      resetProgressBar();
     }
 
     function startHeroAuto() {
+      heroPaused = false;
+      heroRoot.classList.remove("is-paused");
       if (reducedMotion.matches) return;
-      stopHeroAuto();
+      stopHeroAuto(true);
       heroTimer = setInterval(function () {
         showHeroSlide(heroIdx + 1);
       }, 5500);
     }
 
-    function stopHeroAuto() {
+    function stopHeroAuto(keepUnpaused) {
       clearInterval(heroTimer);
+      if (!keepUnpaused) {
+        heroPaused = true;
+        heroRoot.classList.add("is-paused");
+      }
     }
 
     if (prevHero) {
       prevHero.addEventListener("click", function () {
         showHeroSlide(heroIdx - 1);
-        startHeroAuto();
+        if (!heroPaused) startHeroAuto();
       });
     }
 
     if (nextHero) {
       nextHero.addEventListener("click", function () {
         showHeroSlide(heroIdx + 1);
-        startHeroAuto();
+        if (!heroPaused) startHeroAuto();
       });
     }
 
     dots.forEach(function (dot, idx) {
       dot.addEventListener("click", function () {
         showHeroSlide(idx);
-        startHeroAuto();
+        if (!heroPaused) startHeroAuto();
       });
     });
 
-    heroRoot.addEventListener("mouseenter", stopHeroAuto);
+    heroRoot.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        showHeroSlide(heroIdx - 1);
+      } else if (e.key === "ArrowRight") {
+        showHeroSlide(heroIdx + 1);
+      }
+    });
+
+    var heroTouchX = null;
+    heroRoot.addEventListener("touchstart", function (e) {
+      heroTouchX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+    }, { passive: true });
+    heroRoot.addEventListener("touchend", function (e) {
+      if (heroTouchX === null) return;
+      var endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : heroTouchX;
+      var diff = heroTouchX - endX;
+      heroTouchX = null;
+      if (Math.abs(diff) > 45) {
+        showHeroSlide(diff > 0 ? heroIdx + 1 : heroIdx - 1);
+        startHeroAuto();
+      }
+    }, { passive: true });
+
+    heroRoot.addEventListener("mouseenter", function () { stopHeroAuto(false); });
     heroRoot.addEventListener("mouseleave", startHeroAuto);
-    heroRoot.addEventListener("focusin", stopHeroAuto);
+    heroRoot.addEventListener("focusin", function () { stopHeroAuto(false); });
     heroRoot.addEventListener("focusout", startHeroAuto);
 
     showHeroSlide(0);
@@ -110,34 +150,89 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Featured Health Tests Horizontal Slide Carousel
+     3. Featured Health Tests Horizontal Slide Carousel (Auto-Advance + Dots)
      ------------------------------------------------------------------------ */
   var promoShell = document.querySelector("[data-promo-carousel]");
   if (promoShell) {
     var track = promoShell.querySelector(".promo-track");
-    var promoSlides = promoShell.querySelectorAll(".promo-slide");
+    var promoSlides = Array.prototype.slice.call(promoShell.querySelectorAll(".promo-slide"));
     var promoPrev = promoShell.querySelector("[data-promo-prev]");
     var promoNext = promoShell.querySelector("[data-promo-next]");
+    var promoDotsWrap = promoShell.parentElement ? promoShell.parentElement.querySelector("[data-promo-dots]") : null;
+    var promoDots = promoDotsWrap ? Array.prototype.slice.call(promoDotsWrap.querySelectorAll(".promo-dot")) : [];
     var promoIdx = 0;
+    var promoTimer = null;
 
     function updatePromo(next) {
       promoIdx = (next + promoSlides.length) % promoSlides.length;
       if (track) {
         track.style.transform = "translateX(-" + promoIdx * 100 + "%)";
       }
+      promoSlides.forEach(function (slide, i) {
+        slide.classList.toggle("is-active", i === promoIdx);
+      });
+      promoDots.forEach(function (dot, i) {
+        var active = i === promoIdx;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    }
+
+    function startPromoAuto() {
+      if (reducedMotion.matches || promoSlides.length < 2) return;
+      stopPromoAuto();
+      promoTimer = setInterval(function () {
+        updatePromo(promoIdx + 1);
+      }, 5000);
+    }
+
+    function stopPromoAuto() {
+      clearInterval(promoTimer);
     }
 
     if (promoPrev) {
       promoPrev.addEventListener("click", function () {
         updatePromo(promoIdx - 1);
+        startPromoAuto();
       });
     }
 
     if (promoNext) {
       promoNext.addEventListener("click", function () {
         updatePromo(promoIdx + 1);
+        startPromoAuto();
       });
     }
+
+    promoDots.forEach(function (dot, idx) {
+      dot.addEventListener("click", function () {
+        updatePromo(idx);
+        startPromoAuto();
+      });
+    });
+
+    var promoTouchX = null;
+    promoShell.addEventListener("touchstart", function (e) {
+      promoTouchX = e.touches && e.touches[0] ? e.touches[0].clientX : null;
+    }, { passive: true });
+    promoShell.addEventListener("touchend", function (e) {
+      if (promoTouchX === null) return;
+      var endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : promoTouchX;
+      var diff = promoTouchX - endX;
+      promoTouchX = null;
+      if (Math.abs(diff) > 45) {
+        updatePromo(diff > 0 ? promoIdx + 1 : promoIdx - 1);
+        startPromoAuto();
+      }
+    }, { passive: true });
+
+    promoShell.addEventListener("mouseenter", stopPromoAuto);
+    promoShell.addEventListener("mouseleave", startPromoAuto);
+    promoShell.addEventListener("focusin", stopPromoAuto);
+    promoShell.addEventListener("focusout", startPromoAuto);
+
+    updatePromo(0);
+    startPromoAuto();
   }
 
   /* ------------------------------------------------------------------------
