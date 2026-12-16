@@ -9,7 +9,7 @@
   var OTHER_TESTS = Array.isArray(window.ADK_OTHER) ? window.ADK_OTHER : [];
   var Cart = window.AdinikaCart;
 
-  var WHATSAPP_NUMBER = "";
+  var WHATSAPP_NUMBER = "919870969797";
   var WHATSAPP_BASE = "https://wa.me/" + WHATSAPP_NUMBER + "?text=";
   var defaultWaHref = WHATSAPP_BASE + encodeURIComponent("Hi Adinika Healthcare, I would like to book a home sample collection.");
   document.querySelectorAll("[data-whatsapp]").forEach(function (el) {

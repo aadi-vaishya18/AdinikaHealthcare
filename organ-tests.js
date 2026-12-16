@@ -49,7 +49,7 @@
     return p ? "\u20b9" + p : "Ask for price";
   }
 
-  var WHATSAPP_NUMBER = "";
+  var WHATSAPP_NUMBER = "919870969797";
   var WHATSAPP_MESSAGE = "Hi Adinika Healthcare, I have a question about diagnostic tests.";
   var waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
   document.querySelectorAll("[data-whatsapp]").forEach(function (el) {

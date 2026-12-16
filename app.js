@@ -11,7 +11,7 @@
      0. WhatsApp contact (set WHATSAPP_NUMBER once the number is decided,
         digits only with country code, e.g. "919876543210")
      ------------------------------------------------------------------------ */
-  var WHATSAPP_NUMBER = "";
+  var WHATSAPP_NUMBER = "919870969797";
   var WHATSAPP_MESSAGE = "Hi Adinika Healthcare, I would like to book a home sample collection.";
   var waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
   document.querySelectorAll("[data-whatsapp]").forEach(function (el) {
