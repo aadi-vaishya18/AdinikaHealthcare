@@ -288,32 +288,19 @@
         var card = document.createElement("article");
         card.className = "organ-test-card";
 
-        var head = document.createElement("div");
-        head.className = "organ-test-head";
-
-        var catChip = document.createElement("span");
-        catChip.className = "organ-test-cat";
-        catChip.innerHTML =
-          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3"/></svg>' +
-          '<span></span>';
-        catChip.querySelector("span").textContent = group.title;
-
-        var price = document.createElement("div");
-        price.className = t[1] ? "organ-test-price" : "organ-test-price organ-test-price--ask";
-        price.textContent = priceText(t[1]);
-
-        head.appendChild(catChip);
-        head.appendChild(price);
+        var top = document.createElement("div");
+        top.className = "organ-test-top";
 
         var testTitle = document.createElement("h4");
         testTitle.className = "organ-test-name";
         testTitle.textContent = t[0];
 
-        var perks = document.createElement("div");
-        perks.className = "organ-test-perks";
-        perks.innerHTML =
-          '<span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home Collection</span>' +
-          '<span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Fast Digital Report</span>';
+        var price = document.createElement("div");
+        price.className = t[1] ? "organ-test-price" : "organ-test-price organ-test-price--ask";
+        price.textContent = priceText(t[1]);
+
+        top.appendChild(testTitle);
+        top.appendChild(price);
 
         var foot = document.createElement("div");
         foot.className = "organ-test-foot";
@@ -337,7 +324,7 @@
         bookLink.className = "organ-book-btn";
         var bookBase = useHtmlFallback ? "book.html" : "/book";
         bookLink.href = bookBase + "?test=" + encodeURIComponent(t[0]);
-        bookLink.textContent = "Book Now \u2192";
+        bookLink.textContent = "Book \u2192";
         bookLink.addEventListener("click", function () {
           if (window.AdinikaCart) {
             window.AdinikaCart.add(t[0], t[1] || 0);
@@ -347,9 +334,7 @@
         foot.appendChild(addBtn);
         foot.appendChild(bookLink);
 
-        card.appendChild(head);
-        card.appendChild(testTitle);
-        card.appendChild(perks);
+        card.appendChild(top);
         card.appendChild(foot);
         grid.appendChild(card);
       });

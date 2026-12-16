@@ -583,9 +583,28 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Auto-Hide Header on Scroll Down, Reveal on Scroll Up / Near Top
+     5. Auto-Hide Header on Scroll Down, Reveal on Scroll Up / Near Top / Cart Add
      ------------------------------------------------------------------------ */
   var headerEl = document.querySelector(".ah-header");
+  var revealHoldUntil = 0;
+
+  window.revealAdinikaNavbar = function (pulseCart) {
+    if (!headerEl) return;
+    headerEl.classList.remove("is-hidden");
+    revealHoldUntil = Date.now() + 1800;
+
+    if (pulseCart) {
+      document.querySelectorAll("[data-ah-cart-open]").forEach(function (trigger) {
+        trigger.classList.remove("is-cart-pulsed");
+        void trigger.offsetWidth;
+        trigger.classList.add("is-cart-pulsed");
+        setTimeout(function () {
+          trigger.classList.remove("is-cart-pulsed");
+        }, 720);
+      });
+    }
+  };
+
   if (headerEl) {
     var lastScrollY = window.scrollY || window.pageYOffset || 0;
     var scrollTicking = false;
@@ -596,7 +615,7 @@
       var drawerOpen = drawer && !drawer.hidden;
       var headerFocused = headerEl.contains(document.activeElement);
 
-      if (drawerOpen || headerFocused || y <= 64) {
+      if (drawerOpen || headerFocused || y <= 64 || Date.now() < revealHoldUntil) {
         headerEl.classList.remove("is-hidden");
       } else if (y > lastScrollY + 2 && y > 80) {
         headerEl.classList.add("is-hidden");

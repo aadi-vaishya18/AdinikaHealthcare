@@ -3556,16 +3556,13 @@ a.rating-pill:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 11px;
-  padding: 17px 18px 16px;
+  gap: 14px;
+  padding: 18px 18px 16px;
   border-radius: 18px;
-  background:
-    radial-gradient(120px 80px at 100% 0%, rgba(30, 86, 184, 0.06), transparent 72%),
-    radial-gradient(110px 70px at 0% 100%, rgba(15, 157, 110, 0.05), transparent 70%),
-    #ffffff;
-  border: 1px solid rgba(30, 86, 184, 0.15);
-  box-shadow: 0 10px 26px -20px rgba(11, 31, 58, 0.28);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 1px solid rgba(30, 86, 184, 0.14);
+  box-shadow: 0 10px 24px -20px rgba(11, 31, 58, 0.26);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .organ-test-card::before {
@@ -3574,51 +3571,21 @@ a.rating-pill:hover {
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
-  background: linear-gradient(90deg, var(--primary) 0%, #2e86de 55%, var(--green) 100%);
-  opacity: 0.82;
-  transition: opacity 0.22s ease;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--green) 100%);
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
 }
 
 .organ-test-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(30, 86, 184, 0.42);
-  box-shadow: 0 20px 36px -20px rgba(30, 86, 184, 0.36);
+  transform: translateY(-3px);
+  border-color: rgba(30, 86, 184, 0.36);
+  background: #ffffff;
+  box-shadow: 0 18px 34px -20px rgba(30, 86, 184, 0.34);
 }
 
 .organ-test-card:hover::before {
   opacity: 1;
-}
-
-.organ-test-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.organ-test-cat {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  max-width: 65%;
-  padding: 4px 9px;
-  border-radius: 9999px;
-  background: rgba(30, 86, 184, 0.08);
-  color: var(--primary);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.organ-test-cat span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.organ-test-cat svg {
-  flex-shrink: 0;
 }
 
 .organ-test-top {
@@ -3630,44 +3597,23 @@ a.rating-pill:hover {
 
 .organ-test-name {
   margin: 0;
-  font-size: 15.5px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--dark);
-  line-height: 1.38;
+  line-height: 1.4;
   min-width: 0;
   word-break: break-word;
-}
-
-.organ-test-perks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.organ-test-perks span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.organ-test-perks svg {
-  color: var(--green);
-  flex-shrink: 0;
 }
 
 .organ-test-price {
   display: inline-flex;
   align-items: center;
-  padding: 4px 11px;
+  padding: 4px 10px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #eef4fc 0%, #e1ecfb 100%);
-  border: 1px solid rgba(30, 86, 184, 0.2);
-  font-size: 14px;
+  background: var(--mint-bg);
+  border: 1px solid rgba(30, 86, 184, 0.16);
+  font-size: 14.5px;
   font-weight: 800;
   color: var(--primary);
   white-space: nowrap;
@@ -3682,6 +3628,7 @@ a.rating-pill:hover {
   font-size: 11.5px;
   font-weight: 700;
   color: var(--text-muted);
+  margin-top: 1px;
 }
 
 .organ-test-foot {

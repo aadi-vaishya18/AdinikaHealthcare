@@ -1,0 +1,76 @@
+# Clean URL rewrites for Netlify & Cloudflare Pages
+
+# Homepage sections
+/home             /index.html        200
+/services         /index.html        200
+/Services         /index.html        200
+/packages         /index.html        200
+/Packages         /index.html        200
+/home-collection  /index.html        200
+/about            /index.html        200
+/why-adinika      /index.html        200
+/doctors          /index.html        200
+/reviews          /index.html        200
+/faq              /index.html        200
+/prescription     /index.html        200
+/contact          /index.html        200
+
+# Organ & Test Directory routes
+/tests            /organ-tests.html  200
+/Tests            /organ-tests.html  200
+/organs           /organ-tests.html  200
+/services=all     /organ-tests.html  200
+
+/services=heart         /organ-tests.html  200
+/services=Heart         /organ-tests.html  200
+/services=blood         /organ-tests.html  200
+/services=Blood         /organ-tests.html  200
+/services=diabetes      /organ-tests.html  200
+/services=Diabetes      /organ-tests.html  200
+/services=hormones      /organ-tests.html  200
+/services=Hormones      /organ-tests.html  200
+/services=liver-kidney  /organ-tests.html  200
+/services=Liver-Kidney  /organ-tests.html  200
+/services=liverkidney   /organ-tests.html  200
+/services=LiverKidney   /organ-tests.html  200
+/services=vitamins      /organ-tests.html  200
+/services=Vitamins      /organ-tests.html  200
+/services=brain         /organ-tests.html  200
+/services=Brain         /organ-tests.html  200
+/services=lungs         /organ-tests.html  200
+/services=Lungs         /organ-tests.html  200
+/services=digestive     /organ-tests.html  200
+/services=Digestive     /organ-tests.html  200
+/services=bone          /organ-tests.html  200
+/services=Bone          /organ-tests.html  200
+/services=reproductive  /organ-tests.html  200
+/services=Reproductive  /organ-tests.html  200
+/services=fever         /organ-tests.html  200
+/services=Fever         /organ-tests.html  200
+/services=immunity      /organ-tests.html  200
+/services=Immunity      /organ-tests.html  200
+/services=other-tests   /organ-tests.html  200
+/services=Other-Tests   /organ-tests.html  200
+/services=other         /organ-tests.html  200
+/services=Other         /organ-tests.html  200
+
+/heart         /organ-tests.html  200
+/blood         /organ-tests.html  200
+/diabetes      /organ-tests.html  200
+/hormones      /organ-tests.html  200
+/liver-kidney  /organ-tests.html  200
+/liverkidney   /organ-tests.html  200
+/vitamins      /organ-tests.html  200
+/brain         /organ-tests.html  200
+/lungs         /organ-tests.html  200
+/digestive     /organ-tests.html  200
+/bone          /organ-tests.html  200
+/reproductive  /organ-tests.html  200
+/fever         /organ-tests.html  200
+/immunity      /organ-tests.html  200
+/other-tests   /organ-tests.html  200
+/other         /organ-tests.html  200
+
+# Booking page
+/book  /book.html  200
+/Book  /book.html  200

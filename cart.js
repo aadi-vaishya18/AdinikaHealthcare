@@ -340,7 +340,15 @@
     var name = btn.getAttribute("data-add-cart");
     var rawPrice = btn.getAttribute("data-add-price");
     var price = rawPrice !== null && rawPrice !== "" ? Number(rawPrice) : lookupPrice(name);
-    api.toggle(name, price);
+    var res = api.toggle(name, price);
+    if (res && res.added) {
+      if (typeof global.revealAdinikaNavbar === "function") {
+        global.revealAdinikaNavbar(true);
+      } else {
+        var hdr = document.querySelector(".ah-header");
+        if (hdr) hdr.classList.remove("is-hidden");
+      }
+    }
   });
 
   global.AdinikaCart = api;

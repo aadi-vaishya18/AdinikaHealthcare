@@ -486,6 +486,17 @@ html {
   color: var(--ah-white);
 }
 
+@keyframes ahCartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.09); box-shadow: 0 0 0 5px rgba(15, 157, 110, 0.24); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(15, 157, 110, 0); }
+}
+
+.ah-bucket-btn.is-cart-pulsed,
+.ah-mobile-bucket.is-cart-pulsed {
+  animation: ahCartPop 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .ah-cta {
   display: inline-flex;
   align-items: center;
@@ -1064,7 +1075,9 @@ html {
     transition: none;
   }
 
-  .ah-ph-cursor {
+  .ah-ph-cursor,
+  .ah-bucket-btn.is-cart-pulsed,
+  .ah-mobile-bucket.is-cart-pulsed {
     animation: none;
   }
 }
