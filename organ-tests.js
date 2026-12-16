@@ -169,11 +169,46 @@
     return ORGANS[0] || null;
   }
 
+  var ORGAN_TO_PATH = {
+    heart: "/heart",
+    blood: "/blood",
+    diabetes: "/diabetes",
+    hormones: "/hormones",
+    liverkidney: "/liver-kidney",
+    vitamins: "/vitamins",
+    brain: "/brain",
+    lungs: "/lungs",
+    digestive: "/digestive",
+    bone: "/bone",
+    reproductive: "/reproductive",
+    fever: "/fever",
+    immunity: "/immunity",
+    other: "/other-tests"
+  };
+
+  var useHtmlFallback =
+    window.location.protocol === "file:" ||
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname) ||
+    /\.html$/i.test(window.location.pathname);
+
+  function organRoute(id, query) {
+    var base = useHtmlFallback
+      ? "organ-tests.html?organ=" + encodeURIComponent(id)
+      : (ORGAN_TO_PATH[id] || "/tests");
+    if (query) {
+      base += (base.indexOf("?") === -1 ? "?" : "&") + "q=" + encodeURIComponent(query);
+    }
+    return base;
+  }
+
   function resolveOrganId(raw) {
     if (!raw) return ORGANS[0] ? ORGANS[0].id : "heart";
-    var needle = String(raw).trim().toLowerCase();
-    if (needle === "organs") needle = "liverkidney";
-    if (needle === "other tests") needle = "other";
+    var needle = String(raw).trim().toLowerCase().replace(/^\/+|\/+$/g, "");
+    if (needle === "organs" || needle === "liver-kidney" || needle === "liverkidney") needle = "liverkidney";
+    if (needle === "other tests" || needle === "other-tests") needle = "other";
+    if (needle === "tests" || needle === "organ-tests" || needle === "organ-tests.html") {
+      return ORGANS[0] ? ORGANS[0].id : "heart";
+    }
     for (var i = 0; i < ORGANS.length; i += 1) {
       if (ORGANS[i].id.toLowerCase() === needle) return ORGANS[i].id;
     }
@@ -181,7 +216,9 @@
   }
 
   var params = new URLSearchParams(window.location.search);
-  var activeOrganId = resolveOrganId(params.get("organ"));
+  var pathSlug = (window.location.pathname || "").replace(/^\/+|\/+$/g, "");
+  var organSource = params.get("organ") || pathSlug;
+  var activeOrganId = resolveOrganId(organSource);
   var initialQuery = params.get("q") || "";
 
   var crumbEl = document.getElementById("organ-crumb");
@@ -282,7 +319,8 @@
 
         var bookLink = document.createElement("a");
         bookLink.className = "organ-book-btn";
-        bookLink.href = "book.html?test=" + encodeURIComponent(t[0]);
+        var bookBase = useHtmlFallback ? "book.html" : "/book";
+        bookLink.href = bookBase + "?test=" + encodeURIComponent(t[0]);
         bookLink.textContent = "Book \u2192";
         bookLink.addEventListener("click", function () {
           if (window.AdinikaCart) {
@@ -345,7 +383,8 @@
     });
 
     if (updateUrl && window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", "organ-tests.html?organ=" + encodeURIComponent(organ.id));
+      var qVal = filterInput ? filterInput.value.trim() : "";
+      window.history.replaceState(null, "", organRoute(organ.id, qVal));
     }
 
     renderOrganTests(organ, filterInput ? filterInput.value : "");

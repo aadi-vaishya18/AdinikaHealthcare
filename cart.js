@@ -156,7 +156,12 @@
   /* ------------------------------------------------------------------------
      Navbar Bucket Badge + Slide-Out Bucket Drawer (hidden on book.html)
      ------------------------------------------------------------------------ */
-  var isBookPage = /\/book\.html(?:$|[?#])/i.test(window.location.pathname) || !!document.getElementById("book-bucket-list");
+  var useHtmlFallback =
+    window.location.protocol === "file:" ||
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname) ||
+    /\.html$/i.test(window.location.pathname);
+  var isBookPage = /\/book(?:\.html)?(?:$|[?#/])/i.test(window.location.pathname) || !!document.getElementById("book-bucket-list");
+  var bookUrl = useHtmlFallback ? "book.html" : "/book";
   var cartDrawer = null;
   var cartBackdrop = null;
 
@@ -189,7 +194,7 @@
         '</div>' +
         '<div class="ah-cart-foot-actions">' +
           '<button type="button" class="ah-cart-clear" data-ah-cart-clear>Clear</button>' +
-          '<a class="btn-pink ah-cart-proceed" href="book.html">Proceed to Book All &rarr;</a>' +
+          '<a class="btn-pink ah-cart-proceed" href="' + bookUrl + '">Proceed to Book All &rarr;</a>' +
         '</div>' +
       '</div>';
 

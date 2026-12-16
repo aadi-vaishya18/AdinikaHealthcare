@@ -257,7 +257,33 @@
       targetId = "other";
     }
 
-    window.location.href = "organ-tests.html?organ=" + encodeURIComponent(targetId) + (query ? "&q=" + encodeURIComponent(query) : "");
+    var ORGAN_TO_PATH = {
+      heart: "/heart",
+      blood: "/blood",
+      diabetes: "/diabetes",
+      hormones: "/hormones",
+      liverkidney: "/liver-kidney",
+      vitamins: "/vitamins",
+      brain: "/brain",
+      lungs: "/lungs",
+      digestive: "/digestive",
+      bone: "/bone",
+      reproductive: "/reproductive",
+      fever: "/fever",
+      immunity: "/immunity",
+      other: "/other-tests"
+    };
+
+    var useHtmlFallback =
+      window.location.protocol === "file:" ||
+      /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname) ||
+      /\.html$/i.test(window.location.pathname);
+
+    if (useHtmlFallback) {
+      window.location.href = "organ-tests.html?organ=" + encodeURIComponent(targetId) + (query ? "&q=" + encodeURIComponent(query) : "");
+    } else {
+      window.location.href = (ORGAN_TO_PATH[targetId] || "/tests") + (query ? "?q=" + encodeURIComponent(query) : "");
+    }
   };
 
   /* ------------------------------------------------------------------------
@@ -302,17 +328,19 @@
     window.addEventListener("pointermove", function (e) {
       if (downX === null) return;
       var dx = e.clientX - downX;
-      if (Math.abs(dx) > 6) {
+      if (Math.abs(dx) > 10) {
         dragMoved = true;
         organTrack.classList.add("is-dragging");
         organTrack.scrollLeft = startLeft - dx;
       }
     });
-    window.addEventListener("pointerup", function () {
+    function endTrackDrag() {
       downX = null;
       organTrack.classList.remove("is-dragging");
       setTimeout(function () { dragMoved = false; }, 0);
-    });
+    }
+    window.addEventListener("pointerup", endTrackDrag);
+    window.addEventListener("pointercancel", endTrackDrag);
 
     /* Gentle auto-slide, paused on hover, focus and touch */
     var hovering = false;
@@ -389,9 +417,14 @@
     if (pkgName && window.AdinikaCart) {
       window.AdinikaCart.add(pkgName);
     }
+    var useHtmlFallback =
+      window.location.protocol === "file:" ||
+      /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname) ||
+      /\.html$/i.test(window.location.pathname);
+    var base = useHtmlFallback ? "book.html" : "/book";
     var target = pkgName
-      ? "book.html?test=" + encodeURIComponent(pkgName)
-      : "book.html";
+      ? base + "?test=" + encodeURIComponent(pkgName)
+      : base;
     window.location.href = target;
   }
 

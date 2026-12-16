@@ -141,17 +141,182 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Active Navigation Link Indicator
+     2. Active Navigation Link Indicator + Clean URL Section Routing
      ------------------------------------------------------------------------ */
+  var ROUTE_TO_SECTION = {
+    "/": "top",
+    "/home": "top",
+    "/services": "tests",
+    "/packages": "packages",
+    "/home-collection": "how",
+    "/about": "why",
+    "/why-adinika": "why",
+    "/doctors": "doctors",
+    "/reviews": "reviews-heading",
+    "/faq": "faq",
+    "/prescription": "prescription",
+    "/contact": "contact"
+  };
+
+  var HASH_TO_ROUTE = {
+    "#top": "/",
+    "#tests": "/services",
+    "#packages": "/packages",
+    "#how": "/home-collection",
+    "#why": "/about",
+    "#doctors": "/doctors",
+    "#reviews-heading": "/reviews",
+    "#faq": "/faq",
+    "#prescription": "/prescription",
+    "#contact": "/contact"
+  };
+
+  var isHomePage = !!document.getElementById("tests") && !!document.getElementById("packages");
+
+  function normalizePath(path) {
+    if (!path) return "/";
+    var clean = path.toLowerCase().replace(/\/+$/, "");
+    return clean || "/";
+  }
+
   function setActiveLink(targetHref) {
     if (!targetHref) return;
+    var normTarget = normalizePath(HASH_TO_ROUTE[targetHref] || targetHref);
     navLinks.forEach(function (link) {
-      var match = link.getAttribute("href") === targetHref;
+      var raw = link.getAttribute("href") || "";
+      var normLink = normalizePath(HASH_TO_ROUTE[raw] || raw.replace(/^index\.html/, ""));
+      var match = raw === targetHref || normLink === normTarget;
       link.classList.toggle("is-active", match);
       if (match) {
         link.setAttribute("aria-current", "location");
       } else {
         link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function scrollToSectionById(sectionId, instant) {
+    var behavior = instant || reducedMotion.matches ? "auto" : "smooth";
+    if (!sectionId || sectionId === "top") {
+      window.scrollTo({ top: 0, behavior: behavior });
+      return;
+    }
+    var targetEl = document.getElementById(sectionId);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: behavior, block: "start" });
+    }
+  }
+
+  var isLocalPreview =
+    window.location.protocol === "file:" ||
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname) ||
+    /\.html$/i.test(window.location.pathname);
+
+  var ORGAN_ROUTE_TO_ID = {
+    "/heart": "heart",
+    "/blood": "blood",
+    "/diabetes": "diabetes",
+    "/hormones": "hormones",
+    "/liver-kidney": "liverkidney",
+    "/liverkidney": "liverkidney",
+    "/vitamins": "vitamins",
+    "/brain": "brain",
+    "/lungs": "lungs",
+    "/digestive": "digestive",
+    "/bone": "bone",
+    "/reproductive": "reproductive",
+    "/fever": "fever",
+    "/immunity": "immunity",
+    "/other-tests": "other",
+    "/other": "other"
+  };
+
+  function toLocalStaticUrl(rawHref) {
+    if (!rawHref) return null;
+    var qIdx = rawHref.indexOf("?");
+    var pathPart = qIdx === -1 ? rawHref : rawHref.slice(0, qIdx);
+    var queryPart = qIdx === -1 ? "" : rawHref.slice(qIdx);
+    var norm = normalizePath(pathPart);
+
+    if (Object.prototype.hasOwnProperty.call(ORGAN_ROUTE_TO_ID, norm)) {
+      var oid = ORGAN_ROUTE_TO_ID[norm];
+      return "organ-tests.html?organ=" + encodeURIComponent(oid) + (queryPart ? "&" + queryPart.slice(1) : "");
+    }
+    if (norm === "/tests") {
+      return "organ-tests.html" + queryPart;
+    }
+    if (norm === "/book") {
+      return "book.html" + queryPart;
+    }
+    if (!isHomePage && Object.prototype.hasOwnProperty.call(ROUTE_TO_SECTION, norm)) {
+      var secId = ROUTE_TO_SECTION[norm];
+      return secId === "top" ? "index.html" : "index.html#" + secId;
+    }
+    return null;
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented) return;
+    var anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!anchor || anchor.target === "_blank") return;
+    var href = anchor.getAttribute("href") || "";
+    if (!href || href.indexOf("http") === 0 || href.indexOf("tel:") === 0 || href.indexOf("mailto:") === 0) return;
+
+    if (isHomePage) {
+      var routePath = null;
+      if (href.charAt(0) === "#") {
+        routePath = HASH_TO_ROUTE[href] || null;
+      } else if (href.indexOf("#") !== -1 && href.indexOf("index.html") === 0) {
+        routePath = HASH_TO_ROUTE[href.slice(href.indexOf("#"))] || null;
+      } else if (Object.prototype.hasOwnProperty.call(ROUTE_TO_SECTION, normalizePath(href))) {
+        routePath = normalizePath(href);
+      }
+
+      if (routePath) {
+        e.preventDefault();
+        var sectionId = ROUTE_TO_SECTION[routePath];
+        scrollToSectionById(sectionId, false);
+        setActiveLink(routePath);
+        if (!isLocalPreview && window.history && window.history.pushState) {
+          var nextUrl = routePath === "/home" ? "/" : routePath;
+          if (window.location.pathname !== nextUrl || window.location.hash) {
+            window.history.pushState({ route: nextUrl }, "", nextUrl);
+          }
+        }
+        return;
+      }
+    }
+
+    if (isLocalPreview) {
+      var localTarget = toLocalStaticUrl(href);
+      if (localTarget) {
+        e.preventDefault();
+        window.location.href = localTarget;
+      }
+    }
+  });
+
+  if (isHomePage) {
+    /* Handle landing directly on clean section URLs like /services, /packages, /doctors */
+    var initialRoute = normalizePath(window.location.pathname);
+    if (initialRoute !== "/" && Object.prototype.hasOwnProperty.call(ROUTE_TO_SECTION, initialRoute)) {
+      setActiveLink(initialRoute);
+      window.requestAnimationFrame(function () {
+        scrollToSectionById(ROUTE_TO_SECTION[initialRoute], true);
+      });
+    } else if (window.location.hash && HASH_TO_ROUTE[window.location.hash]) {
+      var cleanInitial = HASH_TO_ROUTE[window.location.hash];
+      setActiveLink(cleanInitial);
+      if (!isLocalPreview && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", cleanInitial);
+      }
+    }
+
+    window.addEventListener("popstate", function () {
+      var route = normalizePath(window.location.pathname);
+      if (Object.prototype.hasOwnProperty.call(ROUTE_TO_SECTION, route)) {
+        scrollToSectionById(ROUTE_TO_SECTION[route], true);
+        setActiveLink(route);
       }
     });
   }
@@ -239,16 +404,17 @@
   function selectTest(testName) {
     if (typeof window.filterCatalogByQuery === "function") {
       window.filterCatalogByQuery(testName);
+      var testsSection = document.getElementById("tests");
+      if (testsSection) {
+        testsSection.scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+      return;
     }
-    var testsSection = document.getElementById("tests");
-    if (testsSection) {
-      testsSection.scrollIntoView({
-        behavior: reducedMotion.matches ? "auto" : "smooth",
-        block: "start"
-      });
-    } else {
-      window.location.hash = "#tests";
-    }
+    var targetBase = isLocalPreview ? "organ-tests.html" : "/tests";
+    window.location.href = testName ? targetBase + "?q=" + encodeURIComponent(testName) : targetBase;
   }
 
   document.querySelectorAll("[data-ah-search]").forEach(function (wrapper) {
