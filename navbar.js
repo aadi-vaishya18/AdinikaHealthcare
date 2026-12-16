@@ -304,7 +304,7 @@
           var nameSpan = document.createElement("span");
           nameSpan.textContent = item[0];
           var priceStrong = document.createElement("strong");
-          priceStrong.textContent = "₹" + item[1];
+          priceStrong.textContent = item[1] ? "₹" + item[1] : "Ask price";
 
           opt.appendChild(nameSpan);
           opt.appendChild(priceStrong);
