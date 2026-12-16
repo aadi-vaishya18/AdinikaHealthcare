@@ -23,23 +23,19 @@
   /* ------------------------------------------------------------------------
      1. Diagnostic Test Catalog (Shared with Header Search)
      ------------------------------------------------------------------------ */
-  var catalogData = [
-    ["Thyroid Profile (T3, T4, TSH)", 399, "Hormones"],
-    ["Complete Blood Count (CBC)", 250, "Blood"],
-    ["HbA1c (Glycated Hemoglobin)", 450, "Diabetes"],
-    ["Fasting Blood Sugar", 80, "Diabetes"],
-    ["Lipid Profile (Heart)", 450, "Heart"],
-    ["Vitamin D (25-OH)", 800, "Vitamins"],
-    ["Vitamin B12", 600, "Vitamins"],
-    ["Liver Function Test (LFT)", 500, "Organs"],
-    ["Kidney Function Test (KFT)", 550, "Organs"],
-    ["Dengue NS1 Antigen", 700, "Blood"],
-    ["Widal (Typhoid)", 250, "Blood"],
-    ["Urine Routine & Microscopy", 120, "Organs"]
-  ];
+  var ORGANS = window.ADK_ORGANS || [];
+  var OTHER_TESTS = window.ADK_OTHER || [];
+  var catalogData = []; /* [name, price (0 = ask), list label, sub-group] */
+  ORGANS.forEach(function (o) {
+    o.groups.forEach(function (g) {
+      g.tests.forEach(function (t) { catalogData.push([t[0], t[1] || 0, o.label, g.title]); });
+    });
+  });
+  OTHER_TESTS.forEach(function (t) { catalogData.push([t[0], t[1] || 0, "Other Tests", t[2]]); });
 
   /* Expose [name, price] tuples globally for navbar.js live search */
   window.T = catalogData;
+  function priceText(p) { return p ? "\u20b9" + p : "Ask for price"; }
 
   /* ------------------------------------------------------------------------
      2. Hero Fade Carousel (Auto-Slide, Progress Bar, Touch & Keyboard)
@@ -241,16 +237,17 @@
   var catalogGrid = document.getElementById("catalog-grid");
   var catalogSearch = document.getElementById("catalog-q");
   var catalogChips = document.querySelectorAll("[data-cat-chip]");
-  var vitalCards = document.querySelectorAll("[data-vital-filter]");
-  var activeCategory = "All";
+  var activeCategory = "Other";
+  var PAGE_SIZE = 48;
+  var shown = PAGE_SIZE;
 
   function renderCatalog(filterText, category) {
     if (!catalogGrid) return;
     var q = (filterText || "").trim().toLowerCase();
-    var cat = category || "All";
+    var cat = category || "Other";
 
     var items = catalogData.filter(function (row) {
-      var matchesCat = cat === "All" || row[2].toLowerCase() === cat.toLowerCase();
+      var matchesCat = cat === "All" || row[2] === "Other Tests";
       var matchesText = !q || row[0].toLowerCase().indexOf(q) !== -1 || row[2].toLowerCase().indexOf(q) !== -1;
       return matchesCat && matchesText;
     });
@@ -266,7 +263,7 @@
       return;
     }
 
-    items.forEach(function (row) {
+    items.slice(0, shown).forEach(function (row) {
       var card = document.createElement("div");
       card.className = "test-row";
 
@@ -276,14 +273,14 @@
       name.textContent = row[0];
       var catEl = document.createElement("div");
       catEl.className = "test-row-cat";
-      catEl.textContent = row[2];
+      catEl.textContent = row[2] === "Other Tests" ? row[3] : row[2] + " \u00b7 " + row[3];
       top.appendChild(name);
       top.appendChild(catEl);
 
       var foot = document.createElement("div");
       foot.className = "test-row-foot";
       var price = document.createElement("b");
-      price.textContent = "₹" + row[1];
+      price.textContent = priceText(row[1]);
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "Book";
@@ -297,15 +294,26 @@
       card.appendChild(foot);
       catalogGrid.appendChild(card);
     });
+
+    if (items.length > shown) {
+      var more = document.createElement("button");
+      more.type = "button";
+      more.className = "catalog-more";
+      more.style.gridColumn = "1 / -1";
+      more.textContent = "Show more tests (" + (items.length - shown) + " remaining)";
+      more.addEventListener("click", function () {
+        shown += PAGE_SIZE;
+        renderCatalog(catalogSearch ? catalogSearch.value : "", activeCategory);
+      });
+      catalogGrid.appendChild(more);
+    }
   }
 
   function setCategory(cat) {
     activeCategory = cat;
+    shown = PAGE_SIZE;
     catalogChips.forEach(function (chip) {
       chip.classList.toggle("is-active", chip.getAttribute("data-cat-chip") === cat);
-    });
-    vitalCards.forEach(function (vc) {
-      vc.classList.toggle("is-active", vc.getAttribute("data-vital-filter") === cat);
     });
     renderCatalog(catalogSearch ? catalogSearch.value : "", activeCategory);
   }
@@ -316,21 +324,14 @@
     });
   });
 
-  vitalCards.forEach(function (vc) {
-    vc.addEventListener("click", function () {
-      var cat = vc.getAttribute("data-vital-filter");
-      if (catalogSearch) catalogSearch.value = "";
-      setCategory(cat);
-      var panel = document.getElementById("catalog-panel");
-      if (panel) {
-        panel.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
-      }
-    });
-  });
-
   if (catalogSearch) {
     catalogSearch.addEventListener("input", function () {
-      renderCatalog(catalogSearch.value, activeCategory);
+      if (catalogSearch.value.trim() && activeCategory === "Other") {
+        setCategory("All");
+      } else {
+        shown = PAGE_SIZE;
+        renderCatalog(catalogSearch.value, activeCategory);
+      }
     });
   }
 
@@ -338,7 +339,7 @@
   if (catalogResetBtn) {
     catalogResetBtn.addEventListener("click", function () {
       if (catalogSearch) catalogSearch.value = "";
-      setCategory("All");
+      setCategory("Other");
     });
   }
 
@@ -349,7 +350,174 @@
     setCategory("All");
   };
 
-  renderCatalog("", "All");
+  renderCatalog("", "Other");
+
+  /* ------------------------------------------------------------------------
+     4b. Organ Slider + In-place Test List Panel
+     ------------------------------------------------------------------------ */
+  var organTrack = document.querySelector("[data-organ-track]");
+  var organCards = document.querySelectorAll("[data-organ]");
+  var organPanel = document.getElementById("organ-panel");
+  var organTitle = document.getElementById("organ-panel-title");
+  var organCount = document.getElementById("organ-panel-count");
+  var organBody = document.getElementById("organ-panel-body");
+  var organQ = document.getElementById("organ-q");
+  var organClose = document.getElementById("organ-close");
+  var activeOrgan = null;
+  var organPrev = document.querySelector("[data-organ-prev]");
+  var organNext = document.querySelector("[data-organ-next]");
+  var dragMoved = false;
+
+  function organById(id) {
+    for (var i = 0; i < ORGANS.length; i += 1) { if (ORGANS[i].id === id) return ORGANS[i]; }
+    return null;
+  }
+
+  function renderOrganTests(o, text) {
+    var q = (text || "").trim().toLowerCase();
+    organBody.innerHTML = "";
+    var total = 0;
+    o.groups.forEach(function (g) {
+      var list = g.tests.filter(function (t) { return !q || t[0].toLowerCase().indexOf(q) !== -1; });
+      if (!list.length) return;
+      total += list.length;
+      var sec = document.createElement("section");
+      sec.className = "organ-group";
+      var h4 = document.createElement("h4");
+      h4.className = "organ-group-title";
+      h4.textContent = g.title;
+      var cnt = document.createElement("span");
+      cnt.textContent = list.length + (list.length === 1 ? " test" : " tests");
+      h4.appendChild(cnt);
+      var grid = document.createElement("div");
+      grid.className = "organ-tests";
+      list.forEach(function (t) {
+        var row = document.createElement("div");
+        row.className = "organ-test";
+        var nm = document.createElement("span");
+        nm.className = "organ-test-name";
+        nm.textContent = t[0];
+        var pr = document.createElement("b");
+        pr.className = "organ-test-price";
+        pr.textContent = priceText(t[1]);
+        var bk = document.createElement("button");
+        bk.type = "button";
+        bk.textContent = "Book";
+        bk.addEventListener("click", function () { selectBookingOption(t[0]); });
+        row.appendChild(nm);
+        row.appendChild(pr);
+        row.appendChild(bk);
+        grid.appendChild(row);
+      });
+      sec.appendChild(h4);
+      sec.appendChild(grid);
+      organBody.appendChild(sec);
+    });
+    if (!total) {
+      var none = document.createElement("p");
+      none.className = "organ-empty";
+      none.textContent = "No test matches your search in this list.";
+      organBody.appendChild(none);
+    }
+    organCount.textContent = total + (total === 1 ? " test" : " tests") + (q ? " found" : " available");
+  }
+
+  function closeOrgan() {
+    activeOrgan = null;
+    if (organPanel) organPanel.classList.remove("is-open");
+    organCards.forEach(function (c) { c.classList.remove("is-active"); c.setAttribute("aria-expanded", "false"); });
+  }
+
+  function openOrgan(id) {
+    var o = organById(id);
+    if (!o || !organPanel) return;
+    if (activeOrgan === id) { closeOrgan(); return; }
+    activeOrgan = id;
+    organCards.forEach(function (c) {
+      var on = c.getAttribute("data-organ") === id;
+      c.classList.toggle("is-active", on);
+      c.setAttribute("aria-expanded", String(on));
+    });
+    organTitle.textContent = o.label;
+    if (organQ) organQ.value = "";
+    renderOrganTests(o, "");
+    organPanel.classList.add("is-open");
+    setTimeout(function () {
+      organPanel.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+    }, 120);
+  }
+
+  organCards.forEach(function (c) {
+    c.addEventListener("click", function () {
+      if (dragMoved) { dragMoved = false; return; }
+      openOrgan(c.getAttribute("data-organ"));
+    });
+  });
+  if (organClose) organClose.addEventListener("click", closeOrgan);
+  if (organQ) {
+    organQ.addEventListener("input", function () {
+      var o = organById(activeOrgan);
+      if (o) renderOrganTests(o, organQ.value);
+    });
+  }
+
+  if (organTrack) {
+    var slideBy = function (dir) {
+      var step = Math.max(organTrack.clientWidth * 0.8, 160);
+      organTrack.scrollBy({ left: dir * step, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    };
+    var syncNav = function () {
+      if (organPrev) organPrev.disabled = organTrack.scrollLeft <= 2;
+      if (organNext) organNext.disabled = organTrack.scrollLeft + organTrack.clientWidth >= organTrack.scrollWidth - 2;
+    };
+    if (organPrev) organPrev.addEventListener("click", function () { slideBy(-1); });
+    if (organNext) organNext.addEventListener("click", function () { slideBy(1); });
+    organTrack.addEventListener("scroll", syncNav, { passive: true });
+    window.addEventListener("resize", syncNav);
+    syncNav();
+
+    /* Mouse drag to slide */
+    var downX = null, startLeft = 0;
+    organTrack.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      downX = e.clientX; startLeft = organTrack.scrollLeft; dragMoved = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (downX === null) return;
+      var dx = e.clientX - downX;
+      if (Math.abs(dx) > 6) {
+        dragMoved = true;
+        organTrack.classList.add("is-dragging");
+        organTrack.scrollLeft = startLeft - dx;
+      }
+    });
+    window.addEventListener("pointerup", function () {
+      downX = null;
+      organTrack.classList.remove("is-dragging");
+      setTimeout(function () { dragMoved = false; }, 0);
+    });
+
+    /* Gentle auto-slide, paused on hover, focus, touch and while a list is open */
+    var autoTimer = null, hovering = false;
+    var autoStep = function () {
+      if (hovering || activeOrgan || document.hidden) return;
+      if (organTrack.scrollLeft + organTrack.clientWidth >= organTrack.scrollWidth - 2) {
+        organTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        slideBy(0.5);
+      }
+    };
+    if (!reducedMotion.matches) {
+      autoTimer = setInterval(autoStep, 3800);
+      var slider = document.querySelector("[data-organ-slider]");
+      ["mouseenter", "focusin", "touchstart"].forEach(function (ev) {
+        slider.addEventListener(ev, function () { hovering = true; }, { passive: true });
+      });
+      ["mouseleave", "focusout"].forEach(function (ev) {
+        slider.addEventListener(ev, function () { hovering = false; });
+      });
+    }
+  }
 
   /* ------------------------------------------------------------------------
      5. Package Selection & Details Modal
