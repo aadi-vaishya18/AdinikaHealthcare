@@ -186,21 +186,44 @@
   function updateWaLink(items, totals) {
     if (!waSendBtn) return;
     var patientName = nameInput ? nameInput.value.trim() : "";
+    var phoneVal = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
     var dateVal = dateInput ? dateInput.value : "";
     var slotVal = slotInput ? slotInput.value : "";
     var addrVal = addrInput ? addrInput.value.trim() : "";
 
-    var testList = items.length
-      ? items.map(function (it) { return it.name + " (" + formatPrice(it.price) + ")"; }).join(", ")
-      : (selectEl ? selectEl.value : "Diagnostic Test");
+    var lines = [
+      "*New Home Sample Collection Booking*",
+      "Hi Adinika Healthcare Diagnostic,",
+      ""
+    ];
 
-    var parts = ["Hi Adinika Healthcare, I would like to book: " + testList];
-    if (totals && totals.sum) parts.push("Est. Total: \u20b9" + totals.sum);
-    if (patientName) parts.push("Name: " + patientName);
-    if (dateVal) parts.push("Date: " + dateVal);
-    if (slotVal) parts.push("Slot: " + slotVal);
-    if (addrVal) parts.push("Area: " + addrVal);
-    waSendBtn.setAttribute("href", WHATSAPP_BASE + encodeURIComponent(parts.join(" | ")));
+    lines.push("*Selected Tests:*");
+    if (items && items.length) {
+      items.forEach(function (it, idx) {
+        lines.push((idx + 1) + ". " + it.name + " (" + formatPrice(it.price) + ")");
+      });
+    } else {
+      var fallbackName = selectEl && selectEl.value ? selectEl.value : "Diagnostic Test";
+      lines.push("1. " + fallbackName);
+    }
+
+    if (totals && (totals.sum || totals.hasAskPrice)) {
+      var totalLabel = totals.sum
+        ? "\u20b9" + totals.sum + (totals.hasAskPrice ? " + ask-rate tests" : "")
+        : "Ask for price";
+      lines.push("");
+      lines.push("*Estimated Total:* " + totalLabel);
+    } else {
+      lines.push("");
+    }
+
+    if (patientName) lines.push("*Patient Name:* " + patientName);
+    if (phoneVal) lines.push("*Mobile:* " + phoneVal);
+    if (dateVal) lines.push("*Preferred Date:* " + dateVal);
+    if (slotVal) lines.push("*Time Slot:* " + slotVal);
+    if (addrVal) lines.push("*Address:* " + addrVal);
+
+    waSendBtn.setAttribute("href", WHATSAPP_BASE + encodeURIComponent(lines.join("\n")));
   }
 
   if (dateInput) {
@@ -245,12 +268,14 @@
     });
   }
 
-  [nameInput, dateInput, slotInput, addrInput].forEach(function (el) {
+  [nameInput, phoneInput, dateInput, slotInput, addrInput].forEach(function (el) {
     if (el) {
-      el.addEventListener("input", function () {
-        var items = Cart ? Cart.getItems() : [];
-        var totals = Cart ? Cart.getTotal() : { sum: 0, hasAskPrice: false, count: 0 };
-        updateWaLink(items, totals);
+      ["input", "change"].forEach(function (evt) {
+        el.addEventListener(evt, function () {
+          var items = Cart ? Cart.getItems() : [];
+          var totals = Cart ? Cart.getTotal() : { sum: 0, hasAskPrice: false, count: 0 };
+          updateWaLink(items, totals);
+        });
       });
     }
   });
