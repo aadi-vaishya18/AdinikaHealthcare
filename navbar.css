@@ -67,9 +67,9 @@ html {
 }
 
 .ah-container {
-  max-width: 1320px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 16px;
 }
 
 .ah-topbar-inner {
@@ -134,20 +134,24 @@ html {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 222px;
+  height: 46px;
+  margin-left: -4px;
+  overflow: hidden;
   text-decoration: none;
   color: var(--ah-brand);
   line-height: 1;
-  padding: 2px 0;
+  padding: 0;
   flex-shrink: 0;
 }
 
 .ah-brand-logo {
   display: block;
-  height: 46px;
+  height: 82px;
   width: auto;
-  max-width: 210px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  max-width: none;
+  flex-shrink: 0;
+  transform: translateY(-4px);
 }
 
 .ah-brand-main {
@@ -562,9 +566,14 @@ html {
     gap: 10px;
   }
 
+  .ah-brand {
+    width: 192px;
+    height: 42px;
+  }
+
   .ah-brand-logo {
-    height: 40px;
-    max-width: 175px;
+    height: 74px;
+    transform: translateY(-3.5px);
   }
 
   .ah-brand-main {
@@ -709,6 +718,9 @@ html {
   }
 
   .ah-brand--mobile {
+    width: 168px;
+    height: 38px;
+    margin-left: 0;
     background: var(--ah-white);
     padding: 4px 10px;
     border-radius: 10px;
@@ -716,9 +728,9 @@ html {
   }
 
   .ah-brand--mobile .ah-brand-logo {
-    height: 30px;
-    max-width: 145px;
-    mix-blend-mode: normal;
+    height: 54px;
+    max-width: none;
+    transform: translateY(-2.5px);
   }
 
   .ah-brand--mobile .ah-brand-main {

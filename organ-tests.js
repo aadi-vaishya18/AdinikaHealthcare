@@ -251,38 +251,16 @@
         var top = document.createElement("div");
         top.className = "organ-test-top";
 
-        var titleWrap = document.createElement("div");
-        var badge = document.createElement("span");
-        badge.className = "organ-test-badge";
-        badge.textContent = group.title;
-
         var testTitle = document.createElement("h4");
         testTitle.className = "organ-test-name";
         testTitle.textContent = t[0];
 
-        titleWrap.appendChild(badge);
-        titleWrap.appendChild(testTitle);
-
         var price = document.createElement("div");
-        price.className = "organ-test-price";
+        price.className = t[1] ? "organ-test-price" : "organ-test-price organ-test-price--ask";
         price.textContent = priceText(t[1]);
 
-        top.appendChild(titleWrap);
+        top.appendChild(testTitle);
         top.appendChild(price);
-
-        var specs = document.createElement("div");
-        specs.className = "organ-test-specs";
-
-        [
-          organ.id === "other" ? "Specialized Test" : organ.label + " Panel",
-          t[1] ? "Transparent Lab Rate" : "Confirm Rate on Call",
-          "Home Sample Pickup"
-        ].forEach(function (txt) {
-          var chip = document.createElement("span");
-          chip.className = "organ-spec-chip";
-          chip.textContent = txt;
-          specs.appendChild(chip);
-        });
 
         var foot = document.createElement("div");
         foot.className = "organ-test-foot";
@@ -292,20 +270,20 @@
         addBtn.className = "organ-add-btn";
         addBtn.setAttribute("data-add-cart", t[0]);
         addBtn.setAttribute("data-add-price", String(t[1] || 0));
-        addBtn.setAttribute("data-add-label", "+ Add to Cart");
+        addBtn.setAttribute("data-add-label", "+ Cart");
         if (window.AdinikaCart && window.AdinikaCart.has(t[0])) {
           addBtn.classList.add("is-added");
           addBtn.setAttribute("aria-pressed", "true");
           addBtn.textContent = "\u2713 Added";
         } else {
           addBtn.setAttribute("aria-pressed", "false");
-          addBtn.textContent = "+ Add to Cart";
+          addBtn.textContent = "+ Cart";
         }
 
         var bookLink = document.createElement("a");
         bookLink.className = "organ-book-btn";
         bookLink.href = "book.html?test=" + encodeURIComponent(t[0]);
-        bookLink.textContent = "Book Now \u2192";
+        bookLink.textContent = "Book \u2192";
         bookLink.addEventListener("click", function () {
           if (window.AdinikaCart) {
             window.AdinikaCart.add(t[0], t[1] || 0);
@@ -316,7 +294,6 @@
         foot.appendChild(bookLink);
 
         card.appendChild(top);
-        card.appendChild(specs);
         card.appendChild(foot);
         grid.appendChild(card);
       });
