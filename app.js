@@ -21,25 +21,9 @@
   });
 
   /* ------------------------------------------------------------------------
-     1. Diagnostic Test Catalog (Shared with Header Search)
+     1. Diagnostic Test Catalog (Loaded from catalog-data.js)
      ------------------------------------------------------------------------ */
-  var catalogData = [
-    ["Thyroid Profile (T3, T4, TSH)", 399, "Hormones"],
-    ["Complete Blood Count (CBC)", 250, "Blood"],
-    ["HbA1c (Glycated Hemoglobin)", 450, "Diabetes"],
-    ["Fasting Blood Sugar", 80, "Diabetes"],
-    ["Lipid Profile (Heart)", 450, "Heart"],
-    ["Vitamin D (25-OH)", 800, "Vitamins"],
-    ["Vitamin B12", 600, "Vitamins"],
-    ["Liver Function Test (LFT)", 500, "Organs"],
-    ["Kidney Function Test (KFT)", 550, "Organs"],
-    ["Dengue NS1 Antigen", 700, "Blood"],
-    ["Widal (Typhoid)", 250, "Blood"],
-    ["Urine Routine & Microscopy", 120, "Organs"]
-  ];
-
-  /* Expose [name, price] tuples globally for navbar.js live search */
-  window.T = catalogData;
+  var catalogData = Array.isArray(window.T) ? window.T : [];
 
   /* ------------------------------------------------------------------------
      2. Hero Fade Carousel (Auto-Slide, Progress Bar, Touch & Keyboard)
@@ -236,13 +220,17 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Test Catalog & Vitals Filtering
+     4. Compact "Other Tests" Catalog + Show All Toggle
      ------------------------------------------------------------------------ */
   var catalogGrid = document.getElementById("catalog-grid");
   var catalogSearch = document.getElementById("catalog-q");
   var catalogChips = document.querySelectorAll("[data-cat-chip]");
-  var vitalCards = document.querySelectorAll("[data-vital-filter]");
+  var catalogCountEl = document.getElementById("catalog-count");
+  var catalogMoreWrap = document.getElementById("catalog-more-wrap");
+  var catalogToggleBtn = document.getElementById("catalog-toggle-all");
   var activeCategory = "All";
+  var INITIAL_CATALOG_LIMIT = 12;
+  var isCatalogExpanded = false;
 
   function renderCatalog(filterText, category) {
     if (!catalogGrid) return;
@@ -255,9 +243,28 @@
       return matchesCat && matchesText;
     });
 
+    var canCollapse = cat === "All" && !q && items.length > INITIAL_CATALOG_LIMIT;
+    var visibleItems = canCollapse && !isCatalogExpanded ? items.slice(0, INITIAL_CATALOG_LIMIT) : items;
+
+    if (catalogCountEl) {
+      catalogCountEl.textContent = items.length
+        ? "Showing " + visibleItems.length + " of " + items.length + " tests"
+        : "0 matching tests";
+    }
+
+    if (catalogMoreWrap && catalogToggleBtn) {
+      catalogMoreWrap.hidden = !canCollapse;
+      if (canCollapse) {
+        catalogToggleBtn.setAttribute("aria-expanded", String(isCatalogExpanded));
+        catalogToggleBtn.textContent = isCatalogExpanded
+          ? "Show Fewer Tests"
+          : "Show All Tests (" + (items.length - INITIAL_CATALOG_LIMIT) + " more)";
+      }
+    }
+
     catalogGrid.innerHTML = "";
 
-    if (!items.length) {
+    if (!visibleItems.length) {
       var empty = document.createElement("div");
       empty.className = "test-row";
       empty.style.gridColumn = "1 / -1";
@@ -266,7 +273,7 @@
       return;
     }
 
-    items.forEach(function (row) {
+    visibleItems.forEach(function (row) {
       var card = document.createElement("div");
       card.className = "test-row";
 
@@ -304,9 +311,6 @@
     catalogChips.forEach(function (chip) {
       chip.classList.toggle("is-active", chip.getAttribute("data-cat-chip") === cat);
     });
-    vitalCards.forEach(function (vc) {
-      vc.classList.toggle("is-active", vc.getAttribute("data-vital-filter") === cat);
-    });
     renderCatalog(catalogSearch ? catalogSearch.value : "", activeCategory);
   }
 
@@ -316,17 +320,12 @@
     });
   });
 
-  vitalCards.forEach(function (vc) {
-    vc.addEventListener("click", function () {
-      var cat = vc.getAttribute("data-vital-filter");
-      if (catalogSearch) catalogSearch.value = "";
-      setCategory(cat);
-      var panel = document.getElementById("catalog-panel");
-      if (panel) {
-        panel.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
-      }
+  if (catalogToggleBtn) {
+    catalogToggleBtn.addEventListener("click", function () {
+      isCatalogExpanded = !isCatalogExpanded;
+      renderCatalog(catalogSearch ? catalogSearch.value : "", activeCategory);
     });
-  });
+  }
 
   if (catalogSearch) {
     catalogSearch.addEventListener("input", function () {
@@ -337,6 +336,7 @@
   var catalogResetBtn = document.getElementById("catalog-reset");
   if (catalogResetBtn) {
     catalogResetBtn.addEventListener("click", function () {
+      isCatalogExpanded = false;
       if (catalogSearch) catalogSearch.value = "";
       setCategory("All");
     });
@@ -400,7 +400,7 @@
 
   function selectBookingOption(pkgName) {
     var selectEl = document.getElementById("t");
-    if (selectEl) {
+    if (selectEl && pkgName) {
       var found = false;
       for (var i = 0; i < selectEl.options.length; i += 1) {
         if (selectEl.options[i].value === pkgName || selectEl.options[i].text === pkgName) {
@@ -423,10 +423,33 @@
         behavior: reducedMotion.matches ? "auto" : "smooth",
         block: "center"
       });
+      bookCard.classList.remove("is-highlighted");
+      void bookCard.offsetWidth;
+      bookCard.classList.add("is-highlighted");
+      setTimeout(function () {
+        bookCard.classList.remove("is-highlighted");
+      }, 2200);
+      var nameInput = document.getElementById("n");
+      if (nameInput && typeof nameInput.focus === "function") {
+        try {
+          nameInput.focus({ preventScroll: true });
+        } catch (err) {
+          /* ignore */
+        }
+      }
     }
   }
 
   window.pick = selectBookingOption;
+
+  /* Auto-select test when redirected from organ-tests.html?bookTest=... */
+  var pageParams = new URLSearchParams(window.location.search);
+  var requestedTest = pageParams.get("bookTest");
+  if (requestedTest) {
+    setTimeout(function () {
+      selectBookingOption(requestedTest);
+    }, 90);
+  }
 
   var modal = document.getElementById("pkg-modal");
   var modalTitle = document.getElementById("pkg-modal-title");

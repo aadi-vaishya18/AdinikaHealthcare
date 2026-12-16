@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Organ &amp; Body System Tests – Adinika Healthcare Diagnostic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<!-- ========================================================================
+     Sticky Header & Top Utility Strip
+     ======================================================================== -->
+<header class="ah-header">
+  <div class="ah-topbar">
+    <div class="ah-container ah-topbar-inner">
+      <span class="ah-topbar-promo">Pathology &amp; Diagnostics Lab &middot; Bhayandar East &middot; Home Sample Collection Available</span>
+      <div class="ah-topbar-links">
+        <a href="index.html#why">About Us</a>
+        <a href="index.html#contact">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop & Tablet Navbar -->
+  <div class="ah-navbar">
+    <div class="ah-container ah-navbar-inner">
+      <div class="ah-left-group">
+        <button type="button" class="ah-menu-toggle" data-ah-drawer-toggle aria-expanded="false" aria-controls="ah-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <a class="ah-brand" href="index.html#top" aria-label="Adinika Healthcare Diagnostic Home">
+          <span class="ah-brand-main">ADINIKA</span>
+          <span class="ah-brand-sub">Healthcare Diagnostic</span>
+        </a>
+      </div>
+
+      <div class="ah-search-wrap" data-ah-search>
+        <div class="ah-search-bar">
+          <span class="ah-location" title="Lab Location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"></path>
+              <circle cx="12" cy="10" r="2.2"></circle>
+            </svg>
+            <span>Bhayandar East</span>
+          </span>
+          <div class="ah-input-stage">
+            <input id="ah-search-desktop" name="q" type="search" class="ah-search-input" placeholder="Search for Thyroid Profile" aria-label="Search for diagnostic tests" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ah-search-results-desktop" autocomplete="off">
+            <span class="ah-search-placeholder" aria-hidden="true"><span class="ah-ph-prefix">Search for</span><span class="ah-ph-term" data-ah-ph-term>Thyroid Profile</span><span class="ah-ph-cursor">|</span></span>
+          </div>
+          <button type="button" class="ah-search-btn" aria-label="Search tests">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="ah-search-results-desktop" class="ah-search-results" role="listbox" aria-label="Matching tests" hidden></div>
+      </div>
+
+      <nav class="ah-nav" aria-label="Primary">
+        <ul class="ah-nav-list">
+          <li><a class="ah-nav-link" href="index.html#top" data-ah-nav-link>Home</a></li>
+          <li><a class="ah-nav-link is-active" href="index.html#tests" data-ah-nav-link aria-current="page">Services</a></li>
+          <li><a class="ah-nav-link" href="index.html#packages" data-ah-nav-link>Health Packages</a></li>
+          <li><a class="ah-nav-link" href="index.html#how" data-ah-nav-link>Home Collection</a></li>
+        </ul>
+      </nav>
+
+      <div class="ah-actions">
+        <span class="ah-divider" aria-hidden="true"></span>
+        <a class="ah-cta" href="index.html#book">Book Appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Header (< 768px) -->
+  <div class="ah-mobile-bar">
+    <div class="ah-mobile-top">
+      <div class="ah-mobile-left">
+        <button type="button" class="ah-mobile-toggle" data-ah-drawer-toggle aria-expanded="false" aria-controls="ah-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <a class="ah-brand ah-brand--mobile" href="index.html#top" aria-label="Adinika Healthcare Diagnostic Home">
+          <span class="ah-brand-main">ADINIKA</span>
+          <span class="ah-brand-sub">Healthcare Diagnostic</span>
+        </a>
+      </div>
+
+      <a class="ah-mobile-cta" href="index.html#book">Book Now</a>
+    </div>
+
+    <div class="ah-mobile-search" data-ah-search>
+      <div class="ah-search-bar">
+        <div class="ah-input-stage">
+          <input id="ah-search-mobile" name="q" type="search" class="ah-search-input" placeholder="Search for Thyroid Profile" aria-label="Search for diagnostic tests" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ah-search-results-mobile" autocomplete="off">
+          <span class="ah-search-placeholder" aria-hidden="true"><span class="ah-ph-prefix">Search for</span><span class="ah-ph-term" data-ah-ph-term>Thyroid Profile</span><span class="ah-ph-cursor">|</span></span>
+        </div>
+        <button type="button" class="ah-search-btn" aria-label="Search tests">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="ah-search-results-mobile" class="ah-search-results" role="listbox" aria-label="Matching tests" hidden></div>
+    </div>
+  </div>
+</header>
+
+<!-- Slide-Out Navigation Drawer (< 1024px) -->
+<div id="ah-drawer-backdrop" class="ah-drawer-backdrop" hidden></div>
+<aside id="ah-drawer" class="ah-drawer" role="dialog" aria-modal="true" aria-labelledby="ah-drawer-heading" hidden>
+  <div class="ah-drawer-head">
+    <div>
+      <div id="ah-drawer-heading" class="ah-drawer-title">Adinika Healthcare</div>
+      <div class="ah-drawer-subtitle">Diagnostics Lab &middot; Bhayandar East</div>
+    </div>
+    <button type="button" id="ah-drawer-close" class="ah-drawer-close" aria-label="Close navigation menu">&times;</button>
+  </div>
+
+  <nav class="ah-drawer-body" aria-label="Mobile Navigation">
+    <div class="ah-drawer-group">
+      <p class="ah-drawer-label">Main Menu</p>
+      <ul class="ah-drawer-list">
+        <li><a class="ah-drawer-link" href="index.html#top" data-ah-nav-link><span>Home</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link is-active" href="index.html#tests" data-ah-nav-link aria-current="page"><span>Services</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="index.html#packages" data-ah-nav-link><span>Health Packages</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="index.html#how" data-ah-nav-link><span>Home Collection</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+      </ul>
+    </div>
+
+    <div class="ah-drawer-group">
+      <p class="ah-drawer-label">Clinic &amp; Support</p>
+      <ul class="ah-drawer-list">
+        <li><a class="ah-drawer-link" href="index.html#why" data-ah-nav-link><span>About Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="index.html#doctors" data-ah-nav-link><span>Meet Our Doctors</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+        <li><a class="ah-drawer-link" href="index.html#contact" data-ah-nav-link><span>Contact Us</span><span class="ah-drawer-chevron" aria-hidden="true">&rsaquo;</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="ah-drawer-foot">
+    <a class="ah-drawer-cta" href="index.html#book">Book Appointment</a>
+  </div>
+</aside>
+
+<main>
+  <!-- Dedicated Organ Hero Banner -->
+  <section class="organ-hero-wrap" aria-labelledby="organ-title">
+    <div class="container">
+      <nav class="organ-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html#tests">&larr; Back to All Body Systems</a>
+        <span aria-hidden="true">/</span>
+        <span id="organ-crumb">Heart</span>
+      </nav>
+
+      <div id="organ-hero" class="organ-hero">
+        <div class="organ-hero-main">
+          <span id="organ-eyebrow" class="hero-badge"><span class="hero-badge-dot"></span>Cardiac Risk &amp; Lipid Screening</span>
+          <h1 id="organ-title" class="organ-hero-title">Heart Health &amp; Cardiac Tests</h1>
+          <p id="organ-desc" class="organ-hero-copy">Loading diagnostic test details...</p>
+
+          <div class="organ-hero-meta">
+            <div class="organ-meta-pill">
+              <span>Preparation</span>
+              <strong id="organ-prep">Check test fasting details below</strong>
+            </div>
+            <div class="organ-meta-pill">
+              <span>Turnaround</span>
+              <strong id="organ-tat">Same Day to 24 hrs</strong>
+            </div>
+            <div class="organ-meta-pill">
+              <span>Available</span>
+              <strong id="organ-count">0 Tests</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="organ-hero-icon-card" aria-hidden="true">
+          <div id="organ-hero-icon" class="organ-hero-tile"></div>
+          <span id="organ-hero-label" class="organ-hero-tag">Heart &amp; Cardiac Care</span>
+          <p class="organ-hero-note">Doorstep sample pickup available across Bhayandar East &amp; nearby areas.</p>
+        </div>
+      </div>
+
+      <!-- Organ Switcher Tabs -->
+      <div id="organ-tabs" class="organ-switcher" role="tablist" aria-label="Switch body system">
+        <button type="button" class="organ-tab" data-organ-tab="Heart" role="tab">Heart</button>
+        <button type="button" class="organ-tab" data-organ-tab="Blood" role="tab">Blood</button>
+        <button type="button" class="organ-tab" data-organ-tab="Diabetes" role="tab">Diabetes</button>
+        <button type="button" class="organ-tab" data-organ-tab="Hormones" role="tab">Hormones</button>
+        <button type="button" class="organ-tab" data-organ-tab="Organs" role="tab">Liver &amp; Kidney</button>
+        <button type="button" class="organ-tab" data-organ-tab="Vitamins" role="tab">Vitamins</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Tests List for Selected Organ -->
+  <section id="tests" class="sec sec--mint" aria-labelledby="organ-list-heading">
+    <div class="container">
+      <div class="organ-list-bar">
+        <div>
+          <h2 id="organ-list-heading" class="organ-list-heading">Available Tests &amp; Preparation Details</h2>
+          <p class="organ-list-sub">Select any test below to go straight to booking with that test pre-selected.</p>
+        </div>
+
+        <div class="catalog-search organ-filter-search">
+          <input id="organ-filter-q" type="search" placeholder="Filter tests in this category..." aria-label="Filter tests in selected category">
+          <button type="button" id="organ-filter-clear">Reset</button>
+        </div>
+      </div>
+
+      <div id="organ-tests-grid" class="organ-tests-grid"></div>
+
+      <div class="organ-help-banner">
+        <div>
+          <h3>Not sure which test your doctor recommended?</h3>
+          <p>Share your prescription or ask our Bhayandar East lab team on WhatsApp for quick test &amp; fasting guidance.</p>
+        </div>
+        <div class="organ-help-actions">
+          <a class="btn-pink" href="index.html#book">Book Custom Callback</a>
+          <a class="btn-wa" href="#" data-whatsapp>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span>Ask on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer id="contact" class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="index.html#top" aria-label="Adinika Healthcare Diagnostic Home">
+          <span class="footer-logo-main">ADINIKA</span>
+          <span class="footer-logo-sub">Healthcare Diagnostic</span>
+        </a>
+        <p class="footer-tagline">Bringing reliable pathology testing and home sample collection to your doorstep in Bhayandar East.</p>
+      </div>
+
+      <div>
+        <h4>Body Systems</h4>
+        <ul class="footer-links">
+          <li><a href="organ-tests.html?organ=Heart">Heart &amp; Lipid Tests</a></li>
+          <li><a href="organ-tests.html?organ=Blood">Blood &amp; Fever Tests</a></li>
+          <li><a href="organ-tests.html?organ=Diabetes">Diabetes &amp; HbA1c</a></li>
+          <li><a href="organ-tests.html?organ=Hormones">Thyroid &amp; Hormones</a></li>
+          <li><a href="organ-tests.html?organ=Organs">Liver &amp; Kidney Panel</a></li>
+          <li><a href="organ-tests.html?organ=Vitamins">Vitamins D &amp; B12</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#top">Home</a></li>
+          <li><a href="index.html#packages">Health Packages</a></li>
+          <li><a href="index.html#how">Home Collection</a></li>
+          <li><a href="index.html#doctors">Meet Our Doctors</a></li>
+          <li><a href="index.html#book">Book Appointment</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact Us</h4>
+        <address class="footer-address">
+          <p>Adinika Healthcare Diagnostic</p>
+          <p>Bhayandar East, Mira-Bhayandar, Maharashtra</p>
+          <div class="footer-contact-links">
+            <a href="index.html#book">Booking Desk: Request Home Visit Callback</a>
+            <a href="index.html#reports">Reports: Check Report Status</a>
+          </div>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Adinika Healthcare Diagnostic. All rights reserved. &middot; Test results should be interpreted by a qualified physician.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="#" data-whatsapp aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="wa-fab-label">Chat with us</span></a>
+
+<script src="catalog-data.js" defer></script>
+<script src="organ-tests.js" defer></script>
+<script src="navbar.js" defer></script>
+</body>
+</html>
