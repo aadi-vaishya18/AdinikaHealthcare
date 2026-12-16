@@ -399,4 +399,36 @@
 
     syncPlaceholderVisibility();
   });
+
+  /* ------------------------------------------------------------------------
+     5. Auto-Hide Header on Scroll Down, Reveal on Scroll Up / Near Top
+     ------------------------------------------------------------------------ */
+  var headerEl = document.querySelector(".ah-header");
+  if (headerEl) {
+    var lastScrollY = window.scrollY || window.pageYOffset || 0;
+    var scrollTicking = false;
+
+    function updateHeaderOnScroll() {
+      scrollTicking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var drawerOpen = drawer && !drawer.hidden;
+      var headerFocused = headerEl.contains(document.activeElement);
+
+      if (drawerOpen || headerFocused || y <= 64) {
+        headerEl.classList.remove("is-hidden");
+      } else if (y > lastScrollY + 2 && y > 80) {
+        headerEl.classList.add("is-hidden");
+      } else if (y < lastScrollY - 4) {
+        headerEl.classList.remove("is-hidden");
+      }
+      lastScrollY = Math.max(0, y);
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateHeaderOnScroll);
+      }
+    }, { passive: true });
+  }
 })();

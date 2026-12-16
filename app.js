@@ -232,145 +232,33 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Compact "Other Tests" Catalog + Show All Tests Toggle
+     4. Header Search Redirect -> Dedicated Organ / Other Tests Page
      ------------------------------------------------------------------------ */
-  var catalogGrid = document.getElementById("catalog-grid");
-  var catalogSearch = document.getElementById("catalog-q");
-  var catalogChips = document.querySelectorAll("[data-cat-chip]");
-  var catalogCountEl = document.getElementById("catalog-count");
-  var catalogMoreWrap = document.getElementById("catalog-more-wrap");
-  var catalogToggleBtn = document.getElementById("catalog-toggle-all");
-  var activeCategory = "Other";
-  var INITIAL_CATALOG_LIMIT = 12;
-  var isCatalogExpanded = false;
-
-  function renderCatalog(filterText, category) {
-    if (!catalogGrid) return;
-    var q = (filterText || "").trim().toLowerCase();
-    var cat = category || "Other";
-
-    var items = catalogData.filter(function (row) {
-      var matchesCat = cat === "All" || row[2] === "Other Tests";
-      var matchesText =
-        !q ||
-        row[0].toLowerCase().indexOf(q) !== -1 ||
-        row[2].toLowerCase().indexOf(q) !== -1 ||
-        (row[3] && row[3].toLowerCase().indexOf(q) !== -1);
-      return matchesCat && matchesText;
-    });
-
-    var canCollapse = !q && items.length > INITIAL_CATALOG_LIMIT;
-    var visibleItems = canCollapse && !isCatalogExpanded ? items.slice(0, INITIAL_CATALOG_LIMIT) : items;
-
-    if (catalogCountEl) {
-      catalogCountEl.textContent = items.length
-        ? "Showing " + visibleItems.length + " of " + items.length + " tests"
-        : "0 matching tests";
-    }
-
-    if (catalogMoreWrap && catalogToggleBtn) {
-      catalogMoreWrap.hidden = !canCollapse;
-      if (canCollapse) {
-        catalogToggleBtn.setAttribute("aria-expanded", String(isCatalogExpanded));
-        catalogToggleBtn.textContent = isCatalogExpanded
-          ? "Show Fewer Tests"
-          : "Show All Tests (" + (items.length - INITIAL_CATALOG_LIMIT) + " more)";
-      }
-    }
-
-    catalogGrid.innerHTML = "";
-
-    if (!visibleItems.length) {
-      var empty = document.createElement("div");
-      empty.className = "test-row";
-      empty.style.gridColumn = "1 / -1";
-      empty.textContent = "No matching test found. Try clearing your filter or request a callback below.";
-      catalogGrid.appendChild(empty);
-      return;
-    }
-
-    visibleItems.forEach(function (row) {
-      var card = document.createElement("div");
-      card.className = "test-row";
-
-      var top = document.createElement("div");
-      var name = document.createElement("div");
-      name.className = "test-row-name";
-      name.textContent = row[0];
-      var catEl = document.createElement("div");
-      catEl.className = "test-row-cat";
-      catEl.textContent = row[2] === "Other Tests" ? row[3] : row[2] + " \u00b7 " + row[3];
-      top.appendChild(name);
-      top.appendChild(catEl);
-
-      var foot = document.createElement("div");
-      foot.className = "test-row-foot";
-      var price = document.createElement("b");
-      price.textContent = priceText(row[1]);
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = "Book";
-      btn.addEventListener("click", function () {
-        selectBookingOption(row[0]);
-      });
-
-      foot.appendChild(price);
-      foot.appendChild(btn);
-      card.appendChild(top);
-      card.appendChild(foot);
-      catalogGrid.appendChild(card);
-    });
-  }
-
-  function setCategory(cat) {
-    activeCategory = cat;
-    isCatalogExpanded = false;
-    catalogChips.forEach(function (chip) {
-      chip.classList.toggle("is-active", chip.getAttribute("data-cat-chip") === cat);
-    });
-    renderCatalog(catalogSearch ? catalogSearch.value : "", activeCategory);
-  }
-
-  catalogChips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      setCategory(chip.getAttribute("data-cat-chip"));
-    });
-  });
-
-  if (catalogToggleBtn) {
-    catalogToggleBtn.addEventListener("click", function () {
-      isCatalogExpanded = !isCatalogExpanded;
-      renderCatalog(catalogSearch ? catalogSearch.value : "", activeCategory);
-    });
-  }
-
-  if (catalogSearch) {
-    catalogSearch.addEventListener("input", function () {
-      if (catalogSearch.value.trim() && activeCategory === "Other") {
-        setCategory("All");
-      } else {
-        renderCatalog(catalogSearch.value, activeCategory);
-      }
-    });
-  }
-
-  var catalogResetBtn = document.getElementById("catalog-reset");
-  if (catalogResetBtn) {
-    catalogResetBtn.addEventListener("click", function () {
-      isCatalogExpanded = false;
-      if (catalogSearch) catalogSearch.value = "";
-      setCategory("Other");
-    });
-  }
-
   window.filterCatalogByQuery = function (query) {
-    if (catalogSearch) {
-      catalogSearch.value = query;
-    }
-    setCategory("All");
-  };
+    var q = (query || "").trim().toLowerCase();
+    var targetId = "heart";
 
-  renderCatalog("", "Other");
+    for (var i = 0; i < ORGANS.length; i += 1) {
+      var o = ORGANS[i];
+      var foundInOrgan = false;
+      for (var g = 0; g < o.groups.length; g += 1) {
+        if (o.groups[g].tests.some(function (t) { return t[0].toLowerCase() === q || t[0].toLowerCase().indexOf(q) !== -1; })) {
+          foundInOrgan = true;
+          break;
+        }
+      }
+      if (foundInOrgan) {
+        targetId = o.id;
+        break;
+      }
+    }
+
+    if (targetId === "heart" && OTHER_TESTS.some(function (t) { return t[0].toLowerCase() === q || t[0].toLowerCase().indexOf(q) !== -1; })) {
+      targetId = "other";
+    }
+
+    window.location.href = "organ-tests.html?organ=" + encodeURIComponent(targetId) + (query ? "&q=" + encodeURIComponent(query) : "");
+  };
 
   /* ------------------------------------------------------------------------
      4b. Organ Slider Navigation & Auto-Slide (Cards open organ-tests.html)
@@ -455,8 +343,8 @@
      ------------------------------------------------------------------------ */
   var packageDetails = {
     "Full Body Checkup": {
-      price: "₹1,499",
-      mrp: "₹2,600",
+      price: "₹3,500",
+      mrp: "₹5,550",
       subtitle: "70+ parameters · Same-day digital report",
       items: [
         "Complete Blood Count (CBC) & ESR",
@@ -477,8 +365,8 @@
       ]
     },
     "Diabetes Care": {
-      price: "₹549",
-      mrp: "₹900",
+      price: "₹999",
+      mrp: "₹1,450",
       subtitle: "Comprehensive glucose control panel",
       items: [
         "HbA1c (3-month average blood sugar)",
@@ -487,8 +375,8 @@
       ]
     },
     "Vitamin Profile": {
-      price: "₹899",
-      mrp: "₹1,500",
+      price: "₹1,999",
+      mrp: "₹2,850",
       subtitle: "Essential bone & energy vitamin check",
       items: [
         "Vitamin D (25-Hydroxy)",
@@ -498,57 +386,16 @@
   };
 
   function selectBookingOption(pkgName) {
-    var selectEl = document.getElementById("t");
-    if (selectEl && pkgName) {
-      var found = false;
-      for (var i = 0; i < selectEl.options.length; i += 1) {
-        if (selectEl.options[i].value === pkgName || selectEl.options[i].text === pkgName) {
-          selectEl.selectedIndex = i;
-          found = true;
-          break;
-        }
-      }
-      if (!found) {
-        var opt = document.createElement("option");
-        opt.value = pkgName;
-        opt.textContent = pkgName;
-        selectEl.appendChild(opt);
-        selectEl.value = pkgName;
-      }
+    if (pkgName && window.AdinikaCart) {
+      window.AdinikaCart.add(pkgName);
     }
-    var bookCard = document.getElementById("book");
-    if (bookCard) {
-      bookCard.scrollIntoView({
-        behavior: reducedMotion.matches ? "auto" : "smooth",
-        block: "center"
-      });
-      bookCard.classList.remove("is-highlighted");
-      void bookCard.offsetWidth;
-      bookCard.classList.add("is-highlighted");
-      setTimeout(function () {
-        bookCard.classList.remove("is-highlighted");
-      }, 2200);
-      var nameInput = document.getElementById("n");
-      if (nameInput && typeof nameInput.focus === "function") {
-        try {
-          nameInput.focus({ preventScroll: true });
-        } catch (err) {
-          /* ignore */
-        }
-      }
-    }
+    var target = pkgName
+      ? "book.html?test=" + encodeURIComponent(pkgName)
+      : "book.html";
+    window.location.href = target;
   }
 
   window.pick = selectBookingOption;
-
-  /* Auto-select test when redirected from organ-tests.html?bookTest=... */
-  var pageParams = new URLSearchParams(window.location.search);
-  var requestedTest = pageParams.get("bookTest");
-  if (requestedTest) {
-    setTimeout(function () {
-      selectBookingOption(requestedTest);
-    }, 90);
-  }
 
   var modal = document.getElementById("pkg-modal");
   var modalTitle = document.getElementById("pkg-modal-title");
@@ -627,34 +474,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Home Collection Booking & Report Lookup Forms
-     ------------------------------------------------------------------------ */
-  window.book = function () {
-    var n = document.getElementById("n").value.trim();
-    var p = document.getElementById("p").value.replace(/\D/g, "");
-    var o = document.getElementById("ok");
-    if (!o) return;
-    o.style.display = "block";
-    if (!n || p.length !== 10) {
-      o.textContent = "Please enter your full name and a valid 10-digit mobile number.";
-      return;
-    }
-    o.textContent = "Thank you, " + n + ". Our team will reach out on " + p + " to confirm your home collection slot.";
-  };
-
-  window.rep = function () {
-    var a = document.getElementById("r1").value.trim();
-    var b = document.getElementById("r2").value.replace(/\D/g, "");
-    var rk = document.getElementById("rk");
-    if (!rk) return;
-    rk.style.display = "block";
-    rk.textContent = a && b.length === 10
-      ? "Online report portal is being connected. Please request your PDF copy at the lab desk."
-      : "Enter your Report ID and registered 10-digit mobile number.";
-  };
-
-  /* ------------------------------------------------------------------------
-     7. FAQ Accordion
+     6. FAQ Accordion
      ------------------------------------------------------------------------ */
   document.querySelectorAll(".faq-trigger").forEach(function (trigger) {
     trigger.addEventListener("click", function () {

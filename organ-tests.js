@@ -1,17 +1,39 @@
 /* ==========================================================================
-   Adinika Healthcare Diagnostic — Dedicated Organ Tests Page (13 Organs)
+   Adinika Healthcare Diagnostic — Dedicated Organ & Other Tests Page
    Uses window.ADK_ORGANS and window.ADK_OTHER from test-data.js
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  var ORGANS = Array.isArray(window.ADK_ORGANS) ? window.ADK_ORGANS : [];
+  var BASE_ORGANS = Array.isArray(window.ADK_ORGANS) ? window.ADK_ORGANS : [];
   var OTHER_TESTS = Array.isArray(window.ADK_OTHER) ? window.ADK_OTHER : [];
+
+  /* Group non-organ-specific ADK_OTHER tests by category into an "other" view */
+  var otherGroupsMap = {};
+  var otherGroupOrder = [];
+  OTHER_TESTS.forEach(function (t) {
+    var groupTitle = t[2] || "Specialized Tests";
+    if (!otherGroupsMap[groupTitle]) {
+      otherGroupsMap[groupTitle] = { title: groupTitle, tests: [] };
+      otherGroupOrder.push(otherGroupsMap[groupTitle]);
+    }
+    otherGroupsMap[groupTitle].tests.push([t[0], t[1]]);
+  });
+
+  var ORGANS = BASE_ORGANS.slice();
+  if (OTHER_TESTS.length) {
+    ORGANS.push({
+      id: "other",
+      label: "Other Tests",
+      groups: otherGroupOrder,
+      count: OTHER_TESTS.length
+    });
+  }
 
   /* Expose flattened catalog tuples globally for navbar.js live search */
   var searchCatalog = [];
-  ORGANS.forEach(function (o) {
+  BASE_ORGANS.forEach(function (o) {
     o.groups.forEach(function (g) {
       g.tests.forEach(function (t) {
         searchCatalog.push([t[0], t[1] || 0, o.label, g.title]);
@@ -101,6 +123,11 @@
       eyebrow: "Autoimmune & Allergy Screening",
       description: "ANA profiles, IgE, dsDNA, food & respiratory allergy panels, and immune system evaluations.",
       prep: "No fasting required for most autoimmune and allergy blood panels."
+    },
+    other: {
+      eyebrow: "Specialized & Multi-System Diagnostics",
+      description: "Cancer markers, microbiology cultures, body fluid analysis, genetics, drug levels, and imaging investigations.",
+      prep: "Preparation varies by test; our lab desk confirms instructions when scheduling."
     }
   };
 
@@ -130,7 +157,9 @@
     fever:
       '<svg class="vital-art" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="og-fever" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="82" y2="84"><stop stop-color="#ff8a65"/><stop offset="1" stop-color="#c0392b"/></linearGradient></defs><rect x="38" y="8" width="20" height="62" rx="10" fill="#e8f3ff" stroke="#9cc3ee" stroke-width="2"/><rect x="45" y="24" width="6" height="48" rx="3" fill="url(#og-fever)"/><circle cx="48" cy="72" r="15" fill="url(#og-fever)"/></svg>',
     immunity:
-      '<svg class="vital-art" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="og-imm" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="82" y2="84"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><path d="M48 8L82 20V46C82 68 66 82 48 90C30 82 14 68 14 46V20Z" fill="url(#og-imm)"/><path d="M32 48L44 60L66 36" stroke="#fff" stroke-width="6"/></svg>'
+      '<svg class="vital-art" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="og-imm" gradientUnits="userSpaceOnUse" x1="14" y1="12" x2="82" y2="84"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><path d="M48 8L82 20V46C82 68 66 82 48 90C30 82 14 68 14 46V20Z" fill="url(#og-imm)"/><path d="M32 48L44 60L66 36" stroke="#fff" stroke-width="6"/></svg>',
+    other:
+      '<svg class="vital-art" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="og-other" gradientUnits="userSpaceOnUse" x1="16" y1="12" x2="80" y2="86"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#1e56b8"/></linearGradient></defs><path d="M36 14H60M40 14V35L21 67C18 73 22 82 30 82H66C74 82 78 73 75 67L56 35V14" fill="url(#og-other)"/><path d="M27 62C34 57 44 63 52 59C58 56 64 57 69 62L73 70C74 74 71 78 66 78H30C25 78 22 74 24 70Z" fill="#34d399" fill-opacity="0.88"/></svg>'
   };
 
   function organById(id) {
@@ -144,6 +173,7 @@
     if (!raw) return ORGANS[0] ? ORGANS[0].id : "heart";
     var needle = String(raw).trim().toLowerCase();
     if (needle === "organs") needle = "liverkidney";
+    if (needle === "other tests") needle = "other";
     for (var i = 0; i < ORGANS.length; i += 1) {
       if (ORGANS[i].id.toLowerCase() === needle) return ORGANS[i].id;
     }
@@ -152,6 +182,7 @@
 
   var params = new URLSearchParams(window.location.search);
   var activeOrganId = resolveOrganId(params.get("organ"));
+  var initialQuery = params.get("q") || "";
 
   var crumbEl = document.getElementById("organ-crumb");
   var eyebrowEl = document.getElementById("organ-eyebrow");
@@ -243,7 +274,7 @@
         specs.className = "organ-test-specs";
 
         [
-          organ.label + " Panel",
+          organ.id === "other" ? "Specialized Test" : organ.label + " Panel",
           t[1] ? "Transparent Lab Rate" : "Confirm Rate on Call",
           "Home Sample Pickup"
         ].forEach(function (txt) {
@@ -256,11 +287,32 @@
         var foot = document.createElement("div");
         foot.className = "organ-test-foot";
 
-        var bookLink = document.createElement("a");
-        bookLink.className = "btn-pink organ-book-btn";
-        bookLink.href = "index.html?bookTest=" + encodeURIComponent(t[0]) + "#book";
-        bookLink.textContent = "Book This Test \u2192";
+        var addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "organ-add-btn";
+        addBtn.setAttribute("data-add-cart", t[0]);
+        addBtn.setAttribute("data-add-price", String(t[1] || 0));
+        addBtn.setAttribute("data-add-label", "+ Add to Cart");
+        if (window.AdinikaCart && window.AdinikaCart.has(t[0])) {
+          addBtn.classList.add("is-added");
+          addBtn.setAttribute("aria-pressed", "true");
+          addBtn.textContent = "\u2713 Added";
+        } else {
+          addBtn.setAttribute("aria-pressed", "false");
+          addBtn.textContent = "+ Add to Cart";
+        }
 
+        var bookLink = document.createElement("a");
+        bookLink.className = "organ-book-btn";
+        bookLink.href = "book.html?test=" + encodeURIComponent(t[0]);
+        bookLink.textContent = "Book Now \u2192";
+        bookLink.addEventListener("click", function () {
+          if (window.AdinikaCart) {
+            window.AdinikaCart.add(t[0], t[1] || 0);
+          }
+        });
+
+        foot.appendChild(addBtn);
         foot.appendChild(bookLink);
 
         card.appendChild(top);
@@ -277,7 +329,7 @@
     if (!totalShown) {
       var empty = document.createElement("div");
       empty.className = "organ-test-empty";
-      empty.textContent = "No matching tests in this category. Try clearing the search filter or switching body systems above.";
+      empty.textContent = "No matching tests in this category. Try clearing the search filter or switching categories above.";
       containerEl.appendChild(empty);
     }
 
@@ -297,12 +349,12 @@
       prep: "Ask our team for fasting instructions when booking."
     };
 
-    document.title = organ.label + " Tests – Adinika Healthcare Diagnostic";
+    document.title = organ.label + " – Adinika Healthcare Diagnostic";
     if (crumbEl) crumbEl.textContent = organ.label;
     if (eyebrowEl) {
       eyebrowEl.innerHTML = '<span class="hero-badge-dot"></span>' + meta.eyebrow;
     }
-    if (titleEl) titleEl.textContent = organ.label + " Tests & Profiles";
+    if (titleEl) titleEl.textContent = organ.id === "other" ? "Other & Specialized Tests" : organ.label + " Tests & Profiles";
     if (descEl) descEl.textContent = meta.description;
     if (prepEl) prepEl.textContent = meta.prep;
     if (tatEl) tatEl.textContent = "Same Day to 24 hrs";
@@ -323,6 +375,7 @@
   }
 
   if (filterInput) {
+    if (initialQuery) filterInput.value = initialQuery;
     filterInput.addEventListener("input", function () {
       var organ = organById(activeOrganId);
       if (organ) renderOrganTests(organ, filterInput.value);
@@ -340,25 +393,32 @@
   /* Support navbar.js live search jump on this page */
   window.filterCatalogByQuery = function (query) {
     var q = (query || "").trim().toLowerCase();
-    for (var i = 0; i < ORGANS.length; i += 1) {
-      var o = ORGANS[i];
+    var targetId = null;
+
+    for (var i = 0; i < BASE_ORGANS.length; i += 1) {
+      var o = BASE_ORGANS[i];
       for (var g = 0; g < o.groups.length; g += 1) {
-        var found = o.groups[g].tests.some(function (t) {
-          return t[0].toLowerCase() === q || t[0].toLowerCase().indexOf(q) !== -1;
-        });
-        if (found) {
-          if (o.id !== activeOrganId) {
-            applyOrgan(o.id, true);
-          }
+        if (o.groups[g].tests.some(function (t) { return t[0].toLowerCase() === q || t[0].toLowerCase().indexOf(q) !== -1; })) {
+          targetId = o.id;
           break;
         }
       }
+      if (targetId) break;
     }
+
+    if (!targetId && OTHER_TESTS.some(function (t) { return t[0].toLowerCase() === q || t[0].toLowerCase().indexOf(q) !== -1; })) {
+      targetId = "other";
+    }
+
     if (filterInput) {
       filterInput.value = query || "";
     }
-    var organ = organById(activeOrganId);
-    if (organ) renderOrganTests(organ, query || "");
+    if (targetId && targetId !== activeOrganId) {
+      applyOrgan(targetId, true);
+    } else {
+      var organ = organById(activeOrganId);
+      if (organ) renderOrganTests(organ, query || "");
+    }
   };
 
   buildTabs();
