@@ -3194,3 +3194,64 @@ a {
     padding: 18px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Organ Slider (Homepage 13-Organ Track) + Group Headings & Catalog Note
+   -------------------------------------------------------------------------- */
+.organ-slider { position: relative; }
+.organ-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 10px 6px 20px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+.organ-track::-webkit-scrollbar { display: none; }
+.organ-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.organ-track .vital-card { flex: 0 0 auto; width: 152px; scroll-snap-align: start; }
+.organ-track .vital-tile { max-width: none; }
+.organ-nav {
+  position: absolute;
+  top: calc(50% - 46px);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--primary);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(11, 31, 58, 0.35);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.organ-nav:hover:not(:disabled) { transform: scale(1.08); }
+.organ-nav:disabled { opacity: 0.3; cursor: default; }
+.organ-nav--prev { left: -16px; }
+.organ-nav--next { right: -16px; }
+
+.organ-group-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--green);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.organ-group-title span { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.organ-group-section + .organ-group-section { margin-top: 28px; }
+
+@media (max-width: 760px) {
+  .organ-track .vital-card { width: 112px; }
+}
+@media (hover: none) { .organ-nav { display: none; } }
+
+.catalog-note { margin: 0 0 14px; font-size: 13.5px; color: var(--text-body); }

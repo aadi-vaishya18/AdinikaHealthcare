@@ -21,9 +21,21 @@
   });
 
   /* ------------------------------------------------------------------------
-     1. Diagnostic Test Catalog (Loaded from catalog-data.js)
+     1. Diagnostic Test Catalog (Loaded from test-data.js)
      ------------------------------------------------------------------------ */
-  var catalogData = Array.isArray(window.T) ? window.T : [];
+  var ORGANS = window.ADK_ORGANS || [];
+  var OTHER_TESTS = window.ADK_OTHER || [];
+  var catalogData = []; /* [name, price (0 = ask), list label, sub-group] */
+  ORGANS.forEach(function (o) {
+    o.groups.forEach(function (g) {
+      g.tests.forEach(function (t) { catalogData.push([t[0], t[1] || 0, o.label, g.title]); });
+    });
+  });
+  OTHER_TESTS.forEach(function (t) { catalogData.push([t[0], t[1] || 0, "Other Tests", t[2]]); });
+
+  /* Expose [name, price] tuples globally for navbar.js live search */
+  window.T = catalogData;
+  function priceText(p) { return p ? "\u20b9" + p : "Ask for price"; }
 
   /* ------------------------------------------------------------------------
      2. Hero Fade Carousel (Auto-Slide, Progress Bar, Touch & Keyboard)
@@ -220,7 +232,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Compact "Other Tests" Catalog + Show All Toggle
+     4. Compact "Other Tests" Catalog + Show All Tests Toggle
      ------------------------------------------------------------------------ */
   var catalogGrid = document.getElementById("catalog-grid");
   var catalogSearch = document.getElementById("catalog-q");
@@ -228,22 +240,26 @@
   var catalogCountEl = document.getElementById("catalog-count");
   var catalogMoreWrap = document.getElementById("catalog-more-wrap");
   var catalogToggleBtn = document.getElementById("catalog-toggle-all");
-  var activeCategory = "All";
+  var activeCategory = "Other";
   var INITIAL_CATALOG_LIMIT = 12;
   var isCatalogExpanded = false;
 
   function renderCatalog(filterText, category) {
     if (!catalogGrid) return;
     var q = (filterText || "").trim().toLowerCase();
-    var cat = category || "All";
+    var cat = category || "Other";
 
     var items = catalogData.filter(function (row) {
-      var matchesCat = cat === "All" || row[2].toLowerCase() === cat.toLowerCase();
-      var matchesText = !q || row[0].toLowerCase().indexOf(q) !== -1 || row[2].toLowerCase().indexOf(q) !== -1;
+      var matchesCat = cat === "All" || row[2] === "Other Tests";
+      var matchesText =
+        !q ||
+        row[0].toLowerCase().indexOf(q) !== -1 ||
+        row[2].toLowerCase().indexOf(q) !== -1 ||
+        (row[3] && row[3].toLowerCase().indexOf(q) !== -1);
       return matchesCat && matchesText;
     });
 
-    var canCollapse = cat === "All" && !q && items.length > INITIAL_CATALOG_LIMIT;
+    var canCollapse = !q && items.length > INITIAL_CATALOG_LIMIT;
     var visibleItems = canCollapse && !isCatalogExpanded ? items.slice(0, INITIAL_CATALOG_LIMIT) : items;
 
     if (catalogCountEl) {
@@ -283,14 +299,14 @@
       name.textContent = row[0];
       var catEl = document.createElement("div");
       catEl.className = "test-row-cat";
-      catEl.textContent = row[2];
+      catEl.textContent = row[2] === "Other Tests" ? row[3] : row[2] + " \u00b7 " + row[3];
       top.appendChild(name);
       top.appendChild(catEl);
 
       var foot = document.createElement("div");
       foot.className = "test-row-foot";
       var price = document.createElement("b");
-      price.textContent = "₹" + row[1];
+      price.textContent = priceText(row[1]);
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "Book";
@@ -308,6 +324,7 @@
 
   function setCategory(cat) {
     activeCategory = cat;
+    isCatalogExpanded = false;
     catalogChips.forEach(function (chip) {
       chip.classList.toggle("is-active", chip.getAttribute("data-cat-chip") === cat);
     });
@@ -329,7 +346,11 @@
 
   if (catalogSearch) {
     catalogSearch.addEventListener("input", function () {
-      renderCatalog(catalogSearch.value, activeCategory);
+      if (catalogSearch.value.trim() && activeCategory === "Other") {
+        setCategory("All");
+      } else {
+        renderCatalog(catalogSearch.value, activeCategory);
+      }
     });
   }
 
@@ -338,7 +359,7 @@
     catalogResetBtn.addEventListener("click", function () {
       isCatalogExpanded = false;
       if (catalogSearch) catalogSearch.value = "";
-      setCategory("All");
+      setCategory("Other");
     });
   }
 
@@ -349,7 +370,85 @@
     setCategory("All");
   };
 
-  renderCatalog("", "All");
+  renderCatalog("", "Other");
+
+  /* ------------------------------------------------------------------------
+     4b. Organ Slider Navigation & Auto-Slide (Cards open organ-tests.html)
+     ------------------------------------------------------------------------ */
+  var organTrack = document.querySelector("[data-organ-track]");
+  var organCards = document.querySelectorAll("[data-organ]");
+  var organPrev = document.querySelector("[data-organ-prev]");
+  var organNext = document.querySelector("[data-organ-next]");
+  var dragMoved = false;
+
+  organCards.forEach(function (c) {
+    c.addEventListener("click", function (e) {
+      if (dragMoved) {
+        e.preventDefault();
+        dragMoved = false;
+      }
+    });
+  });
+
+  if (organTrack) {
+    var slideBy = function (dir) {
+      var step = Math.max(organTrack.clientWidth * 0.8, 160);
+      organTrack.scrollBy({ left: dir * step, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    };
+    var syncNav = function () {
+      if (organPrev) organPrev.disabled = organTrack.scrollLeft <= 2;
+      if (organNext) organNext.disabled = organTrack.scrollLeft + organTrack.clientWidth >= organTrack.scrollWidth - 2;
+    };
+    if (organPrev) organPrev.addEventListener("click", function () { slideBy(-1); });
+    if (organNext) organNext.addEventListener("click", function () { slideBy(1); });
+    organTrack.addEventListener("scroll", syncNav, { passive: true });
+    window.addEventListener("resize", syncNav);
+    syncNav();
+
+    /* Mouse drag to slide */
+    var downX = null, startLeft = 0;
+    organTrack.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      downX = e.clientX; startLeft = organTrack.scrollLeft; dragMoved = false;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (downX === null) return;
+      var dx = e.clientX - downX;
+      if (Math.abs(dx) > 6) {
+        dragMoved = true;
+        organTrack.classList.add("is-dragging");
+        organTrack.scrollLeft = startLeft - dx;
+      }
+    });
+    window.addEventListener("pointerup", function () {
+      downX = null;
+      organTrack.classList.remove("is-dragging");
+      setTimeout(function () { dragMoved = false; }, 0);
+    });
+
+    /* Gentle auto-slide, paused on hover, focus and touch */
+    var hovering = false;
+    var autoStep = function () {
+      if (hovering || document.hidden) return;
+      if (organTrack.scrollLeft + organTrack.clientWidth >= organTrack.scrollWidth - 2) {
+        organTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        slideBy(0.5);
+      }
+    };
+    if (!reducedMotion.matches) {
+      setInterval(autoStep, 3800);
+      var slider = document.querySelector("[data-organ-slider]");
+      if (slider) {
+        ["mouseenter", "focusin", "touchstart"].forEach(function (ev) {
+          slider.addEventListener(ev, function () { hovering = true; }, { passive: true });
+        });
+        ["mouseleave", "focusout"].forEach(function (ev) {
+          slider.addEventListener(ev, function () { hovering = false; });
+        });
+      }
+    }
+  }
 
   /* ------------------------------------------------------------------------
      5. Package Selection & Details Modal
