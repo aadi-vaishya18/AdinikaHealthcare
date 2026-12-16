@@ -258,20 +258,20 @@
     }
 
     var ORGAN_TO_PATH = {
-      heart: "/heart",
-      blood: "/blood",
-      diabetes: "/diabetes",
-      hormones: "/hormones",
-      liverkidney: "/liver-kidney",
-      vitamins: "/vitamins",
-      brain: "/brain",
-      lungs: "/lungs",
-      digestive: "/digestive",
-      bone: "/bone",
-      reproductive: "/reproductive",
-      fever: "/fever",
-      immunity: "/immunity",
-      other: "/other-tests"
+      heart: "/services=heart",
+      blood: "/services=blood",
+      diabetes: "/services=diabetes",
+      hormones: "/services=hormones",
+      liverkidney: "/services=liver-kidney",
+      vitamins: "/services=vitamins",
+      brain: "/services=brain",
+      lungs: "/services=lungs",
+      digestive: "/services=digestive",
+      bone: "/services=bone",
+      reproductive: "/services=reproductive",
+      fever: "/services=fever",
+      immunity: "/services=immunity",
+      other: "/services=other-tests"
     };
 
     var useHtmlFallback =

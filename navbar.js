@@ -213,6 +213,22 @@
     /\.html$/i.test(window.location.pathname);
 
   var ORGAN_ROUTE_TO_ID = {
+    "/services=heart": "heart",
+    "/services=blood": "blood",
+    "/services=diabetes": "diabetes",
+    "/services=hormones": "hormones",
+    "/services=liver-kidney": "liverkidney",
+    "/services=liverkidney": "liverkidney",
+    "/services=vitamins": "vitamins",
+    "/services=brain": "brain",
+    "/services=lungs": "lungs",
+    "/services=digestive": "digestive",
+    "/services=bone": "bone",
+    "/services=reproductive": "reproductive",
+    "/services=fever": "fever",
+    "/services=immunity": "immunity",
+    "/services=other-tests": "other",
+    "/services=other": "other",
     "/heart": "heart",
     "/blood": "blood",
     "/diabetes": "diabetes",
