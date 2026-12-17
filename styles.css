@@ -4504,6 +4504,12 @@ section,
     align-items: stretch;
   }
 
+  /* In a column layout flex-basis sets the HEIGHT, so reset it to keep the button 48px tall */
+  .book-form-actions .form-submit {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
   .book-wa-btn,
   .footer-cta-actions,
   .footer-cta-book,
