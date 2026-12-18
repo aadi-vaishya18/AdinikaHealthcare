@@ -254,10 +254,19 @@
     }
   }
 
+  function syncAddBtn() {
+    if (!addBtn || !selectEl) return;
+    var inCart = !!(Cart && selectEl.value && Cart.has(selectEl.value));
+    addBtn.classList.toggle("is-added", inCart);
+    addBtn.textContent = inCart ? "\u2713 Added" : "+ Add";
+  }
+
   if (Cart) {
-    Cart.onChange(renderBucket);
+    Cart.onChange(function () { renderBucket(); syncAddBtn(); });
   }
   renderBucket();
+  if (selectEl) selectEl.addEventListener("change", syncAddBtn);
+  syncAddBtn();
 
   if (addBtn && selectEl) {
     addBtn.addEventListener("click", function () {
