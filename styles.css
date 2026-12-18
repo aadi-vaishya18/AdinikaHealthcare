@@ -4163,6 +4163,12 @@ a.rating-pill:hover {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.book-add-btn.is-added {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: var(--white);
+}
+
 .book-add-btn:hover {
   background: var(--green);
   color: var(--white);
