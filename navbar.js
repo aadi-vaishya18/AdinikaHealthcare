@@ -615,13 +615,8 @@
       var drawerOpen = drawer && !drawer.hidden;
       var headerFocused = headerEl.contains(document.activeElement);
 
-      if (drawerOpen || headerFocused || y <= 64 || Date.now() < revealHoldUntil) {
-        headerEl.classList.remove("is-hidden");
-      } else if (y > lastScrollY + 2 && y > 80) {
-        headerEl.classList.add("is-hidden");
-      } else if (y < lastScrollY - 4) {
-        headerEl.classList.remove("is-hidden");
-      }
+      /* Header stays fixed at the top while scrolling */
+      headerEl.classList.remove("is-hidden");
       lastScrollY = Math.max(0, y);
     }
 
