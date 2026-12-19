@@ -367,7 +367,19 @@
       prep: "Ask our team for fasting instructions when booking."
     };
 
-    document.title = organ.label + " – Adinika Healthcare Diagnostic";
+    var seoSlug = organ.id === "liverkidney" ? "liver-kidney" : organ.id === "other" ? "other-tests" : organ.id;
+    var seoTitle = (organ.id === "other" ? "Other & Specialized Tests" : organ.label + " Tests") + " in Bhayandar East | Adinika Healthcare Diagnostic";
+    var seoDesc = meta.description + " Prices, preparation details and home sample collection at Adinika Healthcare Diagnostic, Bhayandar East.";
+    var seoUrl = "https://adinikahealthcare.vercel.app/services=" + seoSlug;
+    document.title = seoTitle;
+    [["meta[name='description']", seoDesc], ["meta[property='og:title']", seoTitle], ["meta[name='twitter:title']", seoTitle], ["meta[property='og:description']", seoDesc], ["meta[name='twitter:description']", seoDesc]].forEach(function (pair) {
+      var el = document.querySelector(pair[0]);
+      if (el) el.setAttribute("content", pair[1]);
+    });
+    var canonicalEl = document.querySelector("link[rel='canonical']");
+    if (canonicalEl) canonicalEl.setAttribute("href", seoUrl);
+    var ogUrlEl = document.querySelector("meta[property='og:url']");
+    if (ogUrlEl) ogUrlEl.setAttribute("content", seoUrl);
     if (crumbEl) crumbEl.textContent = organ.label;
     if (eyebrowEl) {
       eyebrowEl.innerHTML = '<span class="hero-badge-dot"></span>' + meta.eyebrow;
