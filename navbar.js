@@ -628,3 +628,74 @@
     }, { passive: true });
   }
 })();
+
+
+/* Help button (WhatsApp + Customer support) and rotating location text */
+(function () {
+  "use strict";
+
+  var fab = document.querySelector("[data-help-fab]");
+  if (fab) {
+    var toggle = fab.querySelector(".help-fab-toggle");
+    var setOpen = function (open) {
+      fab.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close help menu" : "Help and support");
+    };
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!fab.classList.contains("is-open"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!fab.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setOpen(false);
+    });
+    fab.querySelectorAll(".help-fab-item").forEach(function (item) {
+      item.addEventListener("click", function () { setOpen(false); });
+    });
+  }
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".ah-location > span:last-child"));
+  if (chips.length) {
+    var places = ["Mira-Bhayandar", "Bhayandar East", "Mira Road East", "Navghar Road", "Jesal Park", "Indralok", "BP Road", "Goddev", "Bhayandar West", "Kanakia", "Shanti Nagar", "Sheetal Nagar", "Beverly Park"];
+    chips.forEach(function (chip) {
+      chip.parentNode.setAttribute("title", "Areas we serve");
+      chip.classList.add("ah-loc-text");
+      chip.textContent = places[0];
+
+      /* Keep each chip a fixed width so the search bar never jumps */
+      var cs = window.getComputedStyle(chip);
+      var probe = document.createElement("span");
+      probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:" + cs.font;
+      document.body.appendChild(probe);
+      var widest = 0;
+      places.forEach(function (p) {
+        probe.textContent = p;
+        widest = Math.max(widest, probe.getBoundingClientRect().width);
+      });
+      document.body.removeChild(probe);
+      chip.style.minWidth = Math.ceil(widest) + "px";
+    });
+
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var idx = 0;
+    if (!reduce) {
+      setInterval(function () {
+        if (document.hidden) return;
+        chips.forEach(function (chip) { chip.classList.add("is-leaving"); });
+        setTimeout(function () {
+          idx = (idx + 1) % places.length;
+          chips.forEach(function (chip) {
+            chip.textContent = places[idx];
+            chip.classList.remove("is-leaving");
+            chip.classList.add("is-entering");
+            void chip.offsetWidth;
+            chip.classList.remove("is-entering");
+          });
+        }, 230);
+      }, 2800);
+    }
+  }
+})();
