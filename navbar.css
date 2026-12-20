@@ -1083,37 +1083,6 @@ html {
 }
 
 
-/* Emergency SOS button */
-.ah-sos {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 9999px;
-  background: #e11d2e;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  flex-shrink: 0;
-  animation: ah-sos-pulse 1.8s ease-out infinite;
-}
-.ah-sos svg { width: 17px; height: 17px; flex: none; }
-.ah-sos:hover { background: #c4101f; }
-.ah-sos--mobile { height: 34px; padding: 0 10px; font-size: 12px; gap: 4px; }
-.ah-sos--mobile svg { width: 15px; height: 15px; }
-.ah-topbar-links a.ah-sos:hover { color: #fff; }
-.ah-sos--topbar { height: 24px; padding: 0 11px; font-size: 11px; gap: 5px; }
-.ah-sos--topbar svg { width: 14px; height: 14px; }
-@keyframes ah-sos-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(225, 29, 46, 0.55); }
-  70% { box-shadow: 0 0 0 10px rgba(225, 29, 46, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(225, 29, 46, 0); }
-}
-@media (prefers-reduced-motion: reduce) { .ah-sos { animation: none; } }
-
 /* Rotating service-area text in the search bar location chip */
 .ah-loc-text {
   display: inline-block;
