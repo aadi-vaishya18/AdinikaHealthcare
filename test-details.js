@@ -39,6 +39,9 @@
   }
 
   function detailsUrl(testName) {
+    if (Meta && typeof Meta.getTestUrl === "function") {
+      return Meta.getTestUrl(testName, useHtmlFallback);
+    }
     var base = useHtmlFallback ? "test-details.html" : "/test-details";
     return base + "?test=" + encodeURIComponent(testName);
   }
@@ -281,7 +284,9 @@
       var el = document.querySelector(pair[0]);
       if (el) el.setAttribute("content", pair[1]);
     });
-    var canonicalUrl = "https://adinikahealthcare.vercel.app/test-details?test=" + encodeURIComponent(detail.name);
+    var canonicalUrl = Meta && typeof Meta.toTestSlug === "function"
+      ? "https://adinikahealthcare.vercel.app/test=" + Meta.toTestSlug(detail.name)
+      : "https://adinikahealthcare.vercel.app/test-details?test=" + encodeURIComponent(detail.name);
     var canonicalEl = document.querySelector("link[rel='canonical']");
     if (canonicalEl) canonicalEl.setAttribute("href", canonicalUrl);
     var ogUrlEl = document.querySelector("meta[property='og:url']");
@@ -435,6 +440,7 @@
   };
 
   var params = new URLSearchParams(window.location.search);
-  var requestedTest = params.get("test") || params.get("q") || "CBC - Complete Blood Count";
+  var pathMatch = (window.location.pathname || "").match(/^\/?test=(.+)$/i);
+  var requestedTest = (pathMatch ? decodeURIComponent(pathMatch[1]) : "") || params.get("test") || params.get("q") || "CBC - Complete Blood Count";
   applyTest(requestedTest, false);
 })();

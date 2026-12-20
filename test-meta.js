@@ -785,8 +785,29 @@
     }
   };
 
+  function toTestSlug(name) {
+    return String(name || "")
+      .trim()
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function getTestUrl(testName, useHtmlFallback) {
+    var slug = toTestSlug(testName);
+    if (!slug) return useHtmlFallback ? "test-details.html" : "/test-details";
+    return useHtmlFallback ? "test-details.html?test=" + slug : "/test=" + slug;
+  }
+
   function resolveCatalogContext(testName, fallbackOrganId, fallbackOrganLabel, fallbackGroupTitle) {
-    var needle = String(testName || "").trim().toLowerCase();
+    var raw = String(testName || "").trim();
+    if (/^\/?test=/i.test(raw)) {
+      raw = raw.replace(/^\/?test=/i, "");
+    }
+    var needle = raw.toLowerCase();
+    var needleSlug = toTestSlug(raw);
+
     if (Object.prototype.hasOwnProperty.call(PACKAGE_CATALOG, needle)) {
       var p = PACKAGE_CATALOG[needle];
       return {
@@ -797,6 +818,20 @@
         groupTitle: p.groupTitle
       };
     }
+    var pkgKeys = Object.keys(PACKAGE_CATALOG);
+    for (var pk = 0; pk < pkgKeys.length; pk += 1) {
+      if (toTestSlug(pkgKeys[pk]) === needleSlug) {
+        var matchedPkg = PACKAGE_CATALOG[pkgKeys[pk]];
+        return {
+          name: matchedPkg.name,
+          price: matchedPkg.price,
+          organId: matchedPkg.organId,
+          organLabel: matchedPkg.organLabel,
+          groupTitle: matchedPkg.groupTitle
+        };
+      }
+    }
+
     var organs = Array.isArray(global.ADK_ORGANS) ? global.ADK_ORGANS : [];
     var other = Array.isArray(global.ADK_OTHER) ? global.ADK_OTHER : [];
 
@@ -831,8 +866,47 @@
       }
     }
 
+    /* Slug fallback match (e.g. "amh-anti-mullerian-inhibiting-substance") */
+    if (needleSlug) {
+      var slugFallback = null;
+      for (var si = 0; si < organs.length; si += 1) {
+        var so = organs[si];
+        var sGroups = so.groups || [];
+        for (var sg = 0; sg < sGroups.length; sg += 1) {
+          var sTests = sGroups[sg].tests || [];
+          for (var st = 0; st < sTests.length; st += 1) {
+            if (toTestSlug(sTests[st][0]) === needleSlug) {
+              var cand = {
+                name: sTests[st][0],
+                price: sTests[st][1],
+                organId: so.id,
+                organLabel: so.label,
+                groupTitle: sGroups[sg].title
+              };
+              if (sTests[st][1] != null) return cand;
+              if (!slugFallback) slugFallback = cand;
+            }
+          }
+        }
+      }
+      for (var sj = 0; sj < other.length; sj += 1) {
+        if (toTestSlug(other[sj][0]) === needleSlug) {
+          var otherCand = {
+            name: other[sj][0],
+            price: other[sj][1],
+            organId: "other",
+            organLabel: "Other Tests",
+            groupTitle: other[sj][2] || "Specialized Tests"
+          };
+          if (other[sj][1] != null) return otherCand;
+          if (!slugFallback) slugFallback = otherCand;
+        }
+      }
+      if (slugFallback) return slugFallback;
+    }
+
     return {
-      name: String(testName || "").trim(),
+      name: raw,
       price: null,
       organId: fallbackOrganId || "heart",
       organLabel: fallbackOrganLabel || "Diagnostic Tests",
@@ -1162,6 +1236,8 @@
   }
 
   global.ADK_TEST_META = {
+    toTestSlug: toTestSlug,
+    getTestUrl: getTestUrl,
     getDetails: getDetails,
     resolveCatalogContext: resolveCatalogContext
   };

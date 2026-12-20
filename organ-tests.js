@@ -325,8 +325,9 @@
 
         var viewLink = document.createElement("a");
         viewLink.className = "organ-view-btn";
-        var detailsBase = useHtmlFallback ? "test-details.html" : "/test-details";
-        viewLink.href = detailsBase + "?test=" + encodeURIComponent(t[0]);
+        viewLink.href = window.ADK_TEST_META
+          ? window.ADK_TEST_META.getTestUrl(t[0], useHtmlFallback)
+          : (useHtmlFallback ? "test-details.html?test=" : "/test-details?test=") + encodeURIComponent(t[0]);
         viewLink.textContent = "View Details";
 
         var addBtn = document.createElement("button");

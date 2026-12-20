@@ -263,6 +263,10 @@
     if (norm === "/book") {
       return "book.html" + queryPart;
     }
+    if (norm.indexOf("/test=") === 0) {
+      var slugVal = norm.slice("/test=".length);
+      return "test-details.html?test=" + encodeURIComponent(slugVal);
+    }
     if (norm === "/test-details" || norm === "/test") {
       return "test-details.html" + queryPart;
     }
@@ -451,8 +455,12 @@
       }
       return;
     }
-    var detailBase = isLocalPreview ? "test-details.html" : "/test-details";
-    window.location.href = testName ? detailBase + "?test=" + encodeURIComponent(testName) : (isLocalPreview ? "organ-tests.html" : "/tests");
+    var slug = String(testName || "").trim().toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (slug) {
+      window.location.href = isLocalPreview ? "test-details.html?test=" + slug : "/test=" + slug;
+      return;
+    }
+    window.location.href = isLocalPreview ? "organ-tests.html" : "/tests";
   }
 
   /* Ensure WhatsApp links work on pages without app.js/organ-tests.js (e.g. about.html) */

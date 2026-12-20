@@ -78,3 +78,4 @@
 /Book          /book.html          200
 /test-details  /test-details.html  200
 /test          /test-details.html  200
+/test=*        /test-details.html  200

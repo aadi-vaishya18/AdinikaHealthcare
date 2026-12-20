@@ -9,6 +9,7 @@ RewriteRule ^ - [L]
 # Booking, About Us & Individual Test Details pages
 RewriteRule ^book/?$ book.html [NC,L]
 RewriteRule ^(about|about-us)/?$ about.html [NC,L]
+RewriteRule ^test=.*$ test-details.html [NC,L]
 RewriteRule ^(test-details|test)/?$ test-details.html [NC,L]
 
 # Organ & Test Directory routes

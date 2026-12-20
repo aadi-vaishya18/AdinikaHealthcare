@@ -652,12 +652,12 @@
     btn.addEventListener("click", function () {
       var pkgName = btn.getAttribute("data-pkg-details");
       if (!pkgName) return;
+      var slug = String(pkgName).trim().toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       var useHtmlFallback =
         window.location.protocol === "file:" ||
         /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname) ||
         /\.html$/i.test(window.location.pathname);
-      var base = useHtmlFallback ? "test-details.html" : "/test-details";
-      window.location.href = base + "?test=" + encodeURIComponent(pkgName);
+      window.location.href = useHtmlFallback ? "test-details.html?test=" + slug : "/test=" + slug;
     });
   });
 

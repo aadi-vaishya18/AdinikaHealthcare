@@ -88,6 +88,7 @@
     { "source": "/Other-Tests", "destination": "/organ-tests" },
     { "source": "/other", "destination": "/organ-tests" },
     { "source": "/Other", "destination": "/organ-tests" },
+    { "source": "/:slug(test=.*)", "destination": "/test-details" },
     { "source": "/test", "destination": "/test-details" },
     { "source": "/Book", "destination": "/book" }
   ]
