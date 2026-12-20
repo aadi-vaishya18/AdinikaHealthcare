@@ -367,6 +367,184 @@
   }
 
   /* ------------------------------------------------------------------------
+     4c. Google Maps Reviews Auto-Slideshow (Eased Glide + Progress + Drag)
+     ------------------------------------------------------------------------ */
+  var reviewsSlider = document.querySelector("[data-reviews-slider]");
+  var reviewsTrack = document.querySelector("[data-reviews-track]");
+  var reviewsPrev = document.querySelector("[data-reviews-prev]");
+  var reviewsNext = document.querySelector("[data-reviews-next]");
+  var reviewsDotsWrap = document.querySelector("[data-reviews-dots]");
+
+  if (reviewsTrack) {
+    var reviewCards = Array.prototype.slice.call(reviewsTrack.querySelectorAll(".review-card"));
+    var reviewHovering = false;
+    var reviewDotBtns = [];
+    var reviewAnimId = null;
+    var reviewTimerId = null;
+    var REVIEW_DELAY = 3600;
+
+    function getStepSize() {
+      if (!reviewCards.length) return 320;
+      var style = window.getComputedStyle(reviewsTrack);
+      var gap = parseFloat(style.columnGap || style.gap) || 22;
+      return reviewCards[0].offsetWidth + gap;
+    }
+
+    function syncReviewDots() {
+      if (!reviewCards.length) return;
+      var step = getStepSize();
+      var idx = Math.round(reviewsTrack.scrollLeft / Math.max(step, 1));
+      idx = Math.max(0, Math.min(reviewCards.length - 1, idx));
+      reviewCards.forEach(function (card, i) {
+        card.classList.toggle("is-active-slide", i === idx);
+      });
+      reviewDotBtns.forEach(function (btn, i) {
+        btn.classList.toggle("is-active", i === idx);
+        btn.setAttribute("aria-current", i === idx ? "true" : "false");
+      });
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function animateReviewScroll(targetLeft) {
+      var maxScroll = Math.max(0, reviewsTrack.scrollWidth - reviewsTrack.clientWidth);
+      var clamped = Math.max(0, Math.min(maxScroll, targetLeft));
+      if (reducedMotion.matches) {
+        reviewsTrack.scrollLeft = clamped;
+        syncReviewDots();
+        return;
+      }
+      if (reviewAnimId) {
+        window.cancelAnimationFrame(reviewAnimId);
+        reviewAnimId = null;
+      }
+      var startLeft = reviewsTrack.scrollLeft;
+      var delta = clamped - startLeft;
+      var duration = 680;
+      var startTime = null;
+      reviewsTrack.classList.add("is-animating");
+
+      function frame(ts) {
+        if (startTime === null) startTime = ts;
+        var elapsed = ts - startTime;
+        var progress = Math.min(1, elapsed / duration);
+        reviewsTrack.scrollLeft = startLeft + delta * easeInOutCubic(progress);
+        syncReviewDots();
+        if (progress < 1) {
+          reviewAnimId = window.requestAnimationFrame(frame);
+        } else {
+          reviewAnimId = null;
+          reviewsTrack.classList.remove("is-animating");
+          syncReviewDots();
+        }
+      }
+      reviewAnimId = window.requestAnimationFrame(frame);
+    }
+
+    function scheduleAutoAdvance() {
+      if (reviewTimerId) clearInterval(reviewTimerId);
+      if (reducedMotion.matches || reviewCards.length <= 1) return;
+      reviewTimerId = setInterval(function () {
+        if (reviewHovering || document.hidden) return;
+        stepReviews(1);
+      }, REVIEW_DELAY);
+    }
+
+    if (reviewsDotsWrap && reviewCards.length) {
+      reviewsDotsWrap.innerHTML = "";
+      reviewCards.forEach(function (_, idx) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "reviews-dot" + (idx === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "Go to review " + (idx + 1));
+        dot.addEventListener("click", function () {
+          animateReviewScroll(idx * getStepSize());
+          scheduleAutoAdvance();
+        });
+        reviewsDotsWrap.appendChild(dot);
+        reviewDotBtns.push(dot);
+      });
+    }
+
+    function stepReviews(dir) {
+      var step = getStepSize();
+      var maxScroll = Math.max(0, reviewsTrack.scrollWidth - reviewsTrack.clientWidth);
+      if (dir > 0 && reviewsTrack.scrollLeft >= maxScroll - 8) {
+        animateReviewScroll(0);
+      } else if (dir < 0 && reviewsTrack.scrollLeft <= 4) {
+        animateReviewScroll(maxScroll);
+      } else {
+        animateReviewScroll(reviewsTrack.scrollLeft + dir * step);
+      }
+    }
+
+    if (reviewsPrev) {
+      reviewsPrev.addEventListener("click", function () {
+        stepReviews(-1);
+        scheduleAutoAdvance();
+      });
+    }
+    if (reviewsNext) {
+      reviewsNext.addEventListener("click", function () {
+        stepReviews(1);
+        scheduleAutoAdvance();
+      });
+    }
+
+    /* Mouse drag support on desktop */
+    var rDownX = null;
+    var rStartLeft = 0;
+    reviewsTrack.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      if (reviewAnimId) {
+        window.cancelAnimationFrame(reviewAnimId);
+        reviewAnimId = null;
+      }
+      rDownX = e.clientX;
+      rStartLeft = reviewsTrack.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (rDownX === null) return;
+      var dx = e.clientX - rDownX;
+      if (Math.abs(dx) > 6) {
+        reviewsTrack.classList.add("is-dragging");
+        reviewsTrack.scrollLeft = rStartLeft - dx;
+      }
+    });
+    function endReviewDrag() {
+      if (rDownX === null) return;
+      rDownX = null;
+      reviewsTrack.classList.remove("is-dragging");
+    }
+    window.addEventListener("pointerup", endReviewDrag);
+    window.addEventListener("pointercancel", endReviewDrag);
+
+    reviewsTrack.addEventListener("scroll", syncReviewDots, { passive: true });
+    window.addEventListener("resize", syncReviewDots);
+    syncReviewDots();
+    scheduleAutoAdvance();
+
+    if (reviewsSlider) {
+      ["mouseenter", "focusin", "touchstart"].forEach(function (ev) {
+        reviewsSlider.addEventListener(
+          ev,
+          function () {
+            reviewHovering = true;
+          },
+          { passive: true }
+        );
+      });
+      ["mouseleave", "focusout", "touchend"].forEach(function (ev) {
+        reviewsSlider.addEventListener(ev, function () {
+          reviewHovering = false;
+        });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      5. Package Selection & Details Modal
      ------------------------------------------------------------------------ */
   var packageDetails = {
@@ -472,7 +650,14 @@
 
   document.querySelectorAll("[data-pkg-details]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      openPackageModal(btn.getAttribute("data-pkg-details"), btn);
+      var pkgName = btn.getAttribute("data-pkg-details");
+      if (!pkgName) return;
+      var useHtmlFallback =
+        window.location.protocol === "file:" ||
+        /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname) ||
+        /\.html$/i.test(window.location.pathname);
+      var base = useHtmlFallback ? "test-details.html" : "/test-details";
+      window.location.href = base + "?test=" + encodeURIComponent(pkgName);
     });
   });
 

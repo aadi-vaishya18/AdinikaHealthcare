@@ -9,7 +9,8 @@
     { "source": "/packages", "destination": "/" },
     { "source": "/Packages", "destination": "/" },
     { "source": "/home-collection", "destination": "/" },
-    { "source": "/about", "destination": "/" },
+    { "source": "/About", "destination": "/about" },
+    { "source": "/about-us", "destination": "/about" },
     { "source": "/why-adinika", "destination": "/" },
     { "source": "/doctors", "destination": "/" },
     { "source": "/reviews", "destination": "/" },
@@ -87,6 +88,7 @@
     { "source": "/Other-Tests", "destination": "/organ-tests" },
     { "source": "/other", "destination": "/organ-tests" },
     { "source": "/Other", "destination": "/organ-tests" },
+    { "source": "/test", "destination": "/test-details" },
     { "source": "/Book", "destination": "/book" }
   ]
 }

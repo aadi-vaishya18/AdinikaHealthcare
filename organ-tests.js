@@ -288,6 +288,10 @@
         var card = document.createElement("article");
         card.className = "organ-test-card";
 
+        var metaInfo = window.ADK_TEST_META
+          ? window.ADK_TEST_META.getDetails(t[0], t[1], organ.id, organ.label, group.title)
+          : null;
+
         var top = document.createElement("div");
         top.className = "organ-test-top";
 
@@ -302,39 +306,49 @@
         top.appendChild(testTitle);
         top.appendChild(price);
 
+        var specs = document.createElement("div");
+        specs.className = "organ-test-specs";
+        if (metaInfo) {
+          var sSpecimen = document.createElement("span");
+          sSpecimen.textContent = metaInfo.specimen;
+          var sFasting = document.createElement("span");
+          sFasting.textContent = metaInfo.fasting;
+          var sTat = document.createElement("span");
+          sTat.textContent = metaInfo.reportTime;
+          specs.appendChild(sSpecimen);
+          specs.appendChild(sFasting);
+          specs.appendChild(sTat);
+        }
+
         var foot = document.createElement("div");
         foot.className = "organ-test-foot";
+
+        var viewLink = document.createElement("a");
+        viewLink.className = "organ-view-btn";
+        var detailsBase = useHtmlFallback ? "test-details.html" : "/test-details";
+        viewLink.href = detailsBase + "?test=" + encodeURIComponent(t[0]);
+        viewLink.textContent = "View Details";
 
         var addBtn = document.createElement("button");
         addBtn.type = "button";
         addBtn.className = "organ-add-btn";
         addBtn.setAttribute("data-add-cart", t[0]);
         addBtn.setAttribute("data-add-price", String(t[1] || 0));
-        addBtn.setAttribute("data-add-label", "+ Cart");
+        addBtn.setAttribute("data-add-label", "+ Add to Cart");
         if (window.AdinikaCart && window.AdinikaCart.has(t[0])) {
           addBtn.classList.add("is-added");
           addBtn.setAttribute("aria-pressed", "true");
           addBtn.textContent = "\u2713 Added";
         } else {
           addBtn.setAttribute("aria-pressed", "false");
-          addBtn.textContent = "+ Cart";
+          addBtn.textContent = "+ Add to Cart";
         }
 
-        var bookLink = document.createElement("a");
-        bookLink.className = "organ-book-btn";
-        var bookBase = useHtmlFallback ? "book.html" : "/book";
-        bookLink.href = bookBase + "?test=" + encodeURIComponent(t[0]);
-        bookLink.textContent = "Book \u2192";
-        bookLink.addEventListener("click", function () {
-          if (window.AdinikaCart) {
-            window.AdinikaCart.add(t[0], t[1] || 0);
-          }
-        });
-
+        foot.appendChild(viewLink);
         foot.appendChild(addBtn);
-        foot.appendChild(bookLink);
 
         card.appendChild(top);
+        card.appendChild(specs);
         card.appendChild(foot);
         grid.appendChild(card);
       });

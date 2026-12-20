@@ -6,8 +6,10 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Booking page
+# Booking, About Us & Individual Test Details pages
 RewriteRule ^book/?$ book.html [NC,L]
+RewriteRule ^(about|about-us)/?$ about.html [NC,L]
+RewriteRule ^(test-details|test)/?$ test-details.html [NC,L]
 
 # Organ & Test Directory routes
 RewriteRule ^(tests|organs|services=all)/?$ organ-tests.html [NC,L]
@@ -15,4 +17,4 @@ RewriteRule ^services=(heart|blood|diabetes|hormones|liver-kidney|liverkidney|vi
 RewriteRule ^(heart|blood|diabetes|hormones|liver-kidney|liverkidney|vitamins|brain|lungs|digestive|bone|reproductive|fever|immunity|other-tests|other)/?$ organ-tests.html [NC,L]
 
 # Homepage section routes
-RewriteRule ^(home|services|packages|home-collection|about|why-adinika|doctors|reviews|faq|prescription|contact)/?$ index.html [NC,L]
+RewriteRule ^(home|services|packages|home-collection|why-adinika|doctors|reviews|faq|prescription|contact)/?$ index.html [NC,L]

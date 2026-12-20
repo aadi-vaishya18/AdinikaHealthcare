@@ -103,6 +103,7 @@
             <li><a class="ah-nav-link" href="/services" data-ah-nav-link>Services</a></li>
             <li><a class="ah-nav-link" href="/packages" data-ah-nav-link>Health Packages</a></li>
             <li><a class="ah-nav-link" href="/home-collection" data-ah-nav-link>Home Collection</a></li>
+            <li><a class="ah-nav-link" href="/about" data-ah-nav-link>About Us</a></li>
           </ul>
         </nav>
 
@@ -760,10 +761,9 @@
               </div>
               <span class="rank-price">&#8377;250</span>
               <div class="rank-actions">
+                <a class="rank-btn" href="/test-details?test=CBC%20-%20Complete%20Blood%20Count">View Details</a>
                 <button type="button" class="rank-add-btn" data-add-cart="CBC - Complete Blood Count"
-                  data-add-price="250" data-add-label="+ Add">+ Add</button>
-                <a class="rank-btn" href="/book?test=CBC%20-%20Complete%20Blood%20Count"
-                  data-pkg-book="CBC - Complete Blood Count">Book</a>
+                  data-add-price="250" data-add-label="+ Add to Cart">+ Add to Cart</button>
               </div>
             </li>
             <li class="rank-item" data-reveal style="--reveal-delay: 110ms">
@@ -774,9 +774,9 @@
               </div>
               <span class="rank-price">&#8377;399</span>
               <div class="rank-actions">
+                <a class="rank-btn" href="/test-details?test=Thyroid%20Profile">View Details</a>
                 <button type="button" class="rank-add-btn" data-add-cart="Thyroid Profile" data-add-price="399"
-                  data-add-label="+ Add">+ Add</button>
-                <a class="rank-btn" href="/book?test=Thyroid%20Profile" data-pkg-book="Thyroid Profile">Book</a>
+                  data-add-label="+ Add to Cart">+ Add to Cart</button>
               </div>
             </li>
             <li class="rank-item" data-reveal style="--reveal-delay: 160ms">
@@ -787,10 +787,9 @@
               </div>
               <span class="rank-price">&#8377;450</span>
               <div class="rank-actions">
+                <a class="rank-btn" href="/test-details?test=HBA1C%20-%20Glycated%20Haemoglobin%20(HPLC)">View Details</a>
                 <button type="button" class="rank-add-btn" data-add-cart="HBA1C - Glycated Haemoglobin (HPLC)"
-                  data-add-price="450" data-add-label="+ Add">+ Add</button>
-                <a class="rank-btn" href="/book?test=HBA1C%20-%20Glycated%20Haemoglobin%20(HPLC)"
-                  data-pkg-book="HBA1C - Glycated Haemoglobin (HPLC)">Book</a>
+                  data-add-price="450" data-add-label="+ Add to Cart">+ Add to Cart</button>
               </div>
             </li>
             <li class="rank-item" data-reveal style="--reveal-delay: 210ms">
@@ -801,9 +800,9 @@
               </div>
               <span class="rank-price">&#8377;450</span>
               <div class="rank-actions">
+                <a class="rank-btn" href="/test-details?test=Lipid%20Profile">View Details</a>
                 <button type="button" class="rank-add-btn" data-add-cart="Lipid Profile" data-add-price="450"
-                  data-add-label="+ Add">+ Add</button>
-                <a class="rank-btn" href="/book?test=Lipid%20Profile" data-pkg-book="Lipid Profile">Book</a>
+                  data-add-label="+ Add to Cart">+ Add to Cart</button>
               </div>
             </li>
           </ol>
@@ -971,7 +970,7 @@
                 <s>₹5,550</s>
               </div>
               <div class="pkg-actions pkg-actions--3">
-                <button type="button" class="pkg-btn-details" data-pkg-details="Full Body Checkup">Details</button>
+                <a class="pkg-btn-details" href="/test-details?test=Full%20Body%20Checkup">Details</a>
                 <button type="button" class="pkg-btn-add" data-add-cart="Full Body Checkup" data-add-price="3500"
                   data-add-label="+ Cart">+ Cart</button>
                 <button type="button" class="pkg-btn-book" data-pkg-book="Full Body Checkup">Book &rarr;</button>
@@ -1002,7 +1001,7 @@
                 <s>₹1,450</s>
               </div>
               <div class="pkg-actions pkg-actions--3">
-                <button type="button" class="pkg-btn-details" data-pkg-details="Diabetes Care">Details</button>
+                <a class="pkg-btn-details" href="/test-details?test=Diabetes%20Care">Details</a>
                 <button type="button" class="pkg-btn-add" data-add-cart="Diabetes Care" data-add-price="999"
                   data-add-label="+ Cart">+ Cart</button>
                 <button type="button" class="pkg-btn-book" data-pkg-book="Diabetes Care">Book &rarr;</button>
@@ -1034,7 +1033,7 @@
                 <s>₹2,850</s>
               </div>
               <div class="pkg-actions pkg-actions--3">
-                <button type="button" class="pkg-btn-details" data-pkg-details="Vitamin Profile">Details</button>
+                <a class="pkg-btn-details" href="/test-details?test=Vitamin%20Profile">Details</a>
                 <button type="button" class="pkg-btn-add" data-add-cart="Vitamin Profile" data-add-price="1999"
                   data-add-label="+ Cart">+ Cart</button>
                 <button type="button" class="pkg-btn-book" data-pkg-book="Vitamin Profile">Book &rarr;</button>
@@ -1148,65 +1147,85 @@
 
 
     <!-- ======================================================================
-       5B. Meet Our Doctors (2-Column Clinical Leadership Profiles)
+       5B. Meet Our Doctors & Leadership (3-Column Profiles)
        ====================================================================== -->
     <section id="doctors" class="sec" aria-labelledby="doctors-heading">
       <div class="container">
         <div class="sec-head sec-head--center" data-reveal>
-          <span class="eyebrow">Medical Leadership</span>
-          <h2 id="doctors-heading" class="sec-title">Meet Our <em>Doctors</em></h2>
-          <p class="sec-sub">Qualified pathology specialists who review every report and oversee daily laboratory
-            quality control.</p>
+          <span class="eyebrow">Clinical &amp; Founding Team</span>
+          <h2 id="doctors-heading" class="sec-title">Meet Our <em>Doctors &amp; Founders</em></h2>
+          <p class="sec-sub">Experienced pathology expertise and dedicated leadership committed to accurate, compassionate diagnostics in Bhayandar East.</p>
         </div>
 
-        <!-- Replace placeholder doctor names, qualifications, and registration numbers with your clinic's verified doctors -->
         <div class="doctors-grid">
-          <article class="doctor-card" data-reveal style="--reveal-delay: 50ms">
+          <article class="doctor-card" data-reveal style="--reveal-delay: 40ms">
             <div class="doctor-media">
-              <img class="doctor-photo" src="images/doctor-1.jpg"
-                alt="Senior Consultant Pathologist at Adinika Healthcare Diagnostic" loading="lazy" decoding="async">
-              <span class="doctor-role-badge">Lab Director &middot; MD Pathology</span>
+              <img class="doctor-photo" src="images/Dr.%20Dhiraj%20Shukla.jpeg"
+                alt="Dr. Dhiraj Shukla, MBBS MD Pathology Consulting Pathologist at Adinika Healthcare" loading="lazy" decoding="async">
+              <span class="doctor-role-badge">Consulting Pathologist</span>
             </div>
             <div class="doctor-body">
               <div class="doctor-head">
-                <h3 class="doctor-name">Dr. Rajesh Deshmukh</h3>
-                <p class="doctor-creds">MBBS, MD (Pathology) &middot; 14+ Years Exp.</p>
+                <h3 class="doctor-name">Dr. Dhiraj Shukla</h3>
+                <p class="doctor-creds">MBBS, MD Pathology &middot; Consulting Pathologist</p>
               </div>
-              <p class="doctor-bio">Oversees hematology, clinical biochemistry, daily analyzer quality control, and
-                final diagnostic report verification.</p>
+              <p class="doctor-bio">Oversees hematology, clinical biochemistry, daily laboratory quality control, and pathology report verification.</p>
               <div class="doctor-tags">
-                <span class="doctor-tag">Hematology</span>
+                <span class="doctor-tag">MD Pathology</span>
                 <span class="doctor-tag">Biochemistry</span>
-                <span class="doctor-tag">Quality Control</span>
+                <span class="doctor-tag">Report Verification</span>
               </div>
               <div class="doctor-foot">
                 <span class="doctor-loc">Bhayandar East Lab</span>
-                <a class="doctor-cta" href="/book">Book consultation test &rarr;</a>
+                <a class="doctor-cta" href="/book">Book a Test &rarr;</a>
               </div>
             </div>
           </article>
 
-          <article class="doctor-card" data-reveal style="--reveal-delay: 130ms">
+          <article class="doctor-card" data-reveal style="--reveal-delay: 110ms">
             <div class="doctor-media">
-              <img class="doctor-photo" src="images/doctor-2.jpg"
-                alt="Consultant Clinical Pathologist at Adinika Healthcare Diagnostic" loading="lazy" decoding="async">
-              <span class="doctor-role-badge">Consultant Pathologist</span>
+              <img class="doctor-photo" src="images/Dr.%20Ajit%20Singh.jpeg?v=2"
+                alt="Dr. Ajit Singh, Co-Founder of Adinika Healthcare" loading="lazy" decoding="async">
+              <span class="doctor-role-badge">Co-Founder &middot; Adinika Healthcare</span>
             </div>
             <div class="doctor-body">
               <div class="doctor-head">
-                <h3 class="doctor-name">Dr. Anjali Nair</h3>
-                <p class="doctor-creds">MBBS, DCP (Clinical Pathology) &middot; 10+ Years Exp.</p>
+                <h3 class="doctor-name">Dr. Ajit Singh</h3>
+                <p class="doctor-creds">Co-Founder &ndash; Adinika Healthcare</p>
               </div>
-              <p class="doctor-bio">Leads hormone &amp; thyroid immunoassays, preventive full-body health panels, and
-                patient-friendly reporting accuracy.</p>
+              <p class="doctor-bio">Leads diagnostic operations, patient-friendly turnaround workflows, and reliable doorstep sample collection across Mira-Bhayandar.</p>
               <div class="doctor-tags">
-                <span class="doctor-tag">Hormone Panels</span>
-                <span class="doctor-tag">Preventive Care</span>
-                <span class="doctor-tag">Clinical Pathology</span>
+                <span class="doctor-tag">Co-Founder</span>
+                <span class="doctor-tag">Lab Operations</span>
+                <span class="doctor-tag">Patient Care</span>
               </div>
               <div class="doctor-foot">
-                <span class="doctor-loc">Bhayandar East Lab</span>
-                <a class="doctor-cta" href="/book">Book consultation test &rarr;</a>
+                <span class="doctor-loc">Adinika Healthcare</span>
+                <a class="doctor-cta" href="/about">About Lab &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="doctor-card" data-reveal style="--reveal-delay: 180ms">
+            <div class="doctor-media">
+              <img class="doctor-photo" src="images/Dr.%20Kavita%20Singh.jpeg"
+                alt="Dr. Kavita Singh, Founder of Adinika Healthcare" loading="lazy" decoding="async">
+              <span class="doctor-role-badge">Founder &middot; Adinika Healthcare</span>
+            </div>
+            <div class="doctor-body">
+              <div class="doctor-head">
+                <h3 class="doctor-name">Dr. Kavita Singh</h3>
+                <p class="doctor-creds">Founder &ndash; Adinika Healthcare</p>
+              </div>
+              <p class="doctor-bio">Founded Adinika Healthcare Diagnostic with a focus on trustworthy test accuracy, transparent pricing, and family-first care.</p>
+              <div class="doctor-tags">
+                <span class="doctor-tag">Founder</span>
+                <span class="doctor-tag">Preventive Health</span>
+                <span class="doctor-tag">Family Care</span>
+              </div>
+              <div class="doctor-foot">
+                <span class="doctor-loc">Adinika Healthcare</span>
+                <a class="doctor-cta" href="/about">Our Story &rarr;</a>
               </div>
             </div>
           </article>
@@ -1223,7 +1242,8 @@
         <div class="reviews-header" data-reveal>
           <div>
             <span class="eyebrow">Google Maps Verified Reviews</span>
-            <h2 id="reviews-heading" class="sec-title">What Bhayandar <em class="plum">Says</em></h2>
+            <h2 id="reviews-heading" class="sec-title">What People <em class="plum">Say About Us</em></h2>
+            <p class="sec-sub">Real 5-star experiences shared by patients and families on Google Maps.</p>
           </div>
 
           <a class="rating-pill gl-panel"
@@ -1237,58 +1257,168 @@
           </a>
         </div>
 
-        <div class="reviews-grid">
-          <article class="review-card gl-panel" data-reveal style="--reveal-delay: 40ms">
-            <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
-            <div>
-              <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <p class="review-text">“From last 2.5 year , we are using Adinika Healthcare services related to blood
-                tests, and I’m very pleased with my experience. The blood collection and results were timely and
-                accurate. The staff is friendly and helpful. If some one need blood test then highly recommend to use
-                Adinika’a blood testing services.”</p>
-            </div>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">L</span>
-              <div>
-                <strong>Lalit Chaudhari</strong>
-                <span>Local Guide &middot; Google Maps Review</span>
-              </div>
-            </div>
-          </article>
+        <div class="reviews-slider" data-reveal data-reviews-slider>
+          <button type="button" class="reviews-nav reviews-nav--prev" data-reviews-prev
+            aria-label="Previous patient reviews">&lsaquo;</button>
 
-          <article class="review-card gl-panel" data-reveal style="--reveal-delay: 110ms">
-            <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
-            <div>
-              <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <p class="review-text">“Customer friendly service delivered at your doorsteps. I had to get my mom's blood
-                test done none of the diagnostic centre was willing to come home, however they did. Dr. Ajit thank you
-                so very much for helping us while in need.”</p>
-            </div>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">S</span>
+          <div class="reviews-grid" data-reviews-track role="region" aria-label="Google Maps verified patient reviews">
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
               <div>
-                <strong>Swapnil Silam</strong>
-                <span>Local Guide &middot; Google Maps Review</span>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“I generally get my family's medical test done here. The reports are always
+                  accurate n the price of the tests is always reasonable. I also would like to express my heartfelt
+                  gratitude especially to Dr.Ajit n Dr Kavita for their incredible support during my mother's medical
+                  emergency... Thank you so much!!!”</p>
               </div>
-            </div>
-          </article>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">L</span>
+                <div>
+                  <strong>Lata Mudaliar</strong>
+                  <span>Verified Patient &middot; Google Maps Review</span>
+                </div>
+              </div>
+            </article>
 
-          <article class="review-card gl-panel" data-reveal style="--reveal-delay: 180ms">
-            <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
-            <div>
-              <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <p class="review-text">“It was just soo amazing, staff are very nice and helpful in all means, thank you
-                soo much for such a wonderful service. I will surely recommend this for my future visit too . THANK YOU”
-              </p>
-            </div>
-            <div class="review-author">
-              <span class="review-avatar" aria-hidden="true">S</span>
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
               <div>
-                <strong>Sneha Nair</strong>
-                <span>Local Guide &middot; Google Maps Review</span>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“From last 2.5 year , we are using Adinika Healthcare services related to blood
+                  tests, and I’m very pleased with my experience. The blood collection and results were timely and
+                  accurate. The staff is friendly and helpful. If some one need blood test then highly recommend to use
+                  Adinika’a blood testing services.”</p>
               </div>
-            </div>
-          </article>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">L</span>
+                <div>
+                  <strong>Lalit Chaudhari</strong>
+                  <span>Local Guide &middot; 196 Reviews</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+              <div>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“Customer friendly service delivered at your doorsteps. I had to get my mom's blood
+                  test done none of the diagnostic centre was willing to come home, however they did. Dr. Ajit thank you
+                  so very much for helping us while in need.”</p>
+              </div>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">S</span>
+                <div>
+                  <strong>Swapnil Silam</strong>
+                  <span>Local Guide &middot; 10 Reviews</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+              <div>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“Amazing service, they came at home at the last moment and completed ECG test,
+                  guided us to the Doctor and also when Dr told us to take a Blood Report they were quick enough to come
+                  back and take blood samples and deliver the report before we reached to Doctor. Till date they are
+                  available on call for any service.”</p>
+              </div>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">N</span>
+                <div>
+                  <strong>Narendra Tiwari</strong>
+                  <span>Local Guide &middot; 6 Reviews</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+              <div>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“Very quick and nice service. Dr. Ajit sing is very kind and friendly in nature.
+                  Charges are reasonable as well as they provided discount. Reports giving immediately. The best dignoatic
+                  center for all your need.”</p>
+              </div>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">V</span>
+                <div>
+                  <strong>Vinayak Jadhav</strong>
+                  <span>Local Guide &middot; 14 Reviews</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+              <div>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“It was just soo amazing, staff are very nice and helpful in all means, thank you
+                  soo much for such a wonderful service. I will surely recommend this for my future visit too . THANK YOU”
+                </p>
+              </div>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">S</span>
+                <div>
+                  <strong>Sneha Nair</strong>
+                  <span>Local Guide &middot; 10 Reviews</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+              <div>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“Dr ajit helped me in getting the 2D echo appointment on an urgent basis.So he is
+                  very helpful men.Thank you so much.”</p>
+              </div>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">P</span>
+                <div>
+                  <strong>Pratibha Singh</strong>
+                  <span>Google Maps Review</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+              <div>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“Good Service at a short time and reports are also on time at home . Thank you”
+                </p>
+              </div>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">A</span>
+                <div>
+                  <strong>Ajay Bhoir</strong>
+                  <span>Google Maps &middot; 5 Reviews</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="review-card gl-panel">
+              <span class="review-quote-mark" aria-hidden="true">&rdquo;</span>
+              <div>
+                <div class="rating-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">“The staff is, so good, well trained and experience so nicely they explained me all
+                  the blood check up done by them I was fully satisfied with there work”</p>
+              </div>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">P</span>
+                <div>
+                  <strong>Pooja Patharia</strong>
+                  <span>Google Maps &middot; 4 Reviews</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="reviews-nav reviews-nav--next" data-reviews-next
+            aria-label="Next patient reviews">&rsaquo;</button>
+          <div class="reviews-dots" data-reviews-dots aria-label="Review slide pagination"></div>
         </div>
       </div>
     </section>
@@ -1449,7 +1579,7 @@
           <ul class="footer-links">
             <li><a href="/">Home</a></li>
             <li><a href="/tests">All Organ Tests</a></li>
-            <li><a href="/about">Why Pick Adinika</a></li>
+            <li><a href="/about">About Us</a></li>
             <li><a href="/doctors">Meet Our Doctors</a></li>
             <li><a href="/faq">FAQs</a></li>
             <li><a href="/book">Book Appointment</a></li>

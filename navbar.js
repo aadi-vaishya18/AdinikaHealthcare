@@ -149,7 +149,6 @@
     "/services": "tests",
     "/packages": "packages",
     "/home-collection": "how",
-    "/about": "why",
     "/why-adinika": "why",
     "/doctors": "doctors",
     "/reviews": "reviews-heading",
@@ -163,7 +162,7 @@
     "#tests": "/services",
     "#packages": "/packages",
     "#how": "/home-collection",
-    "#why": "/about",
+    "#why": "/why-adinika",
     "#doctors": "/doctors",
     "#reviews-heading": "/reviews",
     "#faq": "/faq",
@@ -263,6 +262,12 @@
     }
     if (norm === "/book") {
       return "book.html" + queryPart;
+    }
+    if (norm === "/test-details" || norm === "/test") {
+      return "test-details.html" + queryPart;
+    }
+    if (norm === "/about" || norm === "/about-us") {
+      return "about.html" + queryPart;
     }
     if (!isHomePage && Object.prototype.hasOwnProperty.call(ROUTE_TO_SECTION, norm)) {
       var secId = ROUTE_TO_SECTION[norm];
@@ -414,7 +419,24 @@
      4. Header Test-Search Dropdown Listbox
      ------------------------------------------------------------------------ */
   function getCatalog() {
-    return Array.isArray(window.T) ? window.T : [];
+    if (Array.isArray(window.T) && window.T.length) return window.T;
+    var list = [];
+    if (Array.isArray(window.ADK_ORGANS)) {
+      window.ADK_ORGANS.forEach(function (o) {
+        (o.groups || []).forEach(function (g) {
+          (g.tests || []).forEach(function (t) {
+            list.push([t[0], t[1] || 0, o.label, g.title]);
+          });
+        });
+      });
+    }
+    if (Array.isArray(window.ADK_OTHER)) {
+      window.ADK_OTHER.forEach(function (t) {
+        list.push([t[0], t[1] || 0, "Other Tests", t[2]]);
+      });
+    }
+    if (list.length) window.T = list;
+    return list;
   }
 
   function selectTest(testName) {
@@ -429,9 +451,20 @@
       }
       return;
     }
-    var targetBase = isLocalPreview ? "organ-tests.html" : "/tests";
-    window.location.href = testName ? targetBase + "?q=" + encodeURIComponent(testName) : targetBase;
+    var detailBase = isLocalPreview ? "test-details.html" : "/test-details";
+    window.location.href = testName ? detailBase + "?test=" + encodeURIComponent(testName) : (isLocalPreview ? "organ-tests.html" : "/tests");
   }
+
+  /* Ensure WhatsApp links work on pages without app.js/organ-tests.js (e.g. about.html) */
+  document.querySelectorAll('a[data-whatsapp][href="#"]').forEach(function (el) {
+    el.setAttribute(
+      "href",
+      "https://wa.me/919870969797?text=" +
+        encodeURIComponent("Hi Adinika Healthcare, I have a question about diagnostic tests or home sample collection.")
+    );
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener");
+  });
 
   document.querySelectorAll("[data-ah-search]").forEach(function (wrapper) {
     var input = wrapper.querySelector(".ah-search-input");

@@ -7,8 +7,10 @@
 /packages         /index.html        200
 /Packages         /index.html        200
 /home-collection  /index.html        200
-/about            /index.html        200
 /why-adinika      /index.html        200
+/about            /about.html        200
+/About            /about.html        200
+/about-us         /about.html        200
 /doctors          /index.html        200
 /reviews          /index.html        200
 /faq              /index.html        200
@@ -71,6 +73,8 @@
 /other-tests   /organ-tests.html  200
 /other         /organ-tests.html  200
 
-# Booking page
-/book  /book.html  200
-/Book  /book.html  200
+# Booking & Individual Test Details pages
+/book          /book.html          200
+/Book          /book.html          200
+/test-details  /test-details.html  200
+/test          /test-details.html  200
