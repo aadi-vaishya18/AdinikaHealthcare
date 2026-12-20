@@ -3303,6 +3303,98 @@ a.rating-pill:hover {
   .help-fab-item, .help-fab-toggle, .help-fab-toggle svg { transition: none; }
 }
 
+/* Emergency SOS button and first-visit tip */
+.sos-wrap { position: relative; }
+.sos-fab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e11d2e;
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 14px 30px -10px rgba(225, 29, 46, 0.7);
+  animation: sos-pulse 1.8s ease-out infinite;
+}
+.sos-fab svg { width: 21px; height: 21px; }
+.sos-fab:hover { background: #c4101f; }
+@keyframes sos-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(225, 29, 46, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(225, 29, 46, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(225, 29, 46, 0); }
+}
+.sos-hint {
+  position: absolute;
+  right: calc(100% + 46px);
+  bottom: -2px;
+  width: min(270px, calc(100vw - 136px));
+  padding: 14px 16px 16px;
+  border: 2px solid #e11d2e;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--dark);
+  box-shadow: 0 18px 40px -14px rgba(11, 31, 58, 0.45);
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.sos-hint[hidden] { display: none; }
+.sos-hint.is-visible { opacity: 1; transform: none; }
+.sos-hint-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  cursor: pointer;
+}
+.sos-hint-close svg { width: 14px; height: 14px; }
+.sos-hint-title { display: block; margin-bottom: 6px; padding-right: 32px; font-size: 15px; color: #e11d2e; }
+.sos-hint p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.45; }
+.sos-hint-call {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background: #e11d2e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.sos-hint-arrow {
+  position: absolute;
+  left: 100%;
+  bottom: 13px;
+  width: 36px;
+  height: 36px;
+  color: #e11d2e;
+  animation: sos-arrow 1s ease-in-out infinite;
+}
+@keyframes sos-arrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sos-fab, .sos-hint-arrow { animation: none; }
+  .sos-hint { transition: none; }
+}
+
 /* Most Booked: ranked list layout */
 .popular-layout {
   display: grid;
