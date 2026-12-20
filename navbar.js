@@ -645,6 +645,7 @@
     toggle.addEventListener("click", function (e) {
       e.stopPropagation();
       setOpen(!fab.classList.contains("is-open"));
+      if (window.closeSosHint) window.closeSosHint();
     });
     document.addEventListener("click", function (e) {
       if (!fab.contains(e.target)) setOpen(false);
@@ -697,5 +698,39 @@
         }, 230);
       }, 2800);
     }
+  }
+})();
+
+
+/* First-visit emergency tip pointing at the SOS button */
+(function () {
+  "use strict";
+  var hint = document.querySelector("[data-sos-hint]");
+  if (!hint) return;
+  var KEY = "adinikaSosHintSeen";
+  var seen = false;
+  try { seen = window.sessionStorage.getItem(KEY) === "1"; } catch (err) { seen = false; }
+
+  function closeHint() {
+    hint.classList.remove("is-visible");
+    setTimeout(function () { hint.hidden = true; }, 300);
+    try { window.sessionStorage.setItem(KEY, "1"); } catch (err) { /* ignore */ }
+  }
+  window.closeSosHint = closeHint;
+
+  var closeBtn = hint.querySelector("[data-sos-hint-close]");
+  if (closeBtn) closeBtn.addEventListener("click", closeHint);
+  var sosBtn = document.querySelector("[data-sos-fab]");
+  if (sosBtn) sosBtn.addEventListener("click", closeHint);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !hint.hidden) closeHint();
+  });
+
+  if (!seen) {
+    setTimeout(function () {
+      hint.hidden = false;
+      void hint.offsetWidth;
+      hint.classList.add("is-visible");
+    }, 1200);
   }
 })();
